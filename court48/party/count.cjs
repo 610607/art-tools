@@ -1,6 +1,6 @@
 // Count only manual wardrobe choices. Role flags and animation frames are fixed.
 const P=require('../paths.cjs');process.chdir(P.court)
-const { read } = require('../sample.cjs')
+const { read } = require('../lib/sample.cjs')
 const people = require('./people.json')
 const rig = require('./party48.js')(people,read(P.dist('party48.png')).data,read(P.dist('faces48.png')).data)
 const hash = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex')

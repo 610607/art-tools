@@ -1,7 +1,7 @@
 // Coverage of every face, clothing and equipment combination, independent of the browser.
 const P=require('../paths.cjs');process.chdir(P.court)
 const assert=require('node:assert/strict')
-const {read}=require('../sample.cjs')
+const {read}=require('../lib/sample.cjs')
 const roster=require('./people.json'), kinds=roster.map(row=>row[0])
 const rig=require('./party48.js')(roster,read(P.dist('party48.png')).data,read(P.dist('faces48.png')).data)
 const faces=new Set(), portraits=new Set()

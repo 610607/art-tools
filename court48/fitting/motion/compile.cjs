@@ -1,6 +1,6 @@
 const P=require('../../paths.cjs')
 const assert=require('node:assert/strict')
-const {read}=require('../../sample.cjs')
+const {read}=require('../../lib/sample.cjs')
 const {get,cx,identities}=require('./parts.cjs')
 const roster=require('../../party/people.json')
 const atlas=read(P.dist('party48.png'))

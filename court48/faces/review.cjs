@@ -3,7 +3,7 @@
 const P=require('../paths.cjs');process.chdir(P.court)
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
-const {png,read,pix}=require('../sample.cjs')
+const {png,read,pix}=require('../lib/sample.cjs')
 const regions=require('./regions.json')
 const cast=require('../out/manifest.json')
 const party=require('../party/people.json')

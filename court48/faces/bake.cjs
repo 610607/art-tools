@@ -2,7 +2,7 @@
 // (E/F) or relative to the individual first-volume source crop (G).
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
-const {read,save,pix} = require('../sample.cjs')
+const {read,save,pix} = require('../lib/sample.cjs')
 process.chdir(__dirname)
 const edit = read('src/studies.png')
 const roster = require('../out/manifest.json')

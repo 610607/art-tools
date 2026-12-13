@@ -11,7 +11,7 @@
 // 经 layers.cjs step 用 layers/ 里提交的图层，最后列出跳过了哪几步。
 // 跳过：每一步跑的时候经 run-trace.cjs 记下读写了仓库里哪些文件，存在 out/run-state.json。
 // 下次读的文件、写出的文件、命令、有没有母图都没变，就跳过。起了浏览器的步骤看不全它读什么，每次都跑。
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),os=require('node:os')
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const {spawnSync}=require('node:child_process')
 const P=require('./paths.cjs')
 
@@ -116,7 +116,7 @@ const haveMasters=masterList.every(f=>fs.existsSync(path.join(P.repo,f)))
 const STATE=P.out('run-state.json')
 const state=fs.existsSync(STATE)?JSON.parse(fs.readFileSync(STATE,'utf8')):{}
 const saveState=()=>{fs.mkdirSync(path.dirname(STATE),{recursive:true});fs.writeFileSync(STATE,JSON.stringify(state,null,1)+'\n')}
-const sha=buf=>crypto.createHash('sha256').update(buf).digest('hex')
+const {sha}=require('./lib/sums.cjs')
 const lock=fs.existsSync(path.join(P.court,'package-lock.json'))?sha(fs.readFileSync(path.join(P.court,'package-lock.json'))):''
 // 一个文件现在的指纹：内容的 sha256；目录是排好序的文件名；没有是 '-'
 function print(file,dir){

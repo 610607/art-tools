@@ -1,6 +1,6 @@
 const P=require('./paths.cjs');process.chdir(P.court)
 const fs=require('fs'),assert=require('node:assert/strict'),{PNG}=require('pngjs')
-const {read,png}=require('./sample.cjs'),cast=require('./out/manifest.json')
+const {read,png}=require('./lib/sample.cjs'),cast=require('./out/manifest.json')
 const requests=require('./prompts/v1/requests.json')
 const keys=['body','front','held','equipped','portrait','icon']
 const sheets=Object.fromEntries(keys.map(k=>[k,read('out/'+k+'.png')]))
@@ -41,9 +41,9 @@ for(let c of cast){
 }
 console.log('48 complete character sets, sheets, contact, overlap and 192 unique primary tiles verified')
 if(process.argv.includes('--assets'))process.exit(0)
-const {chromium}=require('playwright')
+const {launch}=require('./lib/browser.cjs')
 ;(async()=>{
-const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox']})
+const b=await launch()
 try{
  for(let width of [390,1200]){
   const p=await b.newPage({viewport:{width,height:width===390?844:970},isMobile:width===390,hasTouch:width===390})

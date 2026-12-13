@@ -1,8 +1,8 @@
 // From court48. Layout is shared across batches. Cells only declare type and identity.
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
-const {png, read, save, boxes, sample, pix} = require('../sample.cjs')
-const {reduce} = require('../palette.cjs')
+const {png, read, save, boxes, sample, pix} = require('../lib/sample.cjs')
+const {reduce} = require('../lib/palette.cjs')
 const batches = require('./batches.json')
 const out = 'out/fitting'
 fs.mkdirSync(out, {recursive:true})

@@ -1,14 +1,11 @@
 // Alpha-aware resampling. Keep 48px cells, integer anchors and small gutter adjustments in source space.
 const P=require('../paths.cjs')
 const assert=require('node:assert/strict')
-const fs=require('node:fs'),{createHash}=require('node:crypto')
-const {png,read,save,boxes,sample:chroma}=require('../sample.cjs')
+const fs=require('node:fs')
+const {png,read,save,boxes,sample:chroma}=require('../lib/sample.cjs')
 const {PNG}=require('pngjs')
 process.chdir(__dirname)
-for(const line of fs.readFileSync('sources.sha256','utf8').trim().split(/\r?\n/)){
-  const [expected,file]=line.split('  ')
-  assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),expected,file)
-}
+require('../lib/sums.cjs').verify('sources.sha256')
 const target=P.dist()+'/'
 const sheets={
   item:{cols:6,rows:4},

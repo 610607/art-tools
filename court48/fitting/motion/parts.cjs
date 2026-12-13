@@ -1,8 +1,8 @@
 // Offline cutout experiment. All coordinates in the output are native game pixels.
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
-const {png, read, save, pix, boxes, sample} = require('../../sample.cjs')
-const {reduce} = require('../../palette.cjs')
+const {png, read, save, pix, boxes, sample} = require('../../lib/sample.cjs')
+const {reduce} = require('../../lib/palette.cjs')
 const out = 'out/motion'
 const {size:W,rest}=require('./standard.js')
 const [cx,collar]=rest.neck, floor=rest.root[1]

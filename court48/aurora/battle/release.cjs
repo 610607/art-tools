@@ -4,7 +4,7 @@
 //   node aurora/battle/release.cjs           核对：拷贝和源一致、包里的文件和清单一致（自动检查跑这个）
 // 图由出图脚本直接写进 dist/（publish.cjs、party/bake.cjs、party/court.cjs、treasury/bake.cjs 的 --write / --publish）。
 // 只用 Node 自带模块，不用 npm ci，也不要母图。
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const fs=require('node:fs'),path=require('node:path')
 const P=require('../../paths.cjs')
 const MANIFEST='manifest.sha256'
 // 游戏运行要的脚本和数据：美术仓库里的源 → dist/ 下的位置
@@ -30,7 +30,7 @@ const load=file=>{
   const data=fs.readFileSync(file)
   return TEXT.test(file)?Buffer.from(data.toString('utf8').replace(/\r\n/g,'\n')):data
 }
-const sha=file=>crypto.createHash('sha256').update(load(file)).digest('hex')
+const sha=file=>require('../../lib/sums.cjs').sha(load(file))
 const files=()=>[...ARTIFACTS,...RUNTIME.map(r=>r.copy)].sort()
 const src=r=>path.join(P.court,r.src)
 

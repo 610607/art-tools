@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict')
 const {rest,size}=require('./standard.js')
 const {boxes,regions,inside,protectedAt}=require('./guides.cjs')
-const {sample}=require('../../sample.cjs')
+const {sample}=require('../../lib/sample.cjs')
 const median=ns=>ns.slice().sort((a,b)=>a-b)[Math.floor(ns.length/2)]
 const rgb=c=>[c>>>24,c>>>16&255,c>>>8&255]
 const skin=c=>{

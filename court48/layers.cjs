@@ -7,13 +7,13 @@
 //   node layers.cjs restore              把全部图层拷回原处（自动检查用）。
 //   node layers.cjs save                 有意改了出图以后：把现在的图层拷进 layers/，重写清单。
 //   node layers.cjs check                核对 layers/ 和清单对得上。
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const fs=require('node:fs'),path=require('node:path')
 const {spawnSync}=require('node:child_process')
 const P=require('./paths.cjs')
 const dir=path.join(P.court,'layers')
 const steps=JSON.parse(fs.readFileSync(path.join(dir,'steps.json'),'utf8'))
 const MANIFEST=path.join(dir,'manifest.sha256')
-const sha=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+const sha=require('./lib/sums.cjs').shaFile
 const all=()=>[...new Set(Object.values(steps).flat())].sort()
 const at=file=>path.join(P.court,file)
 const kept=file=>path.join(dir,file)

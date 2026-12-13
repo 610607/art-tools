@@ -1,7 +1,7 @@
 // The selected atlas is shared by the two independent publishers.
 // Row 0: native portraits. Row 1: paper-doll bases or static equipped monsters.
 const {PNG}=require('pngjs')
-const {png,read,save}=require('../sample.cjs')
+const {png,read,save}=require('../lib/sample.cjs')
 const assert=require('node:assert/strict')
 const ids=['novice','hunter','skeleton']
 const file=__dirname+'/selected.png'

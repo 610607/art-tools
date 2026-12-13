@@ -1,7 +1,7 @@
 // Run from court48. Test the actual pixels, not just the rig's metadata.
 const P=require('../paths.cjs');process.chdir(P.court)
 const assert = require('node:assert/strict')
-const {png,read,save}=require('../sample.cjs')
+const {png,read,save}=require('../lib/sample.cjs')
 const people=require('./people.json')
 const rig=require('./party48.js')(people,...['party48','faces48','wardrobe48'].map(s=>read(P.dist(s+'.png')).data))
 const variants=people.flatMap(([kind,,,,names])=>names.map((_,id)=>rig.identity({kind,id})))

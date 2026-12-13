@@ -1,7 +1,7 @@
 // Calibrations are in the native 48px frame. Search in the original sheet,
 // before the area sampler and the palette reducer average a thin seam away.
 const assert = require('node:assert/strict')
-const {pix} = require('../sample.cjs')
+const {pix} = require('../lib/sample.cjs')
 const regions = require('./regions.json')
 const mix = (a,b,t) => a.map((c,i)=>Math.round(c+(b[i]-c)*t))
 const light = ([r,g,b]) => (r+2*g+b)/4
