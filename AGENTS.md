@@ -33,4 +33,24 @@ tower 仓库的 `.gitignore` 挡住 `art-draft/`，两边各提交各的。
 
 ## 母图
 
-`court48/` 下 43 张大图（约 82 MB）不在仓库里，清单和校验值在 `court48/masters.sha256`。从 Drive `/game/art` 取 `masters.tar`，把环境变量 `COURT48_MASTERS` 指到它所在的目录，再跑 `npm run masters`。没有母图时各脚本打印“跳过”，退出码 0。
+母图是出图流程的源头大图：生成的母图、原始出图、参考图。不进仓库，放 Google Drive `/game/art/masters/`（私有）。
+
+存放规范：
+
+- Drive 上的路径和仓库里的路径一一对应：仓库里的 `court48/src/p1.png` 就是 Drive 的 `masters/court48/src/p1.png`。一张一个文件，不打包。以后别的流程照样：`masters/<流程目录>/…`。
+- 目录和文件名全小写英文，用连字符，不带空格和中文。
+- 仓库里留清单：`court48/masters.sha256`（每张的校验值和路径）。哪些算母图、是不是最新，以清单为准；`.gitignore` 挡住这些路径。
+- 母图不覆盖：改了就换文件名（`mira-v1.png`、`mira-v2.png`），旧的留着，清单里只列现在用的。
+
+取（没有母图时各脚本打印“跳过”，退出码 0）：
+
+```sh
+export COURT48_MASTERS=/path/to/game/art/masters   # Drive 桌面版同步下来的那份
+cd court48 && npm run masters                      # 拷回仓库目录，核对校验值
+```
+
+存（加了或换了母图）：
+
+1. 把新图放到仓库目录里该在的位置，在 `court48/masters.sha256` 里加一行或改一行（`sha256sum <路径>`，路径从仓库根写起），`.gitignore` 里挡住它。
+2. `node court48/masters.cjs export /path/to/game/art/masters`：核对校验值，按原路径拷进 Drive 那份，它自己同步上去。
+3. 提交清单和 `.gitignore` 的改动。
