@@ -1,0 +1,493 @@
+{
+  "design": {
+    "id": "aurora-studio",
+    "status": "unwired",
+    "size": 48,
+    "cast": [
+      "mira",
+      "suri"
+    ],
+    "views": [
+      "bust",
+      "doll"
+    ],
+    "masters": [
+      "duo"
+    ],
+    "references": [
+      "../light-study/connected.png",
+      "../raw/team-sockets.png"
+    ],
+    "plates": {
+      "cranium": "head",
+      "under": "collar",
+      "rear": "back hair"
+    }
+  },
+  "review": "6c0c37cb37efb33eefd23be39fd76e218bd7d75c2328b4c6e9e13cb52da2bb2d",
+  "poses": {
+    "idle": {
+      "head": [
+        0,
+        0
+      ],
+      "body": [
+        0,
+        0
+      ]
+    },
+    "rise": {
+      "head": [
+        0,
+        -1
+      ],
+      "body": [
+        0,
+        0
+      ]
+    },
+    "nod": {
+      "head": [
+        0,
+        1
+      ],
+      "body": [
+        0,
+        0
+      ]
+    },
+    "left": {
+      "head": [
+        0,
+        -1
+      ],
+      "body": [
+        0,
+        0
+      ],
+      "stride": -1
+    },
+    "right": {
+      "head": [
+        0,
+        -1
+      ],
+      "body": [
+        0,
+        0
+      ],
+      "stride": 1
+    }
+  },
+  "tones": [
+    [
+      [
+        43,
+        18,
+        34
+      ],
+      [
+        112,
+        48,
+        53
+      ],
+      [
+        170,
+        73,
+        65
+      ],
+      [
+        217,
+        123,
+        89
+      ],
+      [
+        248,
+        168,
+        120
+      ],
+      [
+        255,
+        197,
+        145
+      ],
+      [
+        255,
+        221,
+        169
+      ],
+      [
+        255,
+        240,
+        206
+      ]
+    ],
+    [
+      [
+        48,
+        24,
+        39
+      ],
+      [
+        120,
+        52,
+        58
+      ],
+      [
+        177,
+        82,
+        72
+      ],
+      [
+        227,
+        135,
+        108
+      ],
+      [
+        255,
+        173,
+        140
+      ],
+      [
+        255,
+        208,
+        175
+      ],
+      [
+        255,
+        226,
+        201
+      ],
+      [
+        255,
+        246,
+        222
+      ]
+    ],
+    [
+      [
+        33,
+        15,
+        28
+      ],
+      [
+        72,
+        23,
+        40
+      ],
+      [
+        118,
+        40,
+        42
+      ],
+      [
+        165,
+        69,
+        50
+      ],
+      [
+        205,
+        101,
+        63
+      ],
+      [
+        231,
+        138,
+        84
+      ],
+      [
+        246,
+        168,
+        106
+      ],
+      [
+        255,
+        207,
+        144
+      ]
+    ],
+    [
+      [
+        25,
+        15,
+        32
+      ],
+      [
+        53,
+        19,
+        37
+      ],
+      [
+        86,
+        33,
+        53
+      ],
+      [
+        121,
+        49,
+        51
+      ],
+      [
+        153,
+        73,
+        56
+      ],
+      [
+        185,
+        99,
+        69
+      ],
+      [
+        217,
+        136,
+        94
+      ],
+      [
+        246,
+        173,
+        120
+      ]
+    ]
+  ],
+  "cast": [
+    "弥拉",
+    "苏梨"
+  ],
+  "views": {
+    "bust": [
+      {
+        "g": {
+          "pitch": 19.5,
+          "left": -22.5625,
+          "top": -42.875,
+          "dx": 1,
+          "dy": -2
+        },
+        "score": 97.1,
+        "hits": {
+          "iris": [
+            1082,
+            1083,
+            1130,
+            1131,
+            1178,
+            1179
+          ],
+          "far": [
+            1233,
+            1281
+          ],
+          "nose": [
+            1329,
+            1376
+          ],
+          "lip": [
+            1468,
+            1469,
+            1470,
+            1471
+          ]
+        },
+        "gap": 2,
+        "joined": true,
+        "white": 3,
+        "glint": 1,
+        "ink": 15,
+        "files": {
+          "visage": "bust/mira-visage.png",
+          "fill": "bust/mira-fill.png",
+          "back": "bust/mira-back.png",
+          "front": "bust/mira-front.png",
+          "side": "bust/mira-side.png",
+          "jewel": "bust/mira-jewel.png",
+          "cloth": "bust/mira-cloth.png",
+          "peg": "bust/mira-peg.png",
+          "arms": "bust/mira-arms.png",
+          "safe": "bust/mira-safe.png",
+          "occlusion": "bust/mira-occlusion.png",
+          "direct": "bust/mira-direct.png",
+          "shade": "bust/mira-shade.png",
+          "fillIndex": "bust/mira-fillIndex.png",
+          "visageIndex": "bust/mira-visageIndex.png",
+          "pegIndex": "bust/mira-pegIndex.png",
+          "armsIndex": "bust/mira-armsIndex.png",
+          "shadeIndex": "bust/mira-shadeIndex.png"
+        },
+        "id": "mira",
+        "tone": 0
+      },
+      {
+        "g": {
+          "pitch": 19.5,
+          "left": -7.875,
+          "top": -45.3125,
+          "dx": -2,
+          "dy": -3
+        },
+        "score": 93.66,
+        "hits": {
+          "iris": [
+            1083,
+            1131,
+            1132,
+            1179,
+            1180
+          ],
+          "far": [
+            1234,
+            1282
+          ],
+          "nose": [
+            1377
+          ],
+          "lip": [
+            1469,
+            1470,
+            1471
+          ]
+        },
+        "gap": 2,
+        "joined": true,
+        "white": 2,
+        "glint": 1,
+        "ink": 14,
+        "files": {
+          "visage": "bust/suri-visage.png",
+          "fill": "bust/suri-fill.png",
+          "back": "bust/suri-back.png",
+          "front": "bust/suri-front.png",
+          "side": "bust/suri-side.png",
+          "jewel": "bust/suri-jewel.png",
+          "cloth": "bust/suri-cloth.png",
+          "peg": "bust/suri-peg.png",
+          "arms": "bust/suri-arms.png",
+          "safe": "bust/suri-safe.png",
+          "occlusion": "bust/suri-occlusion.png",
+          "direct": "bust/suri-direct.png",
+          "shade": "bust/suri-shade.png",
+          "fillIndex": "bust/suri-fillIndex.png",
+          "visageIndex": "bust/suri-visageIndex.png",
+          "pegIndex": "bust/suri-pegIndex.png",
+          "armsIndex": "bust/suri-armsIndex.png",
+          "shadeIndex": "bust/suri-shadeIndex.png"
+        },
+        "id": "suri",
+        "tone": 2
+      }
+    ],
+    "doll": [
+      {
+        "g": {
+          "pitch": 29,
+          "left": -244.375,
+          "top": -65.5,
+          "dx": 1,
+          "dy": -4
+        },
+        "score": 84.94,
+        "hits": {
+          "iris": [
+            793,
+            794,
+            841,
+            842
+          ],
+          "far": [
+            846,
+            894
+          ],
+          "nose": [
+            941
+          ],
+          "lip": [
+            1035,
+            1036
+          ]
+        },
+        "gap": 2,
+        "joined": true,
+        "white": 1,
+        "glint": 0,
+        "ink": 9,
+        "files": {
+          "visage": "doll/mira-visage.png",
+          "fill": "doll/mira-fill.png",
+          "back": "doll/mira-back.png",
+          "front": "doll/mira-front.png",
+          "side": "doll/mira-side.png",
+          "jewel": "doll/mira-jewel.png",
+          "cloth": "doll/mira-cloth.png",
+          "peg": "doll/mira-peg.png",
+          "arms": "doll/mira-arms.png",
+          "safe": "doll/mira-safe.png",
+          "occlusion": "doll/mira-occlusion.png",
+          "direct": "doll/mira-direct.png",
+          "shade": "doll/mira-shade.png",
+          "fillIndex": "doll/mira-fillIndex.png",
+          "visageIndex": "doll/mira-visageIndex.png",
+          "pegIndex": "doll/mira-pegIndex.png",
+          "armsIndex": "doll/mira-armsIndex.png",
+          "shadeIndex": "doll/mira-shadeIndex.png"
+        },
+        "id": "mira",
+        "tone": 0
+      },
+      {
+        "g": {
+          "pitch": 29,
+          "left": -218.75,
+          "top": -65.5,
+          "dx": 2,
+          "dy": -4
+        },
+        "score": 84.4,
+        "hits": {
+          "iris": [
+            793,
+            794,
+            841,
+            842
+          ],
+          "far": [
+            894
+          ],
+          "nose": [
+            941
+          ],
+          "lip": [
+            1035,
+            1036
+          ]
+        },
+        "gap": 2,
+        "joined": true,
+        "white": 1,
+        "glint": 0,
+        "ink": 7,
+        "files": {
+          "visage": "doll/suri-visage.png",
+          "fill": "doll/suri-fill.png",
+          "back": "doll/suri-back.png",
+          "front": "doll/suri-front.png",
+          "side": "doll/suri-side.png",
+          "jewel": "doll/suri-jewel.png",
+          "cloth": "doll/suri-cloth.png",
+          "peg": "doll/suri-peg.png",
+          "arms": "doll/suri-arms.png",
+          "safe": "doll/suri-safe.png",
+          "occlusion": "doll/suri-occlusion.png",
+          "direct": "doll/suri-direct.png",
+          "shade": "doll/suri-shade.png",
+          "fillIndex": "doll/suri-fillIndex.png",
+          "visageIndex": "doll/suri-visageIndex.png",
+          "pegIndex": "doll/suri-pegIndex.png",
+          "armsIndex": "doll/suri-armsIndex.png",
+          "shadeIndex": "doll/suri-shadeIndex.png"
+        },
+        "id": "suri",
+        "tone": 2
+      }
+    ]
+  },
+  "sha256": "90529d0267a17e034c796999cb44b2b3bdccf1748ae31071db6f85382fb8603b"
+}

@@ -26,6 +26,13 @@ export TOWER_ROOT=$PWD/dungeon-tower
 
 发布：在 `court48/` 里跑 `npm run release`（或 `npm run publish:battle`，最后会自动跑它）。它把运行文件拷进 tower 的 `web/company48/`，重写清单 `web/company48/manifest.sha256`。然后**在 tower 仓库里**把 `web/` 下变了的文件开合并请求。tower 的自动检查会核对发布件和清单对得上。
 
+## 48 格图层和自动检查
+
+- 要母图的步骤（`package.json` 里经 `node layers.cjs step …` 的：切图、采样、压色）出的图提交在 `court48/layers/`，哪一步出哪些图记在 `layers/steps.json`，校验值在 `layers/manifest.sha256`。
+- 有母图时这些步骤照常跑，跑完核对和提交的一致；不一致就报错。有意改了出图：`node layers.cjs save`，和改动一起提交，合并请求里写明为什么变。
+- 新加一个要母图的步骤：在 `package.json` 里经 `node layers.cjs step` 跑，它出、后面步骤要读的图加进 `layers/steps.json`，再 `save`。
+- 自动检查（`.github/workflows/check.yml`）跑 `npm run ci`：从图层起跑，不要母图、不要游戏仓库。
+
 ## 协作
 
 - 设计者本机的 Codex 可以直推这个仓库的 `main`（设计者 2026-12-12）。别的代理走分支和合并请求。
@@ -43,7 +50,7 @@ export TOWER_ROOT=$PWD/dungeon-tower
 - 仓库里留清单：`court48/masters.sha256`（每张的校验值和路径）。哪些算母图、是不是最新，以清单为准；`.gitignore` 挡住这些路径。
 - 母图不覆盖：改了就换文件名（`mira-v1.png`、`mira-v2.png`），旧的留着，清单里只列现在用的。
 
-取（没有母图时各脚本打印“跳过”，退出码 0）：
+取（没有母图时，要母图的步骤跳过、用 `court48/layers/` 里提交的 48 格图层，其余照跑）：
 
 ```sh
 export COURT48_MASTERS=/path/to/game/art/library/masters   # Drive 桌面版同步下来的那份

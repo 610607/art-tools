@@ -76,5 +76,10 @@ function equipment(){
   }
   return {...compile(pieces([],true),true),accessories}
 }
-if(require.main===module)bake(equipment())
+// 两步：--motion 从母图（jade.png、wings.png）取动作、披风和饰品，写 motion.json（采样后的图层）；
+// 不带参数读 motion.json 组装 library.json。没有母图时 motion.json 从 layers/ 还原。
+if(require.main===module){
+  if(process.argv.includes('--motion'))fs.writeFileSync(out+'/motion.json',JSON.stringify(equipment()))
+  else bake(JSON.parse(fs.readFileSync(out+'/motion.json')))
+}
 module.exports={out,bake}

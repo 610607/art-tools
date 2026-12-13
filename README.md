@@ -6,7 +6,9 @@
 >
 > 母图不在仓库里（#635）：`court48/` 下的生成母图、原始出图和参考图（单张超过 100 KB 的 43 张，约 82 MB）放在 Google Drive `/game/art/library/masters/court48/`（一张一个文件，路径和仓库里一样，规范见 [AGENTS.md](AGENTS.md)“母图”），清单和校验值在 [masters.sha256](court48/masters.sha256)。游戏构建（`web/build.py`）不用它们。
 >
-> 美术脚本（`npm run` 的各项）先过 [masters.cjs](court48/masters.cjs)（#642）：母图齐了照常跑；缺了而环境变量 `COURT48_MASTERS` 指向 Drive `/game/art/library/masters` 在本机的那份，先拷回来、验哈希再跑；两样都没有就打印“跳过”、退出码 0。`.gitignore` 挡住母图，不会再提交。
+> 美术脚本（`npm run` 的各项）先过 [masters.cjs](court48/masters.cjs)（#642）：母图齐了照常跑；缺了而环境变量 `COURT48_MASTERS` 指向 Drive `/game/art/library/masters` 在本机的那份，先拷回来、验哈希再跑；两样都没有，就只跳过要母图的步骤（切图、采样、压色），后面的从仓库里的 48 格图层接着跑，最后列出跳过了哪几步。`.gitignore` 挡住母图，不会再提交。
+>
+> 48 格图层（`court48/layers/`）：要母图的步骤出的图，提交在仓库里，见 [layers.cjs](court48/layers.cjs)。有母图时这些步骤照常重出，并核对和提交的一致；有意改了出图，跑 `node layers.cjs save` 后一起提交。自动检查（`.github/workflows/check.yml`，`npm run ci`）只从图层起跑，不要母图、不要游戏仓库。
 >
 > ```sh
 > export COURT48_MASTERS=/path/to/game/art/library/masters   # Windows：set COURT48_MASTERS=G:\我的云端硬盘\game\art\library\masters

@@ -1,0 +1,33 @@
+# 美术仓库的自动检查：不要母图、不要游戏仓库。
+# 从提交的 48 格图层（court48/layers/）起跑：图层和清单核对、图集和页面检查、王庭组装、换装页、战斗动作库组装。
+name: check
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  court48:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: court48
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: court48/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: 装 Playwright 和 Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          echo "CHROME=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - run: node layers.cjs check
+      - run: npm run ci
