@@ -2,7 +2,7 @@
 //   node masters.cjs <脚本名>   母图齐了就跑 `npm run <脚本名>:run`，不齐就跳过（退出码 0）。
 //   node masters.cjs            只检查、还原母图。
 //   node masters.cjs export <目录>   把母图按原路径拷出去，准备传 Drive。
-// 母图缺了而环境变量 COURT48_MASTERS 指向 Drive /game/art/masters 在本机的那份，先还原再跑。
+// 母图缺了而环境变量 COURT48_MASTERS 指向 Drive /game/art/library/masters 在本机的那份，先还原再跑。
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const {spawnSync}=require('node:child_process')
 const root=path.resolve(__dirname,'..')
@@ -11,7 +11,7 @@ const list=fs.readFileSync(path.join(__dirname,'masters.sha256'),'utf8').trim().
 const missing=()=>list.filter(m=>!fs.existsSync(path.join(root,m.file)))
 const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 
-// COURT48_MASTERS 指到 Drive /game/art/masters 在本机的那份（里面是 court48/…，和仓库里的路径一样）。
+// COURT48_MASTERS 指到 Drive /game/art/library/masters 在本机的那份（里面是 court48/…，和仓库里的路径一样）。
 // 也认直接指到 court48/ 那一层，或旧的 masters.tar。
 function source(env){
   if(fs.existsSync(env)&&fs.statSync(env).isDirectory()){
@@ -44,7 +44,7 @@ function restore(){
 }
 
 // node masters.cjs export <目录>：把清单里的母图按原路径拷到 <目录>/court48/…，核对校验值。
-// <目录> 用 Drive /game/art/masters 在本机的那份，拷完它自己同步上去。
+// <目录> 用 Drive /game/art/library/masters 在本机的那份，拷完它自己同步上去。
 if(process.argv[2]==='export'){
   const out=process.argv[3]
   if(!out){console.error('用法：node masters.cjs export <目录>');process.exit(1)}
@@ -63,7 +63,7 @@ const script=process.argv[2]
 const lack=missing()
 if(lack.length&&!restore()){
   console.log(`没有母图（缺 ${lack.length}/${list.length} 张），跳过${script?` ${script}`:''}。`)
-  console.log('要重建：把 COURT48_MASTERS 设成 Google Drive /game/art/masters 在本机的那份再跑。')
+  console.log('要重建：把 COURT48_MASTERS 设成 Google Drive /game/art/library/masters 在本机的那份再跑。')
   process.exit(0)
 }
 if(!script){console.log(`母图齐了（${list.length} 张）。`);process.exit(0)}
