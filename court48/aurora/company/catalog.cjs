@@ -1,7 +1,8 @@
+const P=require('../../paths.cjs')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
 const compose=require('../studio/assemble.cjs')
-const out=path.resolve(__dirname,'../../out/company')
+const out=P.out('company')
 const read=(dir,file)=>PNG.sync.read(fs.readFileSync(path.join(dir,file))).data
 const source=d=>path.resolve(out,d)
 const batches=[source('../expedition'),source('../studio')]

@@ -9,7 +9,7 @@ const payload={
 }
 const renderer=[compose,dresser].map(fn=>fn.toString()).join('\n')
 fs.writeFileSync(out+'/renderer.cjs',renderer+'\nmodule.exports={compose,dresser}\n')
-const html=fs.readFileSync('viewer.html','utf8')
+const html=fs.readFileSync(__dirname+'/viewer.html','utf8')
  .replace('/*RENDER*/',()=>renderer)
  .replace('/*DATA*/',()=>JSON.stringify(payload))
 fs.writeFileSync(out+'/index.html',html)

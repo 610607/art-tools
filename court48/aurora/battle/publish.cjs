@@ -1,12 +1,13 @@
 // Publish only the data required by the Python game build. Compare decoded
 // bytes so different Node/zlib versions can verify the same release.
+const P=require('../../paths.cjs')
 const fs=require('node:fs')
 const path=require('node:path')
 const {gzipSync,gunzipSync}=require('node:zlib')
 const {PNG}=require('pngjs')
 const assert=require('node:assert/strict')
-const src=path.resolve(__dirname,'../../out/company')
-const dest=path.resolve(__dirname,'../../../../web/company48')
+const src=P.out('company')
+const dest=P.web('company48')
 const write=process.argv.includes('--write')
 if(write)fs.mkdirSync(dest,{recursive:true})
 for(const name of ['catalog.json','bust-parts.png','battle/library.json']){

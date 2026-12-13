@@ -1,6 +1,7 @@
+const P=require('../../paths.cjs')
 const {chromium}=require('playwright'),assert=require('node:assert/strict')
 const path=require('node:path'),fs=require('node:fs')
-const folder=path.resolve(__dirname,'../../out/company/battle')
+const folder=P.out('company/battle')
 const html=fs.readFileSync(path.join(folder,'game.html'))
 async function run(browser,width,height) {
  const phone=width<=760,errs=[]

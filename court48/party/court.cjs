@@ -1,4 +1,5 @@
 // Reuse the G masters, before the defenders are mirrored. Two rows per layer.
+const P=require('../paths.cjs');process.chdir(P.court)
 const assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
 const {png,read,save,pix}=require('../sample.cjs')
@@ -32,7 +33,7 @@ for(const [i,id] of ids.entries()){
     PNG.bitblt(p,result,0,0,48,48,i%9*48,(2*layer+Math.floor(i/9))*48)
   }
 }
-const target='../../web/wardrobe48.png'
+const target=P.web('wardrobe48.png')
 if(process.argv.includes('--publish'))save(target,result)
 else assert.deepEqual(read(target).data,result.data,'Wardrobe masters changed')
 console.log('18 court costumes / portrait, body and held layers')

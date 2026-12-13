@@ -1,5 +1,6 @@
 // Run after npm run party. Review the decoded, published faces, with the
 // original gear-free bases beside them to avoid changes in hand pose.
+const P=require('../paths.cjs');process.chdir(P.court)
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
 const {png,read,pix}=require('../sample.cjs')
@@ -47,7 +48,7 @@ for(const c of cast){
   }
   card(c.id,c.name,labels[c.group],pairs)
 }
-const sheets=['faces48','party48'].map(name=>read('../../web/'+name+'.png'))
+const sheets=['faces48','party48'].map(name=>read(P.web(name+'.png')))
 for(const [col,[kind,,,,names]] of party.entries()){
   for(const [row,name] of names.entries()){
     const id=kind+'-'+row

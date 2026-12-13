@@ -3,8 +3,8 @@
 //   node aurora/battle/release.cjs           核对：拷贝和源一致、发布件和运行脚本和清单一致（自动检查跑这个）
 // 只用 Node 自带模块，不用 npm ci，也不要母图。
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
-const tower=path.resolve(__dirname,'../../../..')   // prototypes/dungeon-tower
-const court='art-draft/court48/'
+const P=require('../../paths.cjs')
+const tower=P.tower()
 const dest='web/company48/'
 const MANIFEST=dest+'manifest.sha256'
 // 游戏运行要的脚本和数据：美术目录里的源 → web/company48 下的同名文件
@@ -14,7 +14,7 @@ const RUNTIME=[
   'aurora/battle/stage.js','aurora/battle/stage.css',
   'aurora/studio/assemble.cjs','aurora/company/dresser.js',
   'party/people.json','treasury/layout.json','treasury/talents.json',
-].map(src=>({src:court+src,copy:dest+path.basename(src)}))
+].map(src=>({src:path.join(P.court,src),copy:dest+path.basename(src)}))
 // 美术脚本发布、游戏直接读的图（publish.cjs、party/bake.cjs、party/court.cjs、treasury/bake.cjs、faces/selected.cjs 写的）
 const ARTIFACTS=[
   dest+'catalog.json',dest+'bust-parts.png',dest+'library.json.gz',
@@ -23,7 +23,7 @@ const ARTIFACTS=[
 const TEXT=/\.(js|cjs|css|json)$/
 // 文本按 LF 算，Windows 上签出成 CRLF 也一样
 const read=file=>{
-  const data=fs.readFileSync(path.join(tower,file))
+  const data=fs.readFileSync(path.resolve(tower,file))
   return TEXT.test(file)?Buffer.from(data.toString('utf8').replace(/\r\n/g,'\n')):data
 }
 const sha=file=>crypto.createHash('sha256').update(read(file)).digest('hex')
@@ -46,10 +46,10 @@ for(const f of files()){
 }
 for(const f of listed.keys())if(!files().includes(f))problems.push(`清单里多了 ${f}`)
 for(const {src,copy} of RUNTIME)
-  if(fs.existsSync(path.join(tower,copy))&&sha(src)!==sha(copy))problems.push(`${src} 改了还没发布到 ${copy}`)
+  if(fs.existsSync(path.join(tower,copy))&&sha(src)!==sha(copy))problems.push(`${path.relative(P.repo,src)} 改了还没发布到 ${copy}`)
 if(problems.length){
   console.error('发布清单对不上：\n  '+problems.join('\n  '))
-  console.error('有意改的：在 art-draft/court48 跑 npm run release（拷运行文件、重写清单）后一起提交。')
+  console.error('有意改的：在美术仓库的 court48 跑 npm run release（拷运行文件、重写清单）后一起提交。')
   process.exit(1)
 }
 console.log(`发布清单核对通过：${files().length} 个文件。`)

@@ -1,4 +1,5 @@
 // Run from court48 after the first volume has been built.
+const P=require('../paths.cjs');process.chdir(P.court)
 const {PNG}=require('pngjs'),fs=require('node:fs'),assert=require('node:assert/strict')
 const {createHash}=require('node:crypto')
 const {boxes,read,png,sample,save}=require('../sample.cjs')
@@ -6,7 +7,7 @@ const {reduce}=require('../palette.cjs')
 const {restore}=require('../faces/resample.cjs')
 const people=require('./people.json'),fit=require('../src/fit.json')
 const cast=require('../out/manifest.json')
-const web='../../web/'
+const web=P.web()+'/'
 for(const entry of fs.readFileSync('party/sources.sha256','utf8').trim().split('\n')){
  const [sha,name]=entry.split('  ')
  assert.equal(createHash('sha256').update(fs.readFileSync('party/'+name)).digest('hex'),sha,name)

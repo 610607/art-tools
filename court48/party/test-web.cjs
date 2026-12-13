@@ -1,4 +1,5 @@
 // Requires node party/studio.cjs and a current tower build (python3 web/build.py).
+const P=require('../paths.cjs');process.chdir(P.court)
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {chromium}=require('playwright')
 const {PNG}=require('pngjs')
@@ -53,7 +54,7 @@ async function exercise(browser,width){
   assert(await p.isDisabled('#gear'))
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
 
-  await load('../../dist/index.html')
+  await load(P.tower('dist/index.html'))
   await click('#mbox [data-close]')
   // Freeze a real visitor on an unoccupied part of the lane. Check both the
   // tap target and the live response to separate HP and morale changes.

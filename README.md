@@ -2,7 +2,7 @@
 
 当前游戏使用 G 版。头像、静态全身、纸娃娃动作帧和物件都在 48 × 48 像素画布上交付。原稿与实际生成请求一起保存。重发提示词会有随机差异，改色、调整采样和检查回归都从保存的原稿开始。
 
-> 这个仓库签出到 tower 仓库（`610607/dungeon-tower`）的 `art-draft/` 目录下用，脚本按相对路径读写 tower 的 `web/` 和 `content/`，见 [AGENTS.md](AGENTS.md)。
+> 脚本读写 tower 仓库（`610607/dungeon-tower`）的 `web/` 和 `content/`：环境变量 `TOWER_ROOT` 指到 tower 签出的目录，没设时默认这个仓库签在 tower 的 `art-draft/` 下。路径都在 [court48/paths.cjs](court48/paths.cjs)，见 [AGENTS.md](AGENTS.md)。
 >
 > 母图不在仓库里（#635）：`court48/` 下的生成母图、原始出图和参考图（单张超过 100 KB 的 43 张，约 82 MB）放在 Google Drive `/game/art/library/masters/court48/`（一张一个文件，路径和仓库里一样，规范见 [AGENTS.md](AGENTS.md)“母图”），清单和校验值在 [masters.sha256](court48/masters.sha256)。游戏构建（`web/build.py`）不用它们。
 >
@@ -45,7 +45,7 @@ flowchart TD
 
 ## 重建与检查
 
-在 tower 仓库（`610607/dungeon-tower`）根目录下运行，这个仓库签出在它的 `art-draft/`。游戏构建只需要 Python 和 Pillow。美术校验另需 Node、npm，交互检查需要 Playwright 和 Chromium，可用 CHROME 指定浏览器。Playwright 不在 `package.json` 里，要另装（`npm install --no-save --package-lock=false playwright`）；浏览器默认找 `/usr/bin/chromium`，别处的用 `CHROME=<路径>`。
+下面按老接法写（这个仓库签在 tower 仓库的 `art-draft/` 下，从 tower 根目录起）；签在别处时先 `export TOWER_ROOT=<tower 目录>`，命令照样在 `court48/` 里跑。游戏构建只需要 Python 和 Pillow。美术校验另需 Node、npm，交互检查需要 Playwright 和 Chromium，可用 CHROME 指定浏览器。Playwright 不在 `package.json` 里，要另装（`npm install --no-save --package-lock=false playwright`）；浏览器默认找 `/usr/bin/chromium`，别处的用 `CHROME=<路径>`。
 
 ```sh
 cd art-draft/court48

@@ -1,3 +1,4 @@
+const P=require('./paths.cjs');process.chdir(P.court)
 const fs=require('fs'),assert=require('node:assert/strict'),{PNG}=require('pngjs')
 const {read,png}=require('./sample.cjs'),cast=require('./out/manifest.json')
 const requests=require('./prompts/v1/requests.json')
