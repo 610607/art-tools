@@ -1,8 +1,8 @@
 // Register a complete head in the same local coordinate space as other attachments.
 // The face window belongs to the G identity. Garments never participate in sampling.
 const assert=require('node:assert/strict')
-const {read,boxes,sample}=require('../../sample.cjs')
-const {reduce}=require('../../palette.cjs')
+const {read,boxes,sample}=require('../../lib/sample.cjs')
+const {reduce}=require('../../lib/palette.cjs')
 const {rest,mounts}=require('./standard.js')
 const {get}=require('./parts.cjs')
 const mannequin=require('./mannequin.cjs')

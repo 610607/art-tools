@@ -1,17 +1,13 @@
 // Run from court48 after the first volume has been built.
 const P=require('../paths.cjs');process.chdir(P.court)
 const {PNG}=require('pngjs'),fs=require('node:fs'),assert=require('node:assert/strict')
-const {createHash}=require('node:crypto')
-const {boxes,read,png,sample,save}=require('../sample.cjs')
-const {reduce}=require('../palette.cjs')
+const {boxes,read,png,sample,save}=require('../lib/sample.cjs')
+const {reduce}=require('../lib/palette.cjs')
 const {restore}=require('../faces/resample.cjs')
 const people=require('./people.json'),fit=require('../src/fit.json')
 const cast=require('../out/manifest.json')
 const web=P.dist()+'/'
-for(const entry of fs.readFileSync('party/sources.sha256','utf8').trim().split('\n')){
- const [sha,name]=entry.split('  ')
- assert.equal(createHash('sha256').update(fs.readFileSync('party/'+name)).digest('hex'),sha,name)
-}
+require('../lib/sums.cjs').verify('party/sources.sha256')
 const pair=path=>{const pic=read(path);return boxes(pic).map(box=>[pic,box])}
 const portraits=pair('party/src/p4.png'),bodies=pair('party/src/m4.png'),items=pair('src/g3.png')
 const sheet=png(48*9,48*12),faces=png(48*9,48*4)

@@ -2,7 +2,7 @@
 // 进游戏点一遍的那半在 tower 仓库的 playtest/art-party.js。
 const P=require('../paths.cjs');process.chdir(P.court)
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const {chromium}=require('playwright')
+const {launch}=require('../lib/browser.cjs')
 const {PNG}=require('pngjs')
 const output='party/out/'
 async function exercise(browser,width){
@@ -60,7 +60,7 @@ async function exercise(browser,width){
   await p.close()
 }
 async function main(){
-  const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox']})
+  const b=await launch()
   try{for(const w of [390,1280])await exercise(b,w)}finally{await b.close()}
 }
 main().catch(e=>{console.error(e.stack.slice(0,1100));process.exitCode=1})

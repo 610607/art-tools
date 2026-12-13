@@ -70,7 +70,7 @@ function bake(motion){
 // Share only the motion tracks, capes and ornaments. The two historical
 // character kits and their intermediate out/g images are not build inputs.
 function equipment(){
-  const {read,boxes}=require('../../sample.cjs')
+  const {read,boxes}=require('../../lib/sample.cjs')
   const {pieces,get}=require('../../fitting/motion/parts.cjs')
   const {compile}=require('../../fitting/motion/compile.cjs')
   const {sampleParts}=require('../../fitting/motion/head-kit.cjs')

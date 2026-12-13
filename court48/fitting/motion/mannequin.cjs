@@ -1,4 +1,4 @@
-const {png,save,read}=require('../../sample.cjs')
+const {png,save,read}=require('../../lib/sample.cjs')
 const {rest,size,parents}=require('./standard.js')
 const {PNG}=require('pngjs')
 const dir='fitting/motion/attachments/'

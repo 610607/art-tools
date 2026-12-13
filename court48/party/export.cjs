@@ -1,6 +1,6 @@
 const P=require('../paths.cjs');process.chdir(P.court)
 const fs=require('node:fs'),{PNG}=require('pngjs')
-const {png,read,save}=require('../sample.cjs'),roster=require('./people.json')
+const {png,read,save}=require('../lib/sample.cjs'),roster=require('./people.json')
 const sequence=require('./sequence.cjs')
 const leaders=require('./leaders.json').leaders
 const rig=require('./party48.js')(roster,read('party/out/atlas.png').data,read('party/out/portraits.png').data)

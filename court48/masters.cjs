@@ -2,14 +2,14 @@
 //   node masters.cjs            检查、还原母图（run.cjs 开跑前先调它）。
 //   node masters.cjs export <目录>   把母图按原路径拷出去，准备传 Drive。
 // 母图缺了而环境变量 COURT48_MASTERS 指向 Drive /game/art/library/masters 在本机的那份，先还原再跑。
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const fs=require('node:fs'),path=require('node:path')
+const sums=require('./lib/sums.cjs')
 const {spawnSync}=require('node:child_process')
 const P=require('./paths.cjs')
 const root=P.repo
-const list=fs.readFileSync(path.join(__dirname,'masters.sha256'),'utf8').trim().split('\n')
-  .map(line=>line.trim().match(/^([0-9a-f]{64})\s+\*?(.+)$/)).map(m=>({sha:m[1],file:m[2]}))
+const list=sums.list(path.join(__dirname,'masters.sha256'))
 const missing=()=>list.filter(m=>!fs.existsSync(path.join(root,m.file)))
-const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+const hash=sums.shaFile
 
 // COURT48_MASTERS 指到 Drive /game/art/library/masters 在本机的那份（里面是 court48/…，和仓库里的路径一样）。
 // 也认直接指到 court48/ 那一层，或旧的 masters.tar。

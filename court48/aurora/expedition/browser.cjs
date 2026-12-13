@@ -1,10 +1,10 @@
-const {chromium}=require('playwright')
+const {launch}=require('../../lib/browser.cjs')
 const {out}=require('./sample.cjs')
 const {render,base}=require('./layers.cjs')
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
 async function main(){
- const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{})
+ const browser=await launch()
  try{
   for(const [width,height] of [[390,844],[1280,800]]){
    const page=await browser.newPage({viewport:{width,height},acceptDownloads:true})

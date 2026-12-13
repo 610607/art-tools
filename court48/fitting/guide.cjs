@@ -1,5 +1,5 @@
 // Run from court48. A registration guide, in game pixels, for the two input layouts.
-const {png,save}=require('../sample.cjs')
+const {png,save}=require('../lib/sample.cjs')
 const torso=[
 '            #######',
 '         ###+++++++##',

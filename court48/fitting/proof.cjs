@@ -1,7 +1,7 @@
 // Run after npm run build and node fitting/build.cjs. No network at preview time.
 const fs = require('node:fs')
 const {PNG} = require('pngjs')
-const {read,png} = require('../sample.cjs')
+const {read,png} = require('../lib/sample.cjs')
 const cells = require('./batches.json').flatMap(b=>b.cells)
 const bodies = cells.filter(([type])=>type==='body')
 const heads = cells.filter(([type])=>type==='head')

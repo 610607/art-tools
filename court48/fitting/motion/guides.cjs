@@ -1,7 +1,7 @@
 // Standard registration space, before stance offsets and canvas padding.
 // The same regions are consumed by sampling, pre-composite QA and ImageGen.
 const {rest,size}=require('./standard.js')
-const {png,save}=require('../../sample.cjs')
+const {png,save}=require('../../lib/sample.cjs')
 const fs=require('node:fs')
 const [bx,by]=rest.brow,[nx,ny]=rest.neck,[cx,cy]=rest.chest
 const boxes={

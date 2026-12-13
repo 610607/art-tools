@@ -1,6 +1,6 @@
 // The four new forms come pre-equipped. Use the volume's native scale and palette.
-const {read,boxes,still,save,png}=require('../sample.cjs')
-const {reduce}=require('../palette.cjs')
+const {read,boxes,still,save,png}=require('../lib/sample.cjs')
+const {reduce}=require('../lib/palette.cjs')
 const {restore}=require('../faces/resample.cjs')
 const {PNG}=require('pngjs')
 const {ids,output}=require('./evolution.json')

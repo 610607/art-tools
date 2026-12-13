@@ -2,7 +2,7 @@
 const P=require('../paths.cjs');process.chdir(P.court)
 const assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
-const {png,read,save,pix}=require('../sample.cjs')
+const {png,read,save,pix}=require('../lib/sample.cjs')
 const {mobs,bosses}=require('../treasury/layout.json')
 const special=require('../treasury/evolution.cjs')
 const result=png(9*48,6*48)

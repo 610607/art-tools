@@ -1,7 +1,7 @@
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
-const { chromium } = require('playwright')
-const {read,pix} = require('../sample.cjs')
+const {launch}=require('../lib/browser.cjs')
+const {read,pix} = require('../lib/sample.cjs')
 process.chdir(__dirname)
 const bounds = {
   'kind-novice':[[24,23,37,30],[20,21,28,24]],
@@ -28,7 +28,7 @@ for(const [id,boxes] of Object.entries(bounds)){
   }
 }
 ;(async()=>{
-  const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox']})
+  const browser=await launch()
   try{
     const page=await browser.newPage()
     const errors=[]

@@ -1,5 +1,5 @@
 const {PNG}=require('pngjs'),fs=require('fs'),assert=require('node:assert/strict')
-const {png,read,pix,boxes,sample,save,still}=require('./sample.cjs')
+const {png,read,pix,boxes,sample,save,still}=require('./lib/sample.cjs')
 const cast=require('./src/cast.json'),params=require('./src/fit.json')
 const sheets={},out={},info=[]
 function source(key,index){
@@ -47,7 +47,7 @@ fs.mkdirSync('out',{recursive:true})
 for(let [i,c] of cast.entries()){
  const src=t=>source(t+c.sheet,c.slot-1),body=still(src('m'),43,true),portrait=still(src('p'),47),icon=still(src('g'),43)
  const hand=fist(body),{layer,grip}=held(src('g'),params[i],hand)
- require('./palette.cjs').reduce([body,portrait],62);require('./palette.cjs').reduce([icon,layer],40)
+ require('./lib/palette.cjs').reduce([body,portrait],62);require('./lib/palette.cjs').reduce([icon,layer],40)
  const front=png()
  for(let y=0;y<48;y++)for(let x=0;x<48;x++){
   if(!alpha(body,x,y)||!alpha(layer,x,y))continue

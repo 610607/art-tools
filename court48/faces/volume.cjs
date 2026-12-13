@@ -4,7 +4,7 @@ const P=require('../paths.cjs');process.chdir(P.court)
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
-const {read,save}=require('../sample.cjs')
+const {read,save}=require('../lib/sample.cjs')
 const selected=require('./selected.cjs')
 const {restore}=require('./resample.cjs')
 const sheets={},originals={}
