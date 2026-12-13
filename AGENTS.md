@@ -17,17 +17,23 @@ RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610
 美术只往一个方向给游戏：出成品包 `court48/dist/`，游戏按提交号来取。美术不读写游戏仓库，这个仓库签在哪都行。
 
 - 成品包 `court48/dist/`：9 张图和数据（`party48.png`、`wardrobe48.png`、`faces48.png`、`treasury.png`、`hall.png`、`battle.png`、`company48/` 下的 `catalog.json`、`bust-parts.png`、`library.json.gz`）、全部运行脚本和数据（纸娃娃渲染器 `party48.js`、`party-layer.js`，`company48/` 下的骨架、动作、战斗适配、舞台、名录、槽位表），带清单 `dist/manifest.sha256`。目录和 tower 的 `web/` 一样。提交进仓库。
-- 出图脚本的 `--publish`、`--write` 都写 `dist/`。改了运行脚本或重出了图，跑 `npm run release`（拷运行脚本、重写清单），和改动一起提交。`npm run release:check` 核对，自动检查也跑。
+- 出图脚本的 `--publish`、`--write` 都写 `dist/`。改了运行脚本或重出了图，跑 `node run.cjs --publish`（或单跑 `npm run release`：拷运行脚本、重写清单），和改动一起提交。`npm run release:check` 核对，自动检查也跑。
 - 纸娃娃渲染器归美术：`court48/party/party48.js`、`party-layer.js`。
 - 层主名单由 tower 导出，提交在 `court48/party/leaders.json`（带 tower 的提交号）。tower 改了层主，在 tower 跑 `node playtest/art.js leaders` 拿到新名单提交到这里；tower 的检查会拦过期的名单。
 - 游戏那边：tower 的 `art.lock` 记着用哪个提交的成品包，`node playtest/art.js fetch <提交号>` 取包进 `web/`，开合并请求。“进游戏点一遍”的浏览器检查在 tower 的 `playtest/`。
 
+## 一条命令
+
+- 在 `court48/` 跑 `node run.cjs`：按步骤表（`run.cjs` 开头的 `STEPS`，39 步）从头走，读写的文件都没变的步骤跳过。`node run.cjs --list` 看步骤和目标；`node run.cjs <目标>` 只跑一个目标（旧的 `npm run` 名字都还在，现在都经它）；`--from <步骤>` 从某步起重跑；`--force` 全部重跑；`--publish` 出成品包。
+- 跳过靠记录：每一步跑时经 `run-trace.cjs` 记下读写了仓库里哪些文件，存在 `out/run-state.json`。起了浏览器的步骤看不全它读什么，每次都跑。
+- 加一步：在 `STEPS` 里按顺序加一行（要母图的写 `masters: true`，发布时要带参数的写 `publish`），要的话加进某个目标。
+
 ## 48 格图层和自动检查
 
-- 要母图的步骤（`package.json` 里经 `node layers.cjs step …` 的：切图、采样、压色）出的图提交在 `court48/layers/`，哪一步出哪些图记在 `layers/steps.json`，校验值在 `layers/manifest.sha256`。
+- 要母图的步骤（`run.cjs` 里 `masters: true` 的，经 `node layers.cjs step …` 跑：切图、采样、压色）出的图提交在 `court48/layers/`，哪一步出哪些图记在 `layers/steps.json`，校验值在 `layers/manifest.sha256`。
 - 有母图时这些步骤照常跑，跑完核对和提交的一致；不一致就报错。有意改了出图：`node layers.cjs save`，和改动一起提交，合并请求里写明为什么变。
-- 新加一个要母图的步骤：在 `package.json` 里经 `node layers.cjs step` 跑，它出、后面步骤要读的图加进 `layers/steps.json`，再 `save`。
-- 自动检查（`.github/workflows/check.yml`）跑 `npm run ci`：从图层起跑，不要母图、不要游戏仓库。
+- 新加一个要母图的步骤：在 `run.cjs` 的 `STEPS` 里写 `masters: true`，它出、后面步骤要读的图加进 `layers/steps.json`，再 `save`。
+- 自动检查（`.github/workflows/check.yml`）跑 `npm run ci`（`node run.cjs --force`）：从图层起跑，不要母图、不要游戏仓库。
 
 ## 协作
 

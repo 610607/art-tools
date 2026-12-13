@@ -1,7 +1,7 @@
 // 采样后的 48 格图层（#第 2 步）：要母图的步骤（切图、采样、压色）出的图，后面的组装、换装、动作、打包只读它们。
 // 这些图提交在 layers/ 下（路径和 court48 里一样），清单 layers/manifest.sha256，哪一步出哪些图记在 layers/steps.json。
 //
-//   node layers.cjs step <脚本> [参数]   package.json 里要母图的步骤都经这里：
+//   node layers.cjs step <脚本> [参数]   run.cjs 里要母图的步骤（masters: true）都经这里：
 //                                       有母图就照常跑，跑完核对它出的图层和仓库里的一致；
 //                                       没母图就不跑，把它的图层从 layers/ 拷回原处，记下跳过了哪一步。
 //   node layers.cjs restore              把全部图层拷回原处（自动检查用）。
@@ -51,7 +51,8 @@ function fail(title,problems){
 
 const [cmd,...rest]=process.argv.slice(2)
 if(cmd==='step'){
-  const key=rest.join(' ')
+  // 发布用的 --publish / --write 不改出的图层，按不带它们的步骤认
+  const key=rest.filter(a=>a!=='--publish'&&a!=='--write').join(' ')
   const files=steps[key]||[]
   if(haveMasters()){
     const r=spawnSync(process.execPath,[path.join(P.court,rest[0]),...rest.slice(1)],{stdio:'inherit',cwd:P.court})
