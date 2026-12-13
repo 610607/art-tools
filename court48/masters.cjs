@@ -27,7 +27,7 @@ const script=process.argv[2]
 const lack=missing()
 if(lack.length&&!restore()){
   console.log(`没有母图（缺 ${lack.length}/${list.length} 张），跳过${script?` ${script}`:''}。`)
-  console.log('要重建：把 COURT48_MASTERS 设成 masters.tar 所在目录（项目文件夹 incremental-lab/tower/court48-masters/）再跑。')
+  console.log('要重建：把 COURT48_MASTERS 设成 masters.tar 所在目录（Google Drive /game/art 的 court48-masters.tar）再跑。')
   process.exit(0)
 }
 if(!script){console.log(`母图齐了（${list.length} 张）。`);process.exit(0)}
