@@ -33,4 +33,4 @@ tower 仓库的 `.gitignore` 挡住 `art-draft/`，两边各提交各的。
 
 ## 母图
 
-`court48/` 下 43 张大图（约 82 MB）不在仓库里，清单和校验值在 `court48/masters.sha256`。从 Drive `/game/art` 取 `court48-masters.tar`，把环境变量 `COURT48_MASTERS` 指到它所在的目录，再跑 `npm run masters`。没有母图时各脚本打印“跳过”，退出码 0。
+`court48/` 下 43 张大图（约 82 MB）不在仓库里，清单和校验值在 `court48/masters.sha256`。从 Drive `/game/art` 取 `masters.tar`，把环境变量 `COURT48_MASTERS` 指到它所在的目录，再跑 `npm run masters`。没有母图时各脚本打印“跳过”，退出码 0。
