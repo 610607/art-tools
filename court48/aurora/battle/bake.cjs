@@ -38,6 +38,19 @@ function suit(face,dress){
   delete b.icon
   return b
 }
+function makeNative(){
+  const roster=require('../../party/people.json')
+  return require('../../party/party48.js')(roster,PNG.sync.read(fs.readFileSync(P.dist('party48.png'))).data)
+}
+function makeRig(art,base=makeNative()){
+  const roster=require("../../party/people.json")
+  const {solve}=require('../../fitting/motion/skeleton.js')
+  const {paint48}=require('../../fitting/motion/rig.js')
+  const {compose,dresser}=require('../company/catalog.cjs')
+  const portraits=require('./portraits.js')(PNG.sync.read(fs.readFileSync(P.out('company/bust-parts.png'))).data,
+    require('../../out/company/catalog.json'),dresser,compose)
+  return require('./adapter.js')(base,roster,art,solve,paint48,portraits)
+}
 function bake(motion){
   const {gear,poses,items,clips,capes,accessories}=motion
   const heads=ids.flatMap(f=>ids.map(h=>head(f,h)))
@@ -46,6 +59,11 @@ function bake(motion){
   assert(hats.every(Boolean))
   const safe=ids.map(f=>['doll','bust'].map(v=>extract(pack[v][f].safe).map(([x,y])=>48*y+x)))
   const data={heads,clothes,capes,items,poses,clips,gear,hats,safe,cast}
+  const overlays=require('./overlays.cjs')
+  if(fs.existsSync(overlays.root)){
+    const edits=overlays.compile(overlays.root,makeRig(data))
+    if(Object.keys(edits).length)data.overlays=edits
+  }
   fs.writeFileSync(out+'/library.json',JSON.stringify(data))
   return data
 }
@@ -82,4 +100,4 @@ if(require.main===module){
   if(process.argv.includes('--motion'))fs.writeFileSync(out+'/motion.json',JSON.stringify(equipment()))
   else bake(JSON.parse(fs.readFileSync(out+'/motion.json')))
 }
-module.exports={out,bake}
+module.exports={out,bake,makeRig,makeNative}

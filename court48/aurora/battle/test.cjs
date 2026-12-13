@@ -44,11 +44,12 @@ for(const [f,kind] of jobs.entries()){
          const {pixels,pivot,brow}=rig.render(look,clip,frame)
          assert.equal(pixels.length,9216)
          assert(pivot.every(Number.isInteger))
-         const offset=brow[0]-25+48*(brow[1]-15)
+         const at=(x,y)=>clip==='down'&&frame===3
+           ? 1+y+48*(53-x) : brow[0]-25+x+48*(brow[1]-15+y)
          const ink=new Uint32Array(pixels.buffer)
-         for(const point of art.safe[f][0])assert.equal(ink[point+offset],protectedInk[point])
+         for(const point of art.safe[f][0])assert.equal(ink[at(point%48,point/48|0)],protectedInk[point])
          // The baked 3 x 3 peg is one row below the studio rest pose.
-         for(let y=22;y<=24;y++)for(let x=21;x<=23;x++)assert(ink[y*48+x+offset])
+         for(let y=22;y<=24;y++)for(let x=21;x<=23;x++)assert(ink[at(x,y)])
          count++
        }catch(e){console.error({look,clip,frame});throw e}
      }
@@ -56,3 +57,48 @@ for(const [f,kind] of jobs.entries()){
  }
 }
 console.log({portraits,events,count,ms:Math.round(performance.now()-begin)})
+
+// 只给一套穿戴的一帧上色，源帧变化必须中止重建。
+const fs=require('node:fs'),path=require('node:path')
+const {PNG}=require('pngjs')
+const overlays=require('./overlays.cjs')
+const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'court48-'))
+try{
+ const {makeRig}=require('./bake.cjs')
+ const clean=makeRig({...art,overlays:null})
+ const look=clean.identity({kind:jobs[0],id:1},0)
+ const src=overlays.create(dir,clean,look,'walk',2)
+ const img=new PNG({width:48,height:48})
+ img.data.set([12,34,56,255])
+ fs.writeFileSync(path.join(dir,'paint.png'),PNG.sync.write(img))
+ const patched=makeRig({...art,overlays:overlays.compile(dir,clean)})
+ const result=patched.render(look,'walk',2).pixels
+ assert.deepEqual(patched.render(look,"walk",2,false).pixels,result)
+ assert.deepEqual([...result.slice(0,4)],[12,34,56,255])
+ assert.deepEqual(result.slice(4),src.slice(4))
+ for(const [l,i] of [[look,1],[{...look,hat:'cap'},2]])
+   assert.deepEqual(patched.render(l,'walk',i).pixels,clean.render(l,'walk',i).pixels)
+ assert.throws(()=>overlays.compile(dir,patched),/覆盖层过期/)
+}finally{fs.rmSync(dir,{recursive:true,force:true})}
+
+const {parents,rest,mounts}=require('../../fitting/motion/standard.js')
+const {solve}=require('../../fitting/motion/skeleton.js')
+assert.deepEqual(mounts.cape,['nearShoulder','farShoulder'])
+for(const side of ['near','far'])assert.equal(parents[side+'Hand'],side+'Elbow')
+for(const side of ['rear','lead'])assert.equal(parents[side+'Foot'],side+'Knee')
+const keys={}
+for(const [clip,times] of Object.entries(art.clips)){
+ keys[clip]=new Set()
+ for(const frame of times.keys()){
+   const {joints,key}=solve(art,{head:0,suit:0,item:0,cape:1},clip,frame)
+   assert(key)
+   keys[clip].add(key)
+   for(const name of Object.keys(rest)){
+     const {x,y}=joints[name]
+     assert([x,y].every(n=>Number.isInteger(n)&&n>=0&&n<48))
+   }
+   if(key==='prone')assert(joints.rearFoot.x-joints.brow.x>=28)
+ }
+}
+assert.equal(keys.walk.size,4)
+assert.equal(keys.idle.size,2)

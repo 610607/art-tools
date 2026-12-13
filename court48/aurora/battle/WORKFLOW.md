@@ -43,3 +43,22 @@ CHROME=/usr/bin/chromium npm run test:battle
 浏览器脚本使用本机 Chromium，可通过 CHROME 指定可执行文件。每个尺寸分别走一次自然俘获流程，另一次先补满队伍，测试换人、解锁格位、同职业换装隔离。后一项在首次自然收编后插入一名同职业俘虏作为测试数据。
 
 测试按 6 张脸 × 6 个发型 × 6 套衣装检查 216 张未戴头饰的头像。战斗测试再遍历 10 种手持状态和 37 帧动作，共 79,920 帧。头饰和披风轮换抽样。逐帧检查受保护面部像素、颈部 3 × 3 连接区及画布边界，另对比 9 种职业共 333 帧的事件和时长。像素检查不能评判姿态与发型是否美观。性能脚本只统计未命中缓存时组装一帧所花的 CPU 时间。
+
+## 人台关键帧与手修（老仓库 #644）
+
+骨架第 2 版有 15 个点，披风共用近肩、远肩。改姿势看 fitting/motion/skeleton.js 的 keys 和 beats。待机两姿、步行四姿、蓄力一姿、出手两姿、受击一姿、倒地两姿、庆祝两姿。动作之间复用待机和受击。倒地末帧分别转动头、衣装和靴子，重新放置四肢。沿用 37 帧和原来的事件时间。运行 `node aurora/battle/proof.cjs` 在 out/company/battle/ 写 proof.png 和每段 1x、3x 的循环 GIF，charge 和 strike 是 attack 的分段复核。
+
+从 court48/ 运行。先用 `npm run ci` 生成图层和动作库。以伊凡迈步第 3 帧为例（帧从 0 算）。
+
+```sh
+node aurora/battle/overlays.cjs ivan walk 2
+# 用输出的底图作参考，只在 overlays/ivan/walk-2/paint.png 上画，保留透明背景。
+node aurora/battle/bake.cjs
+node aurora/battle/proof.cjs
+node aurora/battle/test.cjs
+node aurora/battle/publish.cjs --write
+npm run release
+npm run release:check
+```
+
+提交 aurora/battle/overlays/ 下的 frame.json 和 48×48 的 paint.png，以及更新后的 dist/。脚本默认使用该人的初始穿戴。手修按脸、发型、衣装、手持、披风、帽子、动作和帧匹配，攻击还区分特效开关。透明处保留原像素，半透明处混色。手修在描边之后合成，仍须通过五官和颈部检查。重建时对未手修的整帧 RGBA 核对 SHA-256。若提示“覆盖层过期”，先把旧手修目录移出 overlays/，重新生成底图，逐像素复核后再移植笔触。

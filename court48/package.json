@@ -44,6 +44,7 @@
     "ci": "node layers.cjs restore && node gallery.cjs && node qa.cjs --assets && node qa.cjs && node party/studio.cjs && node party/export.cjs && node faces/review.cjs && node faces/selected.cjs && node aurora/company/test.cjs && node aurora/company/page.cjs && node aurora/company/browser.cjs && node aurora/battle/bake.cjs && node aurora/battle/proof.cjs && node aurora/battle/test.cjs && node aurora/battle/publish.cjs && node party/test.cjs && node party/test-court.cjs && node party/test-fit.cjs && node party/test-web.cjs && node aurora/battle/release.cjs"
   },
   "dependencies": {
+    "gifenc": "1.0.3",
     "pngjs": "7.0.0"
   }
 }
