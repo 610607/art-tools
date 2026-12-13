@@ -27,7 +27,7 @@
 
 ## 重建
 
-从包根目录或仓库的 `prototypes/dungeon-tower/art-draft/court48` 运行，使用 Node.js 20 以上版本。
+从包根目录或仓库的 `art-draft/court48` 运行，使用 Node.js 20 以上版本。
 
 ```sh
 npm ci

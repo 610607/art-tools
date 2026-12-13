@@ -12,7 +12,7 @@
     "test:gallery": "node masters.cjs test:gallery",
     "test:gallery:run": "node qa.cjs",
     "party": "node masters.cjs party",
-    "party:run": "npm run build && node party/bake.cjs && node party/studio.cjs && node party/export.cjs && node faces/review.cjs",
+    "party:run": "npm run build && node party/bake.cjs && node party/studio.cjs && node party/export.cjs && node faces/bake.cjs && node faces/review.cjs",
     "verify:game": "node masters.cjs verify:game",
     "verify:game:run": "npm run party && node qa.cjs --assets && node faces/bake.cjs && node faces/selected.cjs && node treasury/bake.cjs && node party/court.cjs",
     "test:party": "node masters.cjs test:party",

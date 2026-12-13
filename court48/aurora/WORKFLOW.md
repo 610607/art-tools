@@ -6,7 +6,7 @@
 
 | 目的 | 从仓库根目录开始 | 查看 |
 | --- | --- | --- |
-| 玩常规地城 | `cd prototypes/dungeon-tower` 后运行 `python3 web/build.py` | `dist/index.html`，沿用现有存档和解锁规则 |
+| 玩常规地城 | 在 tower 仓库根目录运行 `python3 web/build.py` | `dist/index.html`，沿用现有存档和解锁规则 |
 | 对比头像和小人 | 进入下文的美术目录，运行 `npm run workshop:company` | `out/company/index.html`，可单独切换肤色、金环和无发状态 |
 | 快速复核收编 | 在美术目录运行 `npm run workshop:battle` | `out/company/battle/game.html`，独立存档和预设开局 |
 | 复核动作与装备 | 同上 | `out/company/battle/proof.png`，每行从头像到庆祝 |
@@ -14,7 +14,7 @@
 常规地城需要 Python 3 和 Pillow。首次重建美术时还需要 Node.js 22 或更新版。
 
 ```sh
-cd prototypes/dungeon-tower/art-draft/court48
+cd art-draft/court48
 npm ci
 npm run workshop:battle
 node aurora/battle/test.cjs
