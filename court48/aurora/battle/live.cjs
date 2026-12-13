@@ -1,4 +1,5 @@
 // Smoke test the ordinary game build, including a pre-company costume.
+const P=require('../../paths.cjs')
 const assert=require('node:assert/strict')
 const path=require('node:path')
 const {chromium}=require('playwright')
@@ -9,7 +10,7 @@ async function run(browser,width,height){
   const click=s=>mobile?p.tap(s):p.click(s)
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(9000)
-  await p.route(url,r=>r.fulfill({path:path.resolve(__dirname,'../../../../dist/index.html'),contentType:'text/html'}))
+  await p.route(url,r=>r.fulfill({path:P.tower('dist/index.html'),contentType:'text/html'}))
   await p.goto(url)
   await click('#mbox [data-close]')
   assert(await p.evaluate(()=>!__T.captureOpen() && __T.state.floors[0].mobs.every(Boolean)))

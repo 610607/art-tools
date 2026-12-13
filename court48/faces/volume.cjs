@@ -1,5 +1,6 @@
 // Keep the first-volume baselines intact. Recompose the foreground and
 // equipment from the corrected body so a bow cannot restore the old mouth.
+const P=require('../paths.cjs');process.chdir(P.court)
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const {PNG}=require('pngjs')

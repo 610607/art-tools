@@ -10,6 +10,6 @@ for(const pp of Object.values(pack))for(const p of pp){
   delete p.direct
   for(const key in p)if(Buffer.isBuffer(p[key]))p[key]=p[key].toString('base64')
 }
-fs.writeFileSync(out+'/index.html',fs.readFileSync('viewer.html','utf8')
+fs.writeFileSync(out+'/index.html',fs.readFileSync(__dirname+'/viewer.html','utf8')
   .replace('/*COMPOSE*/',require('../studio/assemble.cjs').toString())
   .replace('/*PACK*/',JSON.stringify({cast,poses,tones,pack,hd,checks,toneNames,candidates:uri('candidates')})))

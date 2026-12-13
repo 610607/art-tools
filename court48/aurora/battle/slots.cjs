@@ -1,7 +1,8 @@
 // Exercise the alternate path where the reserve takes the empty position.
+const P=require('../../paths.cjs')
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict'),path=require('node:path')
-const folder=path.resolve(__dirname,'../../out/company/battle')
+const folder=P.out('company/battle')
 async function play(browser,width,height){
  const phone=width<760,url='http://localhost:8243/slots/'
  const page=await browser.newPage({viewport:{width,height},isMobile:phone,hasTouch:phone})

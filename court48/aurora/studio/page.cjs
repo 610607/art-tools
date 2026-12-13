@@ -10,7 +10,7 @@ for(const pp of Object.values(pack))for(const p of pp){
   delete p.direct
   for(const key in p)if(Buffer.isBuffer(p[key]))p[key]=p[key].toString('base64')
 }
-const html=fs.readFileSync('viewer.html','utf8')
+const html=fs.readFileSync(__dirname+'/viewer.html','utf8')
   .replace('/*COMPOSE*/',require('./assemble.cjs').toString())
   .replace('/*PACK*/',JSON.stringify({tones,cast,poses,pack,checks,toneNames,sheet,hd}))
 fs.writeFileSync(out+'/index.html',html)

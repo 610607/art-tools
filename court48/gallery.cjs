@@ -1,3 +1,4 @@
+const P=require('./paths.cjs');process.chdir(P.court)
 const fs=require('fs'),{execFileSync}=require('child_process')
 const data=require('./out/manifest.json'),requests=require('./prompts/v1/requests.json')
 const images=Object.fromEntries(['body','portrait','icon','held','front','equipped'].map(k=>[k,fs.readFileSync('out/g/'+k+'.png','base64')]))

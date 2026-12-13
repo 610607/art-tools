@@ -1,3 +1,4 @@
+const P=require('./paths.cjs');process.chdir(P.court)
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex')
 const reference=require('./prompts/v1/requests.json')

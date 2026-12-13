@@ -1,9 +1,10 @@
+const P=require('../../paths.cjs')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
 const {cast,render,base,ids,pack,tones}=require('../company/catalog.cjs')
 const split=require('../../fitting/motion/limbs.cjs')
-const out='out/company/battle'
+const out=P.out('company/battle')
 fs.mkdirSync(out,{recursive:true})
 function extract(image,mask=()=>true){
   const pixels=[]
@@ -58,7 +59,7 @@ function equipment(){
   const {mounts,rest}=require('../../fitting/motion/standard.js')
   const config=require('../../fitting/motion/attachments/jade.json')
   const request=require('../../fitting/motion/attachments/jade-request.json')
-  const src=read('fitting/motion/attachments/'+request.output)
+  const src=read(P.court+'/fitting/motion/attachments/'+request.output)
   const rects=boxes(src,config.rows,config.cols)
   const slots=config.order.filter(Boolean)
   const layers=sampleParts(src,rects,config,config.cells,slots)

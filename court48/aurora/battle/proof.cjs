@@ -1,14 +1,15 @@
+const P=require('../../paths.cjs')
 const fs=require('node:fs')
 const {PNG}=require('pngjs')
 const assert=require('node:assert/strict')
 const {out}=require('./bake.cjs')
 const art=JSON.parse(fs.readFileSync(out+'/library.json'))
 const roster=require('../../party/people.json')
-const base=require('../../../../web/party48.js')(roster,PNG.sync.read(fs.readFileSync('../../web/party48.png')).data)
+const base=require(P.web('party48.js'))(roster,PNG.sync.read(fs.readFileSync(P.web('party48.png'))).data)
 const {solve}=require('../../fitting/motion/skeleton.js')
 const {paint48}=require('../../fitting/motion/rig.js')
 const {compose,dresser}=require('../company/catalog.cjs')
-const portraits=require('./portraits.js')(PNG.sync.read(fs.readFileSync('out/company/bust-parts.png')).data,
+const portraits=require('./portraits.js')(PNG.sync.read(fs.readFileSync(P.out('company/bust-parts.png'))).data,
   require('../../out/company/catalog.json'),dresser,compose)
 const rig=require('./adapter.js')(base,roster,art,solve,paint48,portraits)
 const jobs=['novice','priest','hunter','mage','knight','bounty']

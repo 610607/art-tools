@@ -1,8 +1,9 @@
+const P=require('../paths.cjs');process.chdir(P.court)
 const fs=require('node:fs'),{PNG}=require('pngjs')
 const {png,read,save}=require('../sample.cjs'),roster=require('./people.json')
 const sequence=require('./sequence.cjs')
-const leaders=require('../../../content/tower.json').bosses.map(b=>b.from).filter(Boolean)
-const rig=require('../../../web/party48.js')(roster,read('party/out/atlas.png').data,read('party/out/portraits.png').data)
+const leaders=require(P.tower('content/tower.json')).bosses.map(b=>b.from).filter(Boolean)
+const rig=require(P.web('party48.js'))(roster,read('party/out/atlas.png').data,read('party/out/portraits.png').data)
 const root='party/out/cards'
 const manifest=[]
 for(const [kind,title,,,names] of roster)for(let id=0;id<names.length;id++){
