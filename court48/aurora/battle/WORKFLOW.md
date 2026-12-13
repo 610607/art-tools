@@ -2,7 +2,7 @@
 
 常规版构建、角色来源和发布步骤见[制作与发布流程](../WORKFLOW.md)。本页说明如何在独立存档中复核实战。
 
-用浏览器打开 `out/company/battle/game.html` 即可离线试玩。采用单独的存档键 `dicheng-company48-preview-v1`。如需保留进度，请使用同一个浏览器、文件名和目录。部分浏览器会限制本地文件写入存档。
+试玩页在 tower 仓库出：取包后 `python3 web/build.py --company`，打开 `dist/company.html` 即可离线试玩。采用单独的存档键 `dicheng-company48-preview-v1`。如需保留进度，请使用同一个浏览器、文件名和目录。部分浏览器会限制本地文件写入存档。
 
 ## 试玩路线
 
@@ -12,15 +12,15 @@
 
 ## 从母图重建
 
-使用 Node.js 22 或更新版、Python 3 和 Pillow。在原型根目录执行以下命令。
+使用 Node.js 22 或更新版。在美术仓库根目录执行以下命令。
 
 ```sh
-cd art-draft/court48
+cd court48
 npm ci
 npm run workshop:battle
 ```
 
-已有六人衣橱产物时，运行 `npm run battle:build` 可以只重建战斗版。常规 `python3 web/build.py` 不会启用这批角色。
+已有六人衣橱产物时，运行 `npm run battle:build` 可以只重建战斗版（动作库和 proof.png）。
 
 | 阶段 | 复用和检查 |
 | --- | --- |

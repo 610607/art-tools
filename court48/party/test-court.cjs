@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 const {read,save,png}=require('../sample.cjs')
 const {PNG}=require('pngjs')
 const people=require('./people.json')
-const rig=require(P.web('party48.js'))(people,...['party48','faces48','wardrobe48'].map(s=>read(P.web(s+'.png')).data))
+const rig=require('./party48.js')(people,...['party48','faces48','wardrobe48'].map(s=>read(P.dist(s+'.png')).data))
 const options=people.map(row=>row[0])
 const proof=png(9*48,6*48)
 let frames=0

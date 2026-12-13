@@ -7,7 +7,7 @@ const {gzipSync,gunzipSync}=require('node:zlib')
 const {PNG}=require('pngjs')
 const assert=require('node:assert/strict')
 const src=P.out('company')
-const dest=P.web('company48')
+const dest=P.dist('company48')
 const write=process.argv.includes('--write')
 if(write)fs.mkdirSync(dest,{recursive:true})
 for(const name of ['catalog.json','bust-parts.png','battle/library.json']){
