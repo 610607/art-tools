@@ -9,7 +9,7 @@
 > 美术脚本（`npm run` 的各项）先过 [masters.cjs](court48/masters.cjs)（#642）：母图齐了照常跑；缺了而环境变量 `COURT48_MASTERS` 指向 Drive `/game/art/library/masters` 在本机的那份，先拷回来、验哈希再跑；两样都没有就打印“跳过”、退出码 0。`.gitignore` 挡住母图，不会再提交。
 >
 > ```sh
-> export COURT48_MASTERS=/path/to/game/art/library/masters   # Windows：set COURT48_MASTERS=G:\我的云端硬盘\game\art\masters
+> export COURT48_MASTERS=/path/to/game/art/library/masters   # Windows：set COURT48_MASTERS=G:\我的云端硬盘\game\art\library\masters
 > npm run masters                                   # 只还原、检查
 > ```
 >
