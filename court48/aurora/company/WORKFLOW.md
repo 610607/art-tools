@@ -33,7 +33,7 @@
 
 ## 复现与检查
 
-在包根目录或仓库的 `prototypes/dungeon-tower/art-draft/court48` 中使用 Node.js 20 以上版本。原版双人和四人流程仍可分别执行，六人输出位于单独目录。
+在包根目录或仓库的 `art-draft/court48` 中使用 Node.js 20 以上版本。原版双人和四人流程仍可分别执行，六人输出位于单独目录。
 
 ```sh
 npm ci

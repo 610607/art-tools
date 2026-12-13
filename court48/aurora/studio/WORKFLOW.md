@@ -42,7 +42,7 @@ flowchart TD
 
 ## 复现
 
-在包含 `package.json` 的目录运行。仓库中该目录为 `prototypes/dungeon-tower/art-draft/court48`。只需 Node.js 20 以上和 pngjs 7。已有结果可离线查看。
+在包含 `package.json` 的目录运行。仓库中该目录为 `art-draft/court48`。只需 Node.js 20 以上和 pngjs 7。已有结果可离线查看。
 
 ```sh
 npm ci

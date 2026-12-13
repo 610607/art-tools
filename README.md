@@ -45,7 +45,7 @@ flowchart TD
 
 ## 重建与检查
 
-在 prototypes/dungeon-tower 下运行。游戏构建只需要 Python 和 Pillow。美术校验另需 Node、npm，交互检查需要 Playwright 和 Chromium，可用 CHROME 指定浏览器。
+在 tower 仓库（`610607/dungeon-tower`）根目录下运行，这个仓库签出在它的 `art-draft/`。游戏构建只需要 Python 和 Pillow。美术校验另需 Node、npm，交互检查需要 Playwright 和 Chromium，可用 CHROME 指定浏览器。Playwright 不在 `package.json` 里，要另装（`npm install --no-save --package-lock=false playwright`）；浏览器默认找 `/usr/bin/chromium`，别处的用 `CHROME=<路径>`。
 
 ```sh
 cd art-draft/court48
