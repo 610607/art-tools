@@ -1,5 +1,5 @@
 # 美术仓库的自动检查：不要母图、不要游戏仓库。
-# 从提交的 48 格图层（court48/layers/）起跑：图层核对、图集和页面、王庭组装、换装页、战斗动作库、
+# 从提交的 48 格图层（tower/layers/）起跑：图层核对、图集和页面、王庭组装、换装页、战斗动作库、
 # 动作和装备逐帧检查、纸娃娃复核页，最后核对成品包 dist/ 和清单。
 name: check
 on:
@@ -11,19 +11,19 @@ concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  court48:
+  tower:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: court48
+        working-directory: tower
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: court48/package-lock.json
+          cache-dependency-path: tower/package-lock.json
       - run: npm ci --ignore-scripts
       - name: 装 Playwright 和 Chromium
         run: |
