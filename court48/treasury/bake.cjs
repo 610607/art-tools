@@ -9,7 +9,7 @@ for(const line of fs.readFileSync('sources.sha256','utf8').trim().split(/\r?\n/)
   const [expected,file]=line.split('  ')
   assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),expected,file)
 }
-const target=P.web()+'/'
+const target=P.dist()+'/'
 const sheets={
   item:{cols:6,rows:4},
   mob:{cols:4,rows:3,ys:[0,351,705,1086],xs:[[0,368,728,1048,1448],[0,374,723,1057,1448],[0,364,707,1072,1448]]},

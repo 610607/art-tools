@@ -6,22 +6,22 @@
 
 | 目的 | 从仓库根目录开始 | 查看 |
 | --- | --- | --- |
-| 玩常规地城 | 在 tower 仓库根目录运行 `python3 web/build.py` | `dist/index.html`，沿用现有存档和解锁规则 |
+| 玩常规地城 | 在 tower 仓库取包后运行 `python3 web/build.py` | `dist/index.html`，沿用现有存档和解锁规则 |
 | 对比头像和小人 | 进入下文的美术目录，运行 `npm run workshop:company` | `out/company/index.html`，可单独切换肤色、金环和无发状态 |
-| 快速复核收编 | 在美术目录运行 `npm run workshop:battle` | `out/company/battle/game.html`，独立存档和预设开局 |
+| 快速复核收编 | 在 tower 仓库取包后运行 `python3 web/build.py --company` | `dist/company.html`，独立存档和预设开局 |
 | 复核动作与装备 | 同上 | `out/company/battle/proof.png`，每行从头像到庆祝 |
 
 常规地城需要 Python 3 和 Pillow。首次重建美术时还需要 Node.js 22 或更新版。
 
 ```sh
-cd art-draft/court48
+cd court48
 npm ci
 npm run workshop:battle
 node aurora/battle/test.cjs
 node aurora/battle/publish.cjs
 ```
 
-最后一条只核对重建结果与游戏内资源。换了原图或采样后，先看原寸和动作图，确认通过再按下文发布。
+最后一条只核对重建结果与成品包。换了原图或采样后，先看原寸和动作图，确认通过再按下文发布。
 
 ## 从参考图到游戏
 
@@ -44,7 +44,7 @@ flowchart TD
 2. **标定后采样。** 每个视图给整组图层共用一套坐标。分别标记近眼、远眼、鼻唇、耳根、下颌和领口。发型保留后发、前发、鬓角和遮挡关系。换发时只平移整组发片与对应掩码。发顶和长马尾须留出动作余量。光影过平、嘴鼻丢失时回查母图和采样位置。
 3. **跨批组装。** 以角色的肤色色阶重建裸臂与颈部。单独检查无发头模、无头衣装和交叉换装。衣领和胸甲在头发后面仍须完整。两批合并逻辑在 [company](company/WORKFLOW.md)。该目录的 master、revised 是历史对照，默认选稿只用 quartet 和 duo。
 4. **接入动作。** [标准骨架](../fitting/motion/standard.js)提供关节与挂点。战斗版按靴底拆分两腿，袖口和手跟随肘腕，后发跟随头部。五官保护区会挡住头饰越界的像素。近战、施法和拉弓沿用引擎已有事件。详见[实战工作流](battle/WORKFLOW.md)。
-5. **核对身份。** 访客、牢房和收编单位通过 visitorId 关联。六套形象会循环使用，同职业多人各自保存穿戴。常规版保留原有稀有来客姓名。已有旧式换装记录的成员继续用原渲染器，恢复原装后可使用新版。试玩版的初始金币、商路和牢房只在 `--company` 构建中启用。
+5. **核对身份。** 访客、牢房和收编单位通过 visitorId 关联。六套形象会循环使用，同职业多人各自保存穿戴。常规版保留原有稀有来客姓名。已有旧式换装记录的成员继续用原渲染器，恢复原装后可使用新版。试玩版的初始金币、商路和牢房只在 tower 的 `--company` 构建中启用。
 
 ## 验证与发布
 
@@ -55,16 +55,14 @@ npm install --no-save --package-lock=false playwright
 CHROME=/usr/bin/chromium npm run test:battle
 ```
 
+进游戏的收编、换装、替补检查在 tower 仓库的 `playtest/art-battle.js`。
+
 当前基准为 2,016 套衣橱组合、216 张战斗版头像、79,920 帧动作和 333 帧职业事件。头饰和披风轮换抽样。复核时尤其注意刘海盖眼、鬓角缺口、颈部悬空、手持离手和换人后串装。自动检查无法评判神态和姿态。
 
 有意更新选稿时，先把新批次的母图、请求、引用图、标定和选稿记录一起归档。核对 sources.sha256 与 review.sha256 里的变动，保留旧批次原始记录。待独立试玩通过后执行以下命令，再运行上面的完整测试。
 
 ```sh
 npm run publish:battle
-python3 ../../web/build.py
-node ../../playtest/ten-minute.test.js
-node ../../playtest/wardrobe.js
-node aurora/battle/live.cjs
 ```
 
-发布会写入 [web/company48](../../../web/company48) 下的 catalog.json、bust-parts.png 和 library.json.gz，再由 `release.cjs` 把运行脚本拷过去、重写 `manifest.sha256`（#642）。Python 构建只读 web/，构建时解压动作库，头像由浏览器按需组装。源文件、发布文件和清单一起提交，out、dist、试玩截图与依赖目录留在本地。批次登记表记录当时的试作状态，当前接入范围以[发布登记](battle/registry.json)为准。
+发布会写入 [dist/company48](../dist/company48) 下的 catalog.json、bust-parts.png 和 library.json.gz，再由 `release.cjs` 把运行脚本拷过去、重写 `dist/manifest.sha256`。提交后在 tower 仓库按提交号取包（`node playtest/art.js fetch <提交号>`），跑 `playtest/ten-minute.test.js`、`playtest/wardrobe.js`、`playtest/art-battle.js`。tower 的 Python 构建只读 web/，构建时解压动作库，头像由浏览器按需组装。源文件、发布文件和清单一起提交，out、dist、试玩截图与依赖目录留在本地。批次登记表记录当时的试作状态，当前接入范围以[发布登记](battle/registry.json)为准。

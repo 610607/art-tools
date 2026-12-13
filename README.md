@@ -2,7 +2,7 @@
 
 当前游戏使用 G 版。头像、静态全身、纸娃娃动作帧和物件都在 48 × 48 像素画布上交付。原稿与实际生成请求一起保存。重发提示词会有随机差异，改色、调整采样和检查回归都从保存的原稿开始。
 
-> 脚本读写 tower 仓库（`610607/dungeon-tower`）的 `web/` 和 `content/`：环境变量 `TOWER_ROOT` 指到 tower 签出的目录，没设时默认这个仓库签在 tower 的 `art-draft/` 下。路径都在 [court48/paths.cjs](court48/paths.cjs)，见 [AGENTS.md](AGENTS.md)。
+> 美术出成品包 `court48/dist/`（图、纸娃娃渲染器、运行脚本和数据，带清单），游戏按提交号来取，美术不读写游戏仓库，见 [AGENTS.md](AGENTS.md)。路径都在 [court48/paths.cjs](court48/paths.cjs)。
 >
 > 母图不在仓库里（#635）：`court48/` 下的生成母图、原始出图和参考图（单张超过 100 KB 的 43 张，约 82 MB）放在 Google Drive `/game/art/library/masters/court48/`（一张一个文件，路径和仓库里一样，规范见 [AGENTS.md](AGENTS.md)“母图”），清单和校验值在 [masters.sha256](court48/masters.sha256)。游戏构建（`web/build.py`）不用它们。
 >
@@ -15,7 +15,7 @@
 > npm run masters                                   # 只还原、检查
 > ```
 >
-> 游戏只读 `web/`：运行要的脚本和数据（动作骨架、战斗适配、头像、舞台、名录、槽位表）由 `npm run release` 从这里拷进 `web/company48/`，同时重写发布清单 `web/company48/manifest.sha256`（发布件和运行脚本的 sha256）。改了这些源文件、或用 `--publish` 重发了 `web/` 下的图，跑一次 `npm run release` 一起提交；`npm run publish:battle` 最后会自动跑。自动检查用 `node aurora/battle/release.cjs` 核对清单，源改了没发布、图换了没记清单都会拦。战斗面板的文字在 `locales/zh.json` 的 `ui` 下（`crew_*`、`dress_*`、`hat_*`）。
+> 成品包：运行要的脚本和数据（动作骨架、战斗适配、头像、舞台、名录、槽位表、纸娃娃渲染器）由 `npm run release` 拷进 `court48/dist/`，同时重写清单 `dist/manifest.sha256`。改了这些源文件、或用 `--publish` 重出了 `dist/` 下的图，跑一次 `npm run release` 一起提交；`npm run publish:battle` 最后会自动跑。`npm run release:check` 核对清单，源改了没进包、图换了没记清单都会拦。游戏那边按提交号取包。战斗面板的文字在 tower 的 `locales/zh.json` 的 `ui` 下（`crew_*`、`dress_*`、`hat_*`）。
 
 ## 从名录到画面
 
@@ -47,23 +47,21 @@ flowchart TD
 
 ## 重建与检查
 
-下面按老接法写（这个仓库签在 tower 仓库的 `art-draft/` 下，从 tower 根目录起）；签在别处时先 `export TOWER_ROOT=<tower 目录>`，命令照样在 `court48/` 里跑。游戏构建只需要 Python 和 Pillow。美术校验另需 Node、npm，交互检查需要 Playwright 和 Chromium，可用 CHROME 指定浏览器。Playwright 不在 `package.json` 里，要另装（`npm install --no-save --package-lock=false playwright`）；浏览器默认找 `/usr/bin/chromium`，别处的用 `CHROME=<路径>`。
+在 `court48/` 里跑，需要 Node、npm，交互检查需要 Playwright 和 Chromium，可用 CHROME 指定浏览器。Playwright 不在 `package.json` 里，要另装（`npm install --no-save --package-lock=false playwright`）；浏览器默认找 `/usr/bin/chromium`，别处的用 `CHROME=<路径>`。
 
 ```sh
-cd art-draft/court48
+cd court48
 npm ci --ignore-scripts
-export COURT48_MASTERS=/path/to/game/art/library/masters
+export COURT48_MASTERS=/path/to/game/art/library/masters   # 没有就只跑不要母图的步骤
 npm run verify:game
 npm run test:gallery
-python3 ../../web/build.py
 npm run test:party
-cd ../..
-node --test playtest/ten-minute.test.js
-node playtest/court.js /tmp/court-review
-node playtest/wardrobe.js /tmp/court-wardrobe
+npm run release:check
 ```
 
-- verify:game 校对第一卷提示词、原图、图层合成、两卷面部、纸娃娃图集、三名定稿和静态游戏图集。校验模式不覆盖 web 下的素材。
+进游戏点一遍在 tower 仓库：取包（`ART_TOOLS=<这个仓库> node playtest/art.js fetch --local`）后 `node playtest/art-party.js`、`node playtest/art-battle.js`。
+
+- verify:game 校对第一卷提示词、原图、图层合成、两卷面部、纸娃娃图集、三名定稿和静态游戏图集。校验模式不覆盖 dist 下的素材。
 - 检查 out/g/review.html 的头像与全身、out/g/evolution.png 的四组进阶、party/out/index.html 的换装与动作。party/out/fit.png 每行一个角色，左起为原装和九套职业装。重点看原尺寸的眼口、衣领衔接、轮廓漏绿、持物遮脸和脚底漂移。
 - 试玩检查仓库与追踪是否独立、选择状态是否清除、图鉴头像是否对应全身、首次开箱与跨层上阵是否可用。进阶全览使用测试进度，游戏开局没有提前解锁。
-- 确认变更后，按影响范围运行 node party/bake.cjs --publish、node party/court.cjs --publish 或 node treasury/bake.cjs --publish，重新构建和校验。历史请求引用的母图应按批次存档。淘汰试稿可从 Git 历史查找，不再进入构建或分发。
+- 确认变更后，按影响范围运行 node party/bake.cjs --publish、node party/court.cjs --publish 或 node treasury/bake.cjs --publish，再 `npm run release`，重新校验。历史请求引用的母图应按批次存档。淘汰试稿可从 Git 历史查找，不再进入构建或分发。

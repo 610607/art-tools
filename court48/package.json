@@ -30,18 +30,18 @@
     "workshop:battle": "node masters.cjs workshop:battle",
     "workshop:battle:run": "npm run workshop:company && npm run battle:build",
     "battle:build": "node masters.cjs battle:build",
-    "battle:build:run": "node layers.cjs step aurora/battle/bake.cjs --motion && node aurora/battle/bake.cjs && node aurora/battle/proof.cjs && node aurora/battle/game-build.cjs",
+    "battle:build:run": "node layers.cjs step aurora/battle/bake.cjs --motion && node aurora/battle/bake.cjs && node aurora/battle/proof.cjs",
     "publish:battle": "node masters.cjs publish:battle",
     "publish:battle:run": "npm run workshop:battle && node aurora/battle/test.cjs && node aurora/battle/publish.cjs --write && node aurora/battle/release.cjs --write",
     "test:battle": "node masters.cjs test:battle",
-    "test:battle:run": "npm run workshop:battle && node aurora/battle/test.cjs && node aurora/battle/publish.cjs && node aurora/battle/browser.cjs && node aurora/battle/slots.cjs",
+    "test:battle:run": "npm run workshop:battle && node aurora/battle/test.cjs && node aurora/battle/publish.cjs",
     "test:company": "node masters.cjs test:company",
     "test:company:run": "npm run workshop:company && node aurora/company/browser.cjs",
     "masters": "node masters.cjs",
     "release": "node aurora/battle/release.cjs --write",
     "release:check": "node aurora/battle/release.cjs",
     "layers": "node layers.cjs check",
-    "ci": "node layers.cjs restore && node gallery.cjs && node qa.cjs --assets && node qa.cjs && node faces/selected.cjs && node aurora/company/test.cjs && node aurora/company/page.cjs && node aurora/company/browser.cjs && node aurora/battle/bake.cjs"
+    "ci": "node layers.cjs restore && node gallery.cjs && node qa.cjs --assets && node qa.cjs && node party/studio.cjs && node party/export.cjs && node faces/review.cjs && node faces/selected.cjs && node aurora/company/test.cjs && node aurora/company/page.cjs && node aurora/company/browser.cjs && node aurora/battle/bake.cjs && node aurora/battle/proof.cjs && node aurora/battle/test.cjs && node aurora/battle/publish.cjs && node party/test.cjs && node party/test-court.cjs && node party/test-fit.cjs && node party/test-web.cjs && node aurora/battle/release.cjs"
   },
   "dependencies": {
     "pngjs": "7.0.0"

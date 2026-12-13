@@ -7,7 +7,7 @@ const {reduce}=require('../palette.cjs')
 const {restore}=require('../faces/resample.cjs')
 const people=require('./people.json'),fit=require('../src/fit.json')
 const cast=require('../out/manifest.json')
-const web=P.web()+'/'
+const web=P.dist()+'/'
 for(const entry of fs.readFileSync('party/sources.sha256','utf8').trim().split('\n')){
  const [sha,name]=entry.split('  ')
  assert.equal(createHash('sha256').update(fs.readFileSync('party/'+name)).digest('hex'),sha,name)

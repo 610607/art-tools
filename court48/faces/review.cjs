@@ -48,7 +48,7 @@ for(const c of cast){
   }
   card(c.id,c.name,labels[c.group],pairs)
 }
-const sheets=['faces48','party48'].map(name=>read(P.web(name+'.png')))
+const sheets=['faces48','party48'].map(name=>read(P.dist(name+'.png')))
 for(const [col,[kind,,,,names]] of party.entries()){
   for(const [row,name] of names.entries()){
     const id=kind+'-'+row

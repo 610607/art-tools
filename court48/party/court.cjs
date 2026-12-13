@@ -33,7 +33,7 @@ for(const [i,id] of ids.entries()){
     PNG.bitblt(p,result,0,0,48,48,i%9*48,(2*layer+Math.floor(i/9))*48)
   }
 }
-const target=P.web('wardrobe48.png')
+const target=P.dist('wardrobe48.png')
 if(process.argv.includes('--publish'))save(target,result)
 else assert.deepEqual(read(target).data,result.data,'Wardrobe masters changed')
 console.log('18 court costumes / portrait, body and held layers')

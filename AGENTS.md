@@ -14,17 +14,13 @@ RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610
 
 ## 和游戏仓库怎么接
 
-`court48/` 的脚本读写 tower 的 `web/` 和 `content/`，路径都从 [court48/paths.cjs](court48/paths.cjs) 取，不靠当前目录。tower 仓库在哪由环境变量 `TOWER_ROOT` 定；没设时按老接法找：这个仓库签在 tower 仓库的 `art-draft/` 下。
+美术只往一个方向给游戏：出成品包 `court48/dist/`，游戏按提交号来取。美术不读写游戏仓库，这个仓库签在哪都行。
 
-```sh
-git clone https://github.com/610607/dungeon-tower
-git clone https://github.com/610607/art-tools            # 签在哪都行
-export TOWER_ROOT=$PWD/dungeon-tower
-```
-
-只有 `npm run battle:build`（`workshop:battle`、`publish:battle` 里也有）要用 tower 的 `web/build.py --company`，它只认 `art-draft/court48`，这一条还得签在 tower 里（或在 `art-draft` 放一个指过来的链接）。tower 仓库的 `.gitignore` 挡住 `art-draft/`，两边各提交各的。
-
-发布：在 `court48/` 里跑 `npm run release`（或 `npm run publish:battle`，最后会自动跑它）。它把运行文件拷进 tower 的 `web/company48/`，重写清单 `web/company48/manifest.sha256`。然后**在 tower 仓库里**把 `web/` 下变了的文件开合并请求。tower 的自动检查会核对发布件和清单对得上。
+- 成品包 `court48/dist/`：9 张图和数据（`party48.png`、`wardrobe48.png`、`faces48.png`、`treasury.png`、`hall.png`、`battle.png`、`company48/` 下的 `catalog.json`、`bust-parts.png`、`library.json.gz`）、全部运行脚本和数据（纸娃娃渲染器 `party48.js`、`party-layer.js`，`company48/` 下的骨架、动作、战斗适配、舞台、名录、槽位表），带清单 `dist/manifest.sha256`。目录和 tower 的 `web/` 一样。提交进仓库。
+- 出图脚本的 `--publish`、`--write` 都写 `dist/`。改了运行脚本或重出了图，跑 `npm run release`（拷运行脚本、重写清单），和改动一起提交。`npm run release:check` 核对，自动检查也跑。
+- 纸娃娃渲染器归美术：`court48/party/party48.js`、`party-layer.js`。
+- 层主名单由 tower 导出，提交在 `court48/party/leaders.json`（带 tower 的提交号）。tower 改了层主，在 tower 跑 `node playtest/art.js leaders` 拿到新名单提交到这里；tower 的检查会拦过期的名单。
+- 游戏那边：tower 的 `art.lock` 记着用哪个提交的成品包，`node playtest/art.js fetch <提交号>` 取包进 `web/`，开合并请求。“进游戏点一遍”的浏览器检查在 tower 的 `playtest/`。
 
 ## 48 格图层和自动检查
 

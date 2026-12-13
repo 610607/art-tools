@@ -3,7 +3,7 @@ const P=require('../paths.cjs');process.chdir(P.court)
 const assert = require('node:assert/strict')
 const {png,read,save}=require('../sample.cjs')
 const people=require('./people.json')
-const rig=require(P.web('party48.js'))(people,...['party48','faces48','wardrobe48'].map(s=>read(P.web(s+'.png')).data))
+const rig=require('./party48.js')(people,...['party48','faces48','wardrobe48'].map(s=>read(P.dist(s+'.png')).data))
 const variants=people.flatMap(([kind,,,,names])=>names.map((_,id)=>rig.identity({kind,id})))
 const royals=Array.from({length:18},(_,court)=>({court,variant:0,role:court>=11?'lord':'guard'}))
 // The six knight-uniform examples with long hair, tails and wings. Compare

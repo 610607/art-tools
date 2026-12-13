@@ -57,6 +57,6 @@ npm run build
 node party/bake.cjs --publish
 node treasury/bake.cjs --publish
 npm run party
-python3 ../../web/build.py
+npm run release
 npm run test:party
 ```
