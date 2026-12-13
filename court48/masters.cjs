@@ -1,5 +1,6 @@
-// 母图不进仓库（#635、#642）。要母图的 npm 脚本都经这里：
-//   node masters.cjs <脚本名>   母图齐了就跑 `npm run <脚本名>:run`，不齐就跳过（退出码 0）。
+// 母图不进仓库（#635、#642）。npm 脚本都经这里：
+//   node masters.cjs <脚本名>   跑 `npm run <脚本名>:run`。母图不齐时只跳过要母图的步骤（layers.cjs step），
+//                               用 layers/ 里提交的图层接着跑后面的，最后列出跳过了哪几步。
 //   node masters.cjs            只检查、还原母图。
 //   node masters.cjs export <目录>   把母图按原路径拷出去，准备传 Drive。
 // 母图缺了而环境变量 COURT48_MASTERS 指向 Drive /game/art/library/masters 在本机的那份，先还原再跑。
@@ -62,13 +63,26 @@ if(process.argv[2]==='export'){
 
 const script=process.argv[2]
 const lack=missing()
-if(lack.length&&!restore()){
-  console.log(`没有母图（缺 ${lack.length}/${list.length} 张），跳过${script?` ${script}`:''}。`)
-  console.log('要重建：把 COURT48_MASTERS 设成 Google Drive /game/art/library/masters 在本机的那份再跑。')
+const noMasters=lack.length&&!restore()
+if(!script){
+  console.log(noMasters?`没有母图（缺 ${lack.length}/${list.length} 张）。`:`母图齐了（${list.length} 张）。`)
   process.exit(0)
 }
-if(!script){console.log(`母图齐了（${list.length} 张）。`);process.exit(0)}
+// 没母图时照样跑：要母图的步骤（package.json 里经 layers.cjs step 的）各自跳过，用 layers/ 里提交的图层，
+// 其余步骤照常跑。跳过了哪几步最后列出来。
+// 套着跑的（npm run 里又 npm run）记进外层的那份，由最外层列出来
+const outer=!!process.env.COURT48_SKIPPED
+const skipped=noMasters&&(process.env.COURT48_SKIPPED||path.join(require('node:os').tmpdir(),`court48-skipped-${process.pid}.txt`))
+if(skipped&&!outer)fs.writeFileSync(skipped,'')
+const env=skipped?{...process.env,COURT48_SKIPPED:skipped}:process.env
 const npm=process.env.npm_execpath
-const r=npm?spawnSync(process.execPath,[npm,'run',script+':run'],{stdio:'inherit'})
-  :spawnSync('npm',['run',script+':run'],{stdio:'inherit',shell:process.platform==='win32'})
+const r=npm?spawnSync(process.execPath,[npm,'run',script+':run'],{stdio:'inherit',env})
+  :spawnSync('npm',['run',script+':run'],{stdio:'inherit',env,shell:process.platform==='win32'})
+if(skipped&&!outer){
+  const steps=[...new Set(fs.readFileSync(skipped,'utf8').split('\n').filter(Boolean))]
+  fs.rmSync(skipped)
+  console.log(`\n没有母图（缺 ${lack.length}/${list.length} 张）：${script} 跳过了 ${steps.length} 步要母图的，用 layers/ 里的图层：`)
+  for(const s of steps)console.log('  '+s)
+  console.log('要重出这几步：把 COURT48_MASTERS 设成 Google Drive /game/art/library/masters 在本机的那份再跑。')
+}
 process.exit(r.status??1)
