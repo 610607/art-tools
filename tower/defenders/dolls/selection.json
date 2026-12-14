@@ -1,5 +1,5 @@
 {
  "_": "每人每个视图选的偏移 [dx,dy]（1/8 格）。2026-12-14 看 out/court/candidates.png 按打分第一名定的；改选稿先重跑 sample.cjs 看候选。",
- "bust": {"skeleton": [0, -1], "shade": [0, -1], "lich": [-3, 1], "doppel": [0, -1], "succubus": [2, 2]},
- "doll": {"skeleton": [0, -1], "shade": [2, -2], "lich": [1, 1], "doppel": [-1, 1], "succubus": [1, 0]}
+ "bust": {"skeleton": [0, -1], "shade": [0, -1], "lich": [-3, 1], "doppel": [0, -1], "succubus": [2, 2], "manticore": [1, -1], "hero_knight": [0, -1], "bat": [0, 0]},
+ "doll": {"skeleton": [0, -1], "shade": [2, -2], "lich": [1, 1], "doppel": [-1, 1], "succubus": [1, 0], "manticore": [-1, 0], "hero_knight": [3, 0], "bat": [-4, 1]}
 }

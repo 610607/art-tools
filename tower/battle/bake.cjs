@@ -66,8 +66,11 @@ function makeRig(art,base=makeNative()){
 }
 function bake(motion){
   const {gear,poses,items,clips,capes,accessories}=motion
-  const heads=ids.flatMap(f=>ids.map(h=>head(f,h)))
-  const clothes=ids.flatMap(f=>ids.map(d=>suit(f,d)))
+  // 守方的头、发型、衣装不进冒险者衣柜（设计者 2026-12-14），反过来也不穿：只烘同一边的组合，
+  // 另一边的位置留空（下标照旧是 脸×人数+发型或衣装）。
+  const kin=(a,b)=>(cast[a].group==='court')===(cast[b].group==='court')
+  const heads=ids.flatMap(f=>ids.map(h=>kin(f,h)?head(f,h):null))
+  const clothes=ids.flatMap(f=>ids.map(d=>kin(f,d)?suit(f,d):null))
   const hats=['jade-pin','jade-cap'].map(id=>accessories[id])
   assert(hats.every(Boolean))
   const safe=ids.map(f=>['doll','bust'].map(v=>extract(pack[v][f].safe).map(([x,y])=>48*y+x)))
@@ -106,7 +109,33 @@ function equipment(){
     }
     accessories[id]={id,owner,slot,joint,offset:[x-bx,y-by],w,h,pixels}
   }
-  return {...compile(pieces([],true),true),accessories}
+  const motion={...compile(pieces([],true),true),accessories}
+  extras(motion)
+  return motion
+}
+// 职业以外的手持（第 10 种起）：图从第一卷的装备母图取，九个角度和职业手持同一套取法（defenders/party/bake.cjs），
+// 握点对 [24,24]；动作借一条现成的轨迹。配置在 battle/extras.json。
+function extras(motion){
+  const {read,boxes,sample}=require('../lib/sample.cjs')
+  const {reduce}=require('../lib/palette.cjs')
+  const angles=[-28,0,18,34,55,76,96,118,143]
+  for(const e of require('./extras.json').items){
+    const pic=read(P.court+'/'+e.source),box=boxes(pic)[e.cell]
+    const [w,h,x,y]=e.fit
+    const tiles=angles.map(deg=>{
+      const a=deg*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a)
+      return sample(pic,box,w,h,{angle:a,x:24-w*x*cs+h*y*sn,y:24-w*x*sn-h*y*cs,focus:.3,contrast:1.17})
+    })
+    reduce(tiles,40)
+    motion.gear.push(tiles.map(t=>{
+      const pixels=extract(t.data).map(([u,v,c])=>[u-24,v-24,c])
+      return {pixels,right:Math.max(...pixels.map(p=>p[0])),bottom:Math.max(...pixels.map(p=>p[1]))}
+    }))
+    const from=motion.items.findIndex(i=>i.track===e.track)
+    assert(from>0,'没有这条动作轨迹：'+e.track)
+    motion.poses.push(motion.poses[from])
+    motion.items.push({id:e.id,name:e.name,track:e.track})
+  }
 }
 // 两步：--motion 从母图（jade.png、wings.png）取动作、披风和饰品，写 motion.json（采样后的图层）；
 // 不带参数读 motion.json 组装 library.json。没有母图时 motion.json 从 layers/ 还原。

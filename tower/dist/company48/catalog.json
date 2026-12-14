@@ -152,7 +152,8 @@
       "group": "court",
       "sheet": "b",
       "cell": 0,
-      "suit": 0
+      "suit": 0,
+      "gear": "scythe"
     },
     {
       "id": "lich",
@@ -189,6 +190,52 @@
       "sheet": "a",
       "cell": 0,
       "suit": 0
+    },
+    {
+      "id": "manticore",
+      "name": "美杜莎",
+      "job": "层主",
+      "hair": "蛇发金冠",
+      "dress": "白绿长裙",
+      "tone": 0,
+      "group": "court",
+      "sheet": "a",
+      "cell": 1,
+      "suit": 1,
+      "limbs": {
+        "leg": [
+          "1b0c24",
+          "8a7460",
+          "c9b79a",
+          "ede2c8",
+          "fff8e6"
+        ],
+        "arm": "skin"
+      }
+    },
+    {
+      "id": "hero_knight",
+      "name": "圣骑士",
+      "job": "层主",
+      "hair": "金色乱发",
+      "dress": "银甲蓝披",
+      "tone": 1,
+      "group": "court",
+      "sheet": "a",
+      "cell": 3,
+      "suit": 3
+    },
+    {
+      "id": "bat",
+      "name": "吸血鬼",
+      "job": "部下",
+      "hair": "白绺黑发",
+      "dress": "绯领黑衣",
+      "tone": 8,
+      "group": "court",
+      "sheet": "b",
+      "cell": 3,
+      "suit": 3
     }
   ],
   "poses": {
@@ -744,6 +791,11 @@
       1710,
       1711
     ],
+    [],
+    [],
+    [
+      1711
+    ],
     []
   ],
   "size": 48,
@@ -760,6 +812,9 @@
     2,
     2,
     2,
+    3,
+    3,
+    3,
     3,
     3,
     3,

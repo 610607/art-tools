@@ -5,7 +5,7 @@ const {PNG}=require('pngjs')
 const P=require('../../paths.cjs')
 const {rig,jobs}=require('../../battle/proof.cjs')
 const order=[['idle',0],['walk',2],['attack',2],['attack',4],['hurt',2],['down',3],['cheer',3]]
-const GEAR={skeleton:'novice',shade:'none',lich:'priest',doppel:'noble',succubus:'mage'}
+const GEAR={skeleton:'novice',shade:'scythe',lich:'priest',doppel:'noble',succubus:'mage',manticore:'mage',hero_knight:'knight',bat:'novice'}
 const looks=[...jobs.map((kind,f)=>rig.identity({kind,id:f+1},0)),...rig.defenders.map(id=>rig.defender(id,GEAR[id]))]
 function sheet(scale){
   const W=48*scale,R=54*scale

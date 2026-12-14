@@ -2,11 +2,13 @@ const assert=require('node:assert/strict')
 const {rig,art,jobs,base:native}=require('./proof.cjs')
 const roster=require('../defenders/party/people.json')
 const {render,base}=require('../defenders/dolls/catalog.cjs')
-const tools=['none',...roster.map(r=>r[0])]
+// 九种职业手持，加职业以外的（幽月镰）
+const tools=['none',...roster.map(r=>r[0]),...require('./extras.json').items.map(i=>i.id)]
+const crew=c=>c.group!=='court'
 const capes=['none','court','moon','sun','dusk','pine']
 const hats=['none','pin','cap']
 const begin=performance.now()
-let count=0,portraits=0,events=0
+let count=0,portraits=0,events=0,mixed=0
 for(const [n,[kind]] of roster.entries()){
  const v={kind,id:n+1}
  for(const [clip,times] of Object.entries(art.clips))for(const frame of times.keys()){
@@ -31,6 +33,8 @@ for(const [f,kind] of jobs.entries()){
  }
  for(const [h,hair] of art.cast.entries())for(const [d,dress] of art.cast.entries()){
    const o={...l,hair:hair.id,outfit:dress.id}
+   // 守方的发型、衣装不进冒险者衣柜：动作库里没有，要了就报错
+   if(!crew(hair)||!crew(dress)){assert.throws(()=>rig.render(o,'idle',0),/do not mix/);mixed++;continue}
    const portrait=rig.portrait(o)
    assert.deepEqual(portrait,render('bust',{...base(f),hair:h,dress:d}))
    portraits++
@@ -59,7 +63,7 @@ for(const [f,kind] of jobs.entries()){
    }
  }
 }
-console.log({portraits,events,count,ms:Math.round(performance.now()-begin)})
+console.log({portraits,events,count,mixed,ms:Math.round(performance.now()-begin)})
 
 // 只给一套穿戴的一帧上色，源帧变化必须中止重建。
 const fs=require('node:fs'),path=require('node:path')

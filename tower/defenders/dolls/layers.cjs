@@ -118,6 +118,8 @@ function bake(view,who){
     dst.side.fill(0,4*i,4*i+4)
     dst.occlusion.fill(255,4*i,4*i+4)
   }
+  // 战斗小人的衣装：母图里离身体老远的几格碎点（星光、碎边）丢掉
+  if(doll)for(const g of components(i=>dst.cloth[4*i+3]||dst.peg[4*i+3]))if(g.length<=4)for(const i of g)for(const key of ['cloth','peg','pegIndex'])dst[key].fill(0,4*i,4*i+4)
   // strict（冒险者六人批）：头像换给别人以后也要连成一块。
   //   脖子：头的轮廓标得略小时，下巴边上会剩几格算成脖子，换了脸就悬空。只留最大的一块。
   //   领口：自己的下巴把领口中间全挡住的（商人），换个小脸中间是空的。同一行两边都有衣服的空格补成脖子。

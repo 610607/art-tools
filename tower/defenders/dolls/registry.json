@@ -1,130 +1,177 @@
 {
-  "id": "court-dolls",
-  "status": "wired",
-  "size": 48,
-  "masters": [
-    "bust-a-v1",
-    "bust-a",
-    "under-a",
-    "rear-a",
-    "suits-a-v1",
-    "suits-a",
-    "bust-b",
-    "under-b",
-    "rear-b",
-    "suits-b"
-  ],
-  "note": "守方第一批人形进纸娃娃。每张胸像母图 2×2 四人，衣装母图四套一排；cell 是胸像里第几格，suit 是衣装里第几套。a 组母图里的美杜莎、圣骑士和 b 组的吸血鬼这批不用。tone 接在冒险者四种肤色后面（4 起），见 tones。",
-  "tones": [
-    {
-      "name": "骨白",
-      "colors": [
-        "241a26",
-        "4a3f4d",
-        "7a6f78",
-        "a59a9c",
-        "c9bfba",
-        "e2dbd2",
-        "f1ece4",
-        "fbf8f2"
-      ]
-    },
-    {
-      "name": "幽影",
-      "colors": [
-        "07060d",
-        "0d0b18",
-        "141225",
-        "1c1934",
-        "262346",
-        "322f5a",
-        "423f70",
-        "56538a"
-      ]
-    },
-    {
-      "name": "霜骨",
-      "colors": [
-        "1d2033",
-        "3d4666",
-        "66749a",
-        "8f9fc0",
-        "b4c3dc",
-        "d3def0",
-        "e8f0fa",
-        "f7fbff"
-      ]
-    }
-  ],
-  "cast": [
-    {
-      "id": "skeleton",
-      "name": "骷髅兵",
-      "job": "部下",
-      "hair": "无发",
-      "dress": "钢甲红巾",
-      "tone": 4,
-      "group": "court",
-      "sheet": "a",
-      "cell": 2,
-      "suit": 2,
-      "limbs": {
-        "leg": [
-          "1b0c24",
-          "5c5a6e",
-          "8f8ea3",
-          "c3c3d1",
-          "ecedf3"
-        ]
-      }
-    },
-    {
-      "id": "shade",
-      "name": "死神",
-      "job": "层主",
-      "hair": "黑曜兜帽",
-      "dress": "残破黑袍",
-      "tone": 5,
-      "group": "court",
-      "sheet": "b",
-      "cell": 0,
-      "suit": 0
-    },
-    {
-      "id": "lich",
-      "name": "巫妖",
-      "job": "层主",
-      "hair": "金冠银发",
-      "dress": "紫金王袍",
-      "tone": 6,
-      "group": "court",
-      "sheet": "b",
-      "cell": 1,
-      "suit": 1
-    },
-    {
-      "id": "doppel",
-      "name": "幻术师",
-      "job": "层主",
-      "hair": "羽饰礼帽",
-      "dress": "紫金礼服",
-      "tone": 0,
-      "group": "court",
-      "sheet": "b",
-      "cell": 2,
-      "suit": 2
-    },
-    {
-      "id": "succubus",
-      "name": "魅魔",
-      "job": "层主",
-      "hair": "卷角粉发",
-      "dress": "高领黑裙",
-      "tone": 1,
-      "group": "court",
-      "sheet": "a",
-      "cell": 0,
-      "suit": 0
-    }
-  ]
+ "id": "court-dolls",
+ "status": "wired",
+ "size": 48,
+ "masters": [
+  "bust-a-v1",
+  "bust-a",
+  "under-a",
+  "rear-a",
+  "suits-a-v1",
+  "suits-a",
+  "bust-b",
+  "under-b",
+  "rear-b",
+  "suits-b"
+ ],
+ "note": "守方人形进纸娃娃。每张胸像母图 2×2 四人，衣装母图四套一排；cell 是胸像里第几格，suit 是衣装里第几套。tone 是全流程肤色表的下标：0–3 冒险者原有，4–6 这里的 tones，7 起是 adventurers/sextet 加的。gear 是这个守方默认拿的手持（rig.defender 不给手持时用）。",
+ "tones": [
+  {
+   "name": "骨白",
+   "colors": [
+    "241a26",
+    "4a3f4d",
+    "7a6f78",
+    "a59a9c",
+    "c9bfba",
+    "e2dbd2",
+    "f1ece4",
+    "fbf8f2"
+   ]
+  },
+  {
+   "name": "幽影",
+   "colors": [
+    "07060d",
+    "0d0b18",
+    "141225",
+    "1c1934",
+    "262346",
+    "322f5a",
+    "423f70",
+    "56538a"
+   ]
+  },
+  {
+   "name": "霜骨",
+   "colors": [
+    "1d2033",
+    "3d4666",
+    "66749a",
+    "8f9fc0",
+    "b4c3dc",
+    "d3def0",
+    "e8f0fa",
+    "f7fbff"
+   ]
+  }
+ ],
+ "cast": [
+  {
+   "id": "skeleton",
+   "name": "骷髅兵",
+   "job": "部下",
+   "hair": "无发",
+   "dress": "钢甲红巾",
+   "tone": 4,
+   "group": "court",
+   "sheet": "a",
+   "cell": 2,
+   "suit": 2,
+   "limbs": {
+    "leg": [
+     "1b0c24",
+     "5c5a6e",
+     "8f8ea3",
+     "c3c3d1",
+     "ecedf3"
+    ]
+   }
+  },
+  {
+   "id": "shade",
+   "name": "死神",
+   "job": "层主",
+   "hair": "黑曜兜帽",
+   "dress": "残破黑袍",
+   "tone": 5,
+   "group": "court",
+   "sheet": "b",
+   "cell": 0,
+   "suit": 0,
+   "gear": "scythe"
+  },
+  {
+   "id": "lich",
+   "name": "巫妖",
+   "job": "层主",
+   "hair": "金冠银发",
+   "dress": "紫金王袍",
+   "tone": 6,
+   "group": "court",
+   "sheet": "b",
+   "cell": 1,
+   "suit": 1
+  },
+  {
+   "id": "doppel",
+   "name": "幻术师",
+   "job": "层主",
+   "hair": "羽饰礼帽",
+   "dress": "紫金礼服",
+   "tone": 0,
+   "group": "court",
+   "sheet": "b",
+   "cell": 2,
+   "suit": 2
+  },
+  {
+   "id": "succubus",
+   "name": "魅魔",
+   "job": "层主",
+   "hair": "卷角粉发",
+   "dress": "高领黑裙",
+   "tone": 1,
+   "group": "court",
+   "sheet": "a",
+   "cell": 0,
+   "suit": 0
+  },
+  {
+   "id": "manticore",
+   "name": "美杜莎",
+   "job": "层主",
+   "hair": "蛇发金冠",
+   "dress": "白绿长裙",
+   "tone": 0,
+   "group": "court",
+   "sheet": "a",
+   "cell": 1,
+   "suit": 1,
+   "limbs": {
+    "leg": [
+     "1b0c24",
+     "8a7460",
+     "c9b79a",
+     "ede2c8",
+     "fff8e6"
+    ],
+    "arm": "skin"
+   }
+  },
+  {
+   "id": "hero_knight",
+   "name": "圣骑士",
+   "job": "层主",
+   "hair": "金色乱发",
+   "dress": "银甲蓝披",
+   "tone": 1,
+   "group": "court",
+   "sheet": "a",
+   "cell": 3,
+   "suit": 3
+  },
+  {
+   "id": "bat",
+   "name": "吸血鬼",
+   "job": "部下",
+   "hair": "白绺黑发",
+   "dress": "绯领黑衣",
+   "tone": 8,
+   "group": "court",
+   "sheet": "b",
+   "cell": 3,
+   "suit": 3
+  }
+ ]
 }
