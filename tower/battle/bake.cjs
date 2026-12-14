@@ -17,6 +17,8 @@ function head(face,hair){
   const img=render('doll',{...base(face),hair,mode:'wig'},(i,k)=>t[i]=k)
   const h={id:cast[face].id,group:'company',hair:extract(img,i=>t[i]==='back'),
     face:extract(img,i=>t[i]&&t[i]!=='back'),fringe:[],throat:[]}
+  // 脸这一层里属于头发的格子（刘海、鬓角）记第四项 1，换发色（#12）只换这些。
+  for(const p of h.face)if(['front','side'].includes(t[p[0]+48*p[1]]))p.push(1)
   return h
 }
 function suit(face,dress){
@@ -58,7 +60,8 @@ function bake(motion){
   const hats=['jade-pin','jade-cap'].map(id=>accessories[id])
   assert(hats.every(Boolean))
   const safe=ids.map(f=>['doll','bust'].map(v=>extract(pack[v][f].safe).map(([x,y])=>48*y+x)))
-  const data={heads,clothes,capes,items,poses,clips,gear,hats,safe,cast}
+  const ramps=require('./ramps.json')
+  const data={heads,clothes,capes,items,poses,clips,gear,hats,safe,cast,ramps}
   const overlays=require('./overlays.cjs')
   if(fs.existsSync(overlays.root)){
     const edits=overlays.compile(overlays.root,makeRig(data))
