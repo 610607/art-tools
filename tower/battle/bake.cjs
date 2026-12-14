@@ -2,7 +2,7 @@ const P=require('../paths.cjs')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
-// 十一人的目录：六名冒险者加守方人形（defenders/dolls）
+// 全部人的目录：十二名冒险者加守方人形（defenders/dolls）
 const CATALOG='../defenders/dolls/catalog.cjs'
 const {cast,render,base,ids,pack,tones,out:catalogOut}=require(CATALOG)
 const split=require('../motion/limbs.cjs')
@@ -40,9 +40,9 @@ function suit(face,dress){
   }
   const b=split({layer:tile,id:cast[dress].id},extract(tile.data))
   delete b.icon
-  // 四肢色阶（守方那批起）：腿不再跟袖子一个色，取这套衣服大腿那一段的颜色；
+  // 四肢色阶（守方那批、冒险者六人批，目录里带 sheet 的）：腿不再跟袖子一个色，取这套衣服大腿那一段的颜色；
   // 目录里写了 limbs 的照写的来：色阶（5 个十六进制色，描边在前），或 "skin" 用穿着者的肤色。
-  if(cast[dress].group==='court'){
+  if(cast[dress].sheet){
     const limbs=cast[dress].limbs||{}
     const skin=()=>[b.sleeve[0],...[2,3,4,6].map(k=>Buffer.from([...tones[cast[face].tone][k],255]).readUInt32BE(0))]
     const ramp=v=>v==='skin'?skin():v.map(h=>parseInt(h+'ff',16))

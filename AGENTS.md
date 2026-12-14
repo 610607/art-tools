@@ -11,7 +11,7 @@
 - `tower/`：tower 的全部美术（月蚀王庭 48 格），见 [README.md](README.md)。2026-12-13 第 6 步从 `court48/` 改名：
   - `lib/`：两条线共用的切图采样、压色、起浏览器、校验清单，按请求文件出母图的 `imagegen.cjs`（接口地址和密钥走环境变量，不进仓库）。
   - `defenders/`：守方（层主、部下、小怪、道具图标）：`src/` 第一卷母图和名录，`faces/` G 版面部，`party/` 第二卷差分和纸娃娃渲染器，`treasury/` 宝库和大厅，加第一卷的出图、图鉴、检查脚本。 `dolls/` 守方人形进纸娃娃（和冒险者同一套图层、骨架，见 [tower/defenders/dolls/WORKFLOW.md](tower/defenders/dolls/WORKFLOW.md)），`beasts/` 非人形守方整只出图（见 [tower/defenders/beasts/README.md](tower/defenders/beasts/README.md)）。
-  - `adventurers/`：冒险者：`duo/` 双人批（原 aurora/studio）、`quartet/` 四人批（原 aurora/expedition）、`dress/` 六人合并换装（原 aurora/company），加 `raw/`、`light-study/`、`guide.cjs`。
+  - `adventurers/`：冒险者：`duo/` 双人批（原 aurora/studio）、`quartet/` 四人批（原 aurora/expedition）、`sextet/` 六人批（走守方人形那套流程）、`dress/` 十二人合并换装（原 aurora/company），加 `raw/`、`light-study/`、`guide.cjs`。
   - `motion/`：动作骨架和人台（原 fitting/motion）；`fitting/`：跨批次换装实验。
   - `battle/`：战斗小人、复核图、发布和成品包清单（原 aurora/battle）。
   - `layers/`、`dist/`、`run.cjs`、`masters.cjs`、`paths.cjs`：图层、成品包、一条命令、母图、路径。
@@ -31,7 +31,7 @@ RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610
 
 ## 一条命令
 
-- 在 `tower/` 跑 `node run.cjs`：按步骤表（`run.cjs` 开头的 `STEPS`，46 步）从头走，读写的文件都没变的步骤跳过。`node run.cjs --list` 看步骤和目标；`node run.cjs <目标>` 只跑一个目标（旧的 `npm run` 名字都还在，现在都经它）；`--from <步骤>` 从某步起重跑；`--force` 全部重跑；`--publish` 出成品包。
+- 在 `tower/` 跑 `node run.cjs`：按步骤表（`run.cjs` 开头的 `STEPS`，48 步）从头走，读写的文件都没变的步骤跳过。`node run.cjs --list` 看步骤和目标；`node run.cjs <目标>` 只跑一个目标（旧的 `npm run` 名字都还在，现在都经它）；`--from <步骤>` 从某步起重跑；`--force` 全部重跑；`--publish` 出成品包。
 - 跳过靠记录：每一步跑时经 `run-trace.cjs` 记下读写了仓库里哪些文件，存在 `out/run-state.json`。起了浏览器的步骤看不全它读什么，每次都跑。
 - 加一步：在 `STEPS` 里按顺序加一行（要母图的写 `masters: true`，发布时要带参数的写 `publish`），要的话加进某个目标。
 

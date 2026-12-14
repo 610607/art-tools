@@ -8,7 +8,7 @@ const jobs=require('./looks.cjs')
 const order=[['idle',0],['walk',2],['attack',2],['attack',4],['hurt',2],['down',3],['cheer',3]]
 // 一格 3 倍。战斗小人 48×54（#16），头像 48×48，都贴底。
 const w=144*8,R=3*54
-const sheet=new PNG({width:w,height:R*6})
+const sheet=new PNG({width:w,height:R*jobs.length})
 sheet.data.fill(Buffer.from('342f4aff','hex'))
 const looks=[]
 for(const [f,kind] of jobs.entries()){

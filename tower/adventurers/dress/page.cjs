@@ -3,7 +3,7 @@ const fs=require('node:fs')
 const catalog=require(out+'/catalog.json')
 const data=path=>fs.readFileSync(out+'/'+path+'.png').toString('base64')
 const payload={
- catalog,checks:require(out+'/checks.json'),colors:require('../guide.cjs').tones.map(c=>c.name),
+ catalog,checks:require(out+'/checks.json'),colors:JSON.parse(fs.readFileSync(require('../../paths.cjs').out('sextet/manifest.json'))).toneNames,
  atlases:views.map(v=>data(v+'-parts')),
  previous:ids.slice(0,3).map(i=>views.map(v=>data('four/'+v+'/'+cast[i].id)))
 }

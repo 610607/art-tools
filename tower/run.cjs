@@ -34,7 +34,7 @@ const STEPS=[
   {id:'faces-selected',run:'defenders/faces/selected.cjs',publish:'--publish'},
   {id:'treasury',run:'defenders/treasury/bake.cjs',masters:true,publish:'--publish'},
   {id:'court',run:'defenders/party/court.cjs',masters:true,publish:'--publish'},
-  // 冒险者：双人批（studio）、四人批（expedition）、六人合并换装（company）
+  // 冒险者：双人批（studio）、四人批（expedition）、六人批（sextet），合并换装（company）
   {id:'studio-candidates',run:'adventurers/duo/candidates.cjs',masters:true},
   {id:'studio-test',run:'adventurers/duo/test.cjs',masters:true},
   {id:'studio-check',run:'adventurers/duo/check.cjs',masters:true},
@@ -47,10 +47,13 @@ const STEPS=[
   {id:'expedition-browser',run:'adventurers/quartet/browser.cjs',masters:true},
   {id:'company-sample',run:'adventurers/quartet/sample.cjs --company',masters:true},
   {id:'company-layers',run:'adventurers/quartet/test.cjs --company',masters:true},
+  // 冒险者六人批（骑士、牧师、弓手、商人、贵族、赏金猎人）：取样和分层照守方人形那套
+  {id:'sextet-sample',run:'adventurers/sextet/sample.cjs',masters:true},
+  {id:'sextet-layers',run:'adventurers/sextet/layers.cjs',masters:true},
   {id:'company-test',run:'adventurers/dress/test.cjs'},
   {id:'company-page',run:'adventurers/dress/page.cjs'},
   {id:'company-browser',run:'adventurers/dress/browser.cjs'},
-  // 守方人形进纸娃娃（第一批：骷髅兵、死神、巫妖、幻术师、魅魔）：取样、图层、十一人的换装目录
+  // 守方人形进纸娃娃（第一批：骷髅兵、死神、巫妖、幻术师、魅魔）：取样、图层、带守方的全目录
   {id:'court-sample',run:'defenders/dolls/sample.cjs',masters:true},
   {id:'court-layers',run:'defenders/dolls/layers.cjs',masters:true},
   {id:'court-catalog',run:'defenders/dolls/catalog.cjs'},
@@ -88,7 +91,7 @@ T['workshop:studio']=['studio-candidates','studio-test','studio-check','studio-p
 T['test:studio']=[...T['workshop:studio'],'studio-browser']
 T['workshop:expedition']=['expedition-sample','expedition-test','expedition-sheet','expedition-page']
 T['test:expedition']=[...T['workshop:expedition'],'expedition-browser']
-T['workshop:company']=[...T['workshop:studio'],...T['workshop:expedition'],'company-sample','company-layers','company-test','company-page']
+T['workshop:company']=[...T['workshop:studio'],...T['workshop:expedition'],'company-sample','company-layers','sextet-sample','sextet-layers','company-test','company-page']
 T['test:company']=[...T['workshop:company'],'company-browser']
 T['workshop:court']=['court-sample','court-layers','court-catalog']
 T.beasts=['beasts','beasts-test']

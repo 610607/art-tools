@@ -1,5 +1,6 @@
 const {launch}=require('../../lib/browser.cjs')
 const {out,render,base,cast,ids}=require('./catalog.cjs')
+const L=ids.at(-1) // 挨个点完队伍以后停在最后一人
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
 async function main(){
@@ -32,10 +33,10 @@ async function main(){
    await check(base(0))
    await page.screenshot({path:out+'/view-'+width+'.png',fullPage:true})
    for(const i of ids){await click('team',i);await check(base(i))}
-   await click('mode',0);assert(await page.locator('#movie').isDisabled());await check({...base(5),mode:'head'})
-   await click('hair',1);await check({...base(5),mode:'wig',hair:1})
+   await click('mode',0);assert(await page.locator('#movie').isDisabled());await check({...base(L),mode:'head'})
+   await click('hair',1);await check({...base(L),mode:'wig',hair:1})
    await click('dress',0);await click('face',4);await click('skin',3);await click('pose',1)
-   const a={...base(4),skin:3,dress:0,hair:1,jewel:5,pose:'rise'}
+   const a={...base(4),skin:3,dress:0,hair:1,jewel:base(L).jewel,pose:'rise'}
    await check(a)
    for(const [id,v] of [['saveB','bust'],['saveD','doll']])
     assert.deepEqual(PNG.sync.read(await download(id)).data,Buffer.from(render(v,a)))

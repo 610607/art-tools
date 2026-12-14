@@ -23,7 +23,7 @@
 |---|---|---|
 | `court-sample` | `sample.cjs` | 每人每个视图 8×8 个偏移出候选（`out/court/candidates.png`）和打分 |
 | `court-layers` | `layers.cjs` | 按 `selection.json` 取样，分图层，写 `out/court/` |
-| `court-catalog` | `catalog.cjs` | 和冒险者并成十一人的目录（`out/court/all/`），成品包的 `catalog.json`、`bust-parts.png` 用这份 |
+| `court-catalog` | `catalog.cjs` | 和冒险者并成一份目录（`out/court/all/`），成品包的 `catalog.json`、`bust-parts.png` 用这份 |
 | `court-test` | `test.cjs` | 组合检查、动作质检 |
 | `court-board` | `board.cjs` | 对比图 `out/court/compare.png` |
 
@@ -53,6 +53,6 @@
 
 ## 游戏怎么用
 
-- 冒险者照旧，`cast` 只列六名冒险者。
+- 冒险者照旧，`cast` 只列冒险者（现在十二名）。
 - 守方：`rig.defender(id, 手持)` 得到一身，再 `rig.render(look, 动作, 帧)`、`rig.portrait(look)`。id 是 `skeleton`、`shade`、`lich`、`doppel`、`succubus`。名录在 `attach.court`。
 - 图朝右，守方由游戏镜像。

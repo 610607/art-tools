@@ -1,0 +1,8 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1024x1024",
+ "prompt": "Create the clean bare-head reference layer for this square 2x2 paper doll sheet. ONLY remove the hair and headwear from all four busts; everything else stays pixel for pixel: same poses, eyes, eyebrows, faces, ears, necks, shoulders and clothing, no changes to any subject position, scale or framing at all.\nTop left (knight): remove ALL the blonde hair and the braid. Fully bald smooth head in the same light peach skin, keep the ear, the cheek scar, eyes and mouth.\nTop right (priest): remove ALL the white curly hair. Fully bald smooth head in the same deep ebony skin, keep the white eyebrows, ear, eyes and smile.\nBottom left (archer): remove ALL the red hair, the braid and the white feather. Fully bald smooth head in the same tanned skin, keep freckles, ear, eyes and smile. The quiver, arrows and fur collar stay.\nBottom right (merchant): remove ALL the brown hair, the topknot and its gold band. Fully bald smooth round head in the same apricot skin, KEEP the moustache, the bushy eyebrows, rosy cheeks, ear and grin.\nFull dome rising above the brow and a round occiput behind the ear on screen left for every head, same cel shading and skin tone as each face, dark aubergine outline around each bare head. Reveal the entire back of each neck, collar and both shoulders behind where hair was. No remaining locks, stubble on the scalp or sideburns. Keep the exact same palette, lighting, angle and chunky pixel art style. Flat #ff00ff magenta background wherever hair or headwear was removed. Preserve all original costume details.",
+ "referenced_image_paths": [
+  "bust-a.png"
+ ]
+}
