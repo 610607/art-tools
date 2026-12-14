@@ -278,5 +278,173 @@
    "hurt": 62.7,
    "cheer": 19
   }
+ },
+ "manticore": {
+  "idle": {
+   "jitter": 5.4,
+   "neck": 1.2,
+   "bob": 1,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "walk": {
+   "jitter": 0.6,
+   "neck": 1.4,
+   "bob": 2,
+   "float": 0,
+   "slide": 9,
+   "edge": 0
+  },
+  "attack": {
+   "jitter": 6.9,
+   "neck": 1.8,
+   "bob": 2,
+   "float": 0,
+   "slide": 6,
+   "edge": 1
+  },
+  "hurt": {
+   "jitter": 5.8,
+   "neck": 1.9,
+   "bob": 3,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "down": {
+   "jitter": 0,
+   "neck": 4.4,
+   "bob": 20,
+   "float": 0,
+   "slide": 0,
+   "edge": 1
+  },
+  "cheer": {
+   "jitter": 15,
+   "neck": 2,
+   "bob": 2,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "apart": {
+   "walk": 42.8,
+   "attack": 68.4,
+   "hurt": 65.5,
+   "cheer": 19.3
+  }
+ },
+ "hero_knight": {
+  "idle": {
+   "jitter": 0.2,
+   "neck": 0.3,
+   "bob": 1,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "walk": {
+   "jitter": 0.9,
+   "neck": 1.1,
+   "bob": 2,
+   "float": 0,
+   "slide": 11,
+   "edge": 0
+  },
+  "attack": {
+   "jitter": 5.4,
+   "neck": 2.3,
+   "bob": 2,
+   "float": 0,
+   "slide": 6,
+   "edge": 1
+  },
+  "hurt": {
+   "jitter": 1.1,
+   "neck": 0.4,
+   "bob": 3,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "down": {
+   "jitter": 0,
+   "neck": 11.4,
+   "bob": 19,
+   "float": 0,
+   "slide": 0,
+   "edge": 1
+  },
+  "cheer": {
+   "jitter": 16.2,
+   "neck": 3.9,
+   "bob": 2,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "apart": {
+   "walk": 47.6,
+   "attack": 66.4,
+   "hurt": 60.2,
+   "cheer": 20.4
+  }
+ },
+ "bat": {
+  "idle": {
+   "jitter": 0.4,
+   "neck": 0.3,
+   "bob": 1,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "walk": {
+   "jitter": 1.1,
+   "neck": 0.8,
+   "bob": 2,
+   "float": 0,
+   "slide": 9,
+   "edge": 0
+  },
+  "attack": {
+   "jitter": 5.2,
+   "neck": 2.5,
+   "bob": 2,
+   "float": 0,
+   "slide": 6,
+   "edge": 1
+  },
+  "hurt": {
+   "jitter": 1.7,
+   "neck": 0.3,
+   "bob": 3,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "down": {
+   "jitter": 0,
+   "neck": 4.1,
+   "bob": 22,
+   "float": 0,
+   "slide": 0,
+   "edge": 1
+  },
+  "cheer": {
+   "jitter": 15,
+   "neck": 3.8,
+   "bob": 2,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "apart": {
+   "walk": 46.5,
+   "attack": 67.3,
+   "hurt": 62.3,
+   "cheer": 20.3
+  }
  }
 }

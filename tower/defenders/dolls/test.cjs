@@ -3,9 +3,9 @@
 //   node defenders/dolls/test.cjs --save   重记动作质检基线
 // 1 目录层（头像和战斗小人两个视图）：十一张脸 × 十二种发型（含无发）× 十一套衣装 × 各姿势，
 //   不出格、五官保护区不被盖、脖子或领口接得上头、身体在。
-// 2 动作层：守方五张脸 × 十一种发型 × 十一套衣装 × 十种手持 × 全部动作帧，
-//   画布 48×54、五官保护区原样、脖子那 3×3 格有东西。冒险者的脸戴守方的发型、衣装在 battle/test.cjs 里已经全过一遍。
-// 3 动作质检（battle/qc.cjs）：守方五人的头抖、颈错、浮起、脚滑、出框对照基线。
+// 2 动作层：守方的脸 × 守方的发型 × 守方的衣装 × 十一种手持（空手、九种职业、幽月镰）× 全部动作帧，
+//   画布 48×54、五官保护区原样、脖子那 3×3 格有东西。守方和冒险者的部件不互穿，要了就报错。
+// 3 动作质检（battle/qc.cjs）：守方各人的头抖、颈错、浮起、脚滑、出框对照基线。
 // 4 收下巴（lib/chin.cjs）：有人脸的两位（幻术师、魅魔）量一下规则会收几格，只报数不改图。
 const assert=require('node:assert/strict'),path=require('node:path')
 const {PNG}=require('pngjs')
@@ -54,14 +54,17 @@ for(const v of views)for(const face of ids){
 }
 
 // 2 动作层
-const tools=['none',...roster.map(r=>r[0])]
+const tools=['none',...roster.map(r=>r[0]),...require('../../battle/extras.json').items.map(i=>i.id)]
 const capes=['none','court','moon','sun','dusk','pine'],hats=['none','pin','cap']
 for(const id of rig.defenders){
-  const l=rig.defender(id),f=l.company
+  const l=rig.defender(id,'none'),f=l.company
+  assert.equal(rig.defender(id).gear,art.cast[f].gear||'none')
   assert.equal(art.cast[f].id,id)
   const origin=new Uint32Array(render('doll',{...base(f),mode:'head'}).buffer)
   for(const [h,hair] of art.cast.entries())for(const [d,dress] of art.cast.entries()){
     const o={...l,hair:hair.id,outfit:dress.id}
+    // 冒险者的发型、衣装守方不穿：动作库里没有，要了就报错
+    if(hair.group!=='court'||dress.group!=='court'){assert.throws(()=>rig.render(o,'idle',0),/do not mix/);continue}
     assert.deepEqual(rig.portrait(o),render('bust',{...base(f),hair:h,dress:d}))
     for(const [i,gear] of tools.entries()){
       const look={...o,gear,hat:hats[(h+d+i)%3],cape:capes[(h+f+i)%6]}
@@ -84,7 +87,7 @@ for(const id of rig.defenders){
 
 // 3 动作质检
 const qc=require('../../battle/qc.cjs')
-const looks=Object.fromEntries(rig.defenders.map(id=>[id,rig.defender(id)]))
+const looks=Object.fromEntries(rig.defenders.map(id=>[id,rig.defender(id,'none')]))
 qc.check({rig,art,looks},{file:path.join(__dirname,'qc.json'),save:process.argv.includes('--save')})
 
 // 4 收下巴：只量不改
