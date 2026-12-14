@@ -113,3 +113,27 @@ assert.equal(keys.idle.size,2)
  assert.equal(qc.compare(worse,now).bad.length,3)
  assert.equal(qc.compare(now,now).bad.length,0)
 }
+
+// 色阶换色（#12）：不换色时不受影响（上面全部对照照旧）；换色只动头发和衣服主色，描边不动；色阶名写错就报错。
+{
+ const l={...rig.identity({kind:jobs[1],id:2},0),gear:'none',cape:'none',hat:'none'}
+ const t={...l,tint:{hair:'raven',cloth:'navy'}}
+ assert.notEqual(rig.face(l),rig.face(t))
+ assert.notEqual(rig.frameKey(l,'idle',0),rig.frameKey(t,'idle',0))
+ for(const [clip,times] of Object.entries(art.clips))for(const i of times.keys()){
+  const a=rig.render(l,clip,i).pixels,b=rig.render(t,clip,i).pixels
+  let changed=0
+  for(let k=0;k<a.length;k+=4){
+   assert.equal(a[k+3],b[k+3])
+   const same=a[k]===b[k]&&a[k+1]===b[k+1]&&a[k+2]===b[k+2]
+   if(!same){changed++;assert((a[k]+2*a[k+1]+a[k+2])/4>=48,'描边被换了色')}
+  }
+  assert(changed>0,clip+i)
+ }
+ const p=rig.portrait(l,true),q=rig.portrait(t,true)
+ assert.notDeepEqual(p,q)
+ assert.deepEqual(rig.portrait({...l,tint:{}},true),p)
+ assert.throws(()=>rig.render({...l,tint:{hair:'nope'}},'idle',0),/Unknown hair ramp/)
+ for(const kind of ['hair','cloth'])for(const [id,r] of Object.entries(rig.ramps[kind]))
+  assert(r.length>=4&&r.every(h=>/^#[0-9a-f]{6}$/.test(h)),kind+' '+id)
+}
