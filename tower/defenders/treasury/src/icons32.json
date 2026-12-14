@@ -1,0 +1,182 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1536x1024",
+ "prompt": "Redraw the attached sheet of 24 pixel-art UI icons (SIX columns, FOUR rows, same order, same subjects, same colours, same positions) as clean, deliberate, hand-placed 32x32 pixel art. Every icon is drawn on a true 32x32 pixel grid shown enlarged: each art pixel is a crisp uniform square block about 6 screen pixels wide, perfectly grid-aligned, NO blur, NO soft shading, NO antialiasing, NO gradients, NO noise or dithering speckle. The attached sheet has the right palette but its details are mushy. Make the details BOLD and HIGH CONTRAST and readable even when the icon is shown tiny: large clear rivets (2x2 art pixels with a highlight pixel), a big lock plate with a dark keyhole, thick bands, 1-art-pixel dark separation lines between plates, a clear bright highlight line along top edges, big simple gems with 3 facets, coins drawn as clear individual discs with a dark rim line. Fewer but bigger details: no tiny filigree. SHADING: each material uses exactly 4 flat, clearly separated tones: bright highlight, base, shade, deep shade. For gold: highlight #ffe4a4, base #ffc94a, shade #c98a4b, deep shade #7e5a45. For iron: #c6c9d4, #8d93a8, #5f6280, #3a3c70. For copper: #e4c4a5, #c98a4b, #7e5a45, #3a3c70. For silver: #f3f5ff, #dfe6f5, #8d93a8, #5a5eaa. For white: #ffffff, #f3f5ff, #b3b7ea, #5a5eaa. Crimson: #e99ca5, #d43a4c, #84273f. Violet: #d3bdfa, #a77bf5, #6b5199. Sky blue: #a6d9ff, #4db4ff, #3672ad. Ice: #c7e9ff, #8fd3ff, #5a5eaa. Green: #abe7b4, #57d06a, #3b8356. Fire: #fff07a, #ff8a3c, #ff5a36, #9d3e39. Stone tablets: #d9dbf4, #b3b7ea, #5a5eaa, #3a3c70. Deep navy #17183c only for keyholes, the inside of open lids, and thin inner separation lines. No other colours. NO black or dark outline around the silhouettes: the outer edge of each object is its own material colour. Keep: Row 1 six CLOSED chests identical in shape and size: iron, copper, silver with a sky-blue gem, gold, gold with crimson bands and crimson gem, white with gold bands and violet studs and gem. Row 2 the same six chests OPEN, lid up showing deep navy inside, heaped with gold coins (more coins for higher rank; sky-blue gem in 3, crimson gem in 5, big violet gem in 6). Row 3: ice-blue frost crystal with white rime; violet shockwave rings with a pale-yellow spark; fire flame with a white ghost face tip; silver-rimmed flask of green poison bursting; lavender-grey rune tablet with ice-blue hourglass; two rune tablets (sky blue and violet runes) joined by a gold plus. Row 4: crossed silver and violet swords with gold hilts and a pale-yellow spark; iron hammer with copper handle fusing sky-blue gems; crimson banner with gold down-arrow on a silver pole and stone pedestal; violet gem dropping into a gold ring with a gold curved arrow; gold war horn with crimson tassel; copper compass with white dial, crimson needle and two gold curved arrows. Each object is ONE connected shape centered in its equal square cell, filling about 75% of the cell, wide empty gutters. Uniform flat solid magenta #ff00ff backdrop. No text, no numbers, no glow, no sparkles, no cast shadows, no frames.",
+ "referenced_image_paths": [
+  "icons32-ref.png"
+ ],
+ "ids": [
+  "chest_closed.0",
+  "chest_closed.1",
+  "chest_closed.2",
+  "chest_closed.3",
+  "chest_closed.4",
+  "chest_closed.5",
+  "chest_open.0",
+  "chest_open.1",
+  "chest_open.2",
+  "chest_open.3",
+  "chest_open.4",
+  "chest_open.5",
+  "item.frost",
+  "t.rx_echo",
+  "t.rx_overburn",
+  "t.rx_toxic",
+  "t.syn_when",
+  "t.syn_and",
+  "t.syn_ally",
+  "t.auto_merge",
+  "t.auto_deploy",
+  "t.auto_socket",
+  "t.auto_raid",
+  "t.auto_region"
+ ],
+ "note": "界面图标 32 格（丙一）。colors 是 #59 的界面十色、词条七色、材质色；use 是每枚许用的颜色，bake.cjs 只压到这些色的五档（亮、过渡亮、本色、过渡暗、暗）加厚底色。金的暗部借铜，银的暗部借铁。",
+ "colors": {
+  "night": "221f52",
+  "panel": "3a3c70",
+  "base": "17183c",
+  "well": "1f2149",
+  "stone": "5a5eaa",
+  "white": "f3f5ff",
+  "mist": "b3b7ea",
+  "gold": "ffc94a",
+  "crimson": "d43a4c",
+  "orange": "ff8a3c",
+  "fire": "ff5a36",
+  "oil": "d99a3a",
+  "poison": "57d06a",
+  "dark": "a77bf5",
+  "blade": "4db4ff",
+  "bounty": "fff07a",
+  "ice": "8fd3ff",
+  "iron": "8d93a8",
+  "copper": "c98a4b",
+  "silver": "dfe6f5"
+ },
+ "use": {
+  "chest_closed.0": [
+   "iron"
+  ],
+  "chest_closed.1": [
+   "copper"
+  ],
+  "chest_closed.2": [
+   "silver",
+   "iron",
+   "blade",
+   "gold"
+  ],
+  "chest_closed.3": [
+   "gold",
+   "copper"
+  ],
+  "chest_closed.4": [
+   "gold",
+   "crimson",
+   "copper"
+  ],
+  "chest_closed.5": [
+   "white",
+   "gold",
+   "dark"
+  ],
+  "chest_open.0": [
+   "iron",
+   "gold"
+  ],
+  "chest_open.1": [
+   "copper",
+   "gold"
+  ],
+  "chest_open.2": [
+   "silver",
+   "blade",
+   "iron",
+   "gold"
+  ],
+  "chest_open.3": [
+   "copper",
+   "gold"
+  ],
+  "chest_open.4": [
+   "crimson",
+   "copper",
+   "gold"
+  ],
+  "chest_open.5": [
+   "dark",
+   "white",
+   "gold"
+  ],
+  "item.frost": [
+   "ice",
+   "white",
+   "stone"
+  ],
+  "t.rx_echo": [
+   "dark",
+   "white",
+   "bounty"
+  ],
+  "t.rx_overburn": [
+   "fire",
+   "orange",
+   "bounty",
+   "white"
+  ],
+  "t.rx_toxic": [
+   "poison",
+   "silver",
+   "iron"
+  ],
+  "t.syn_when": [
+   "mist",
+   "stone",
+   "ice"
+  ],
+  "t.syn_and": [
+   "mist",
+   "stone",
+   "blade",
+   "dark",
+   "gold"
+  ],
+  "t.syn_ally": [
+   "silver",
+   "dark",
+   "gold",
+   "bounty",
+   "copper"
+  ],
+  "t.auto_merge": [
+   "iron",
+   "copper",
+   "blade",
+   "bounty"
+  ],
+  "t.auto_deploy": [
+   "crimson",
+   "silver",
+   "gold",
+   "mist"
+  ],
+  "t.auto_socket": [
+   "dark",
+   "gold",
+   "copper"
+  ],
+  "t.auto_raid": [
+   "gold",
+   "crimson",
+   "copper"
+  ],
+  "t.auto_region": [
+   "copper",
+   "white",
+   "crimson",
+   "gold",
+   "mist"
+  ]
+ }
+}
