@@ -48,7 +48,17 @@ for(const c of cast){
   }
   card(c.id,c.name,labels[c.group],pairs)
 }
-const sheets=['faces48','party48'].map(name=>read(P.dist(name+'.png')))
+// 全身对照用收下巴之前的图集；party48 和它只许在前三行全身的脸下半部（6–34 行）不同（#10）。
+const sheets=[read(P.dist('faces48.png')),read('defenders/party/out/atlas.png')]
+{
+ const game=read(P.dist('party48.png')),atlas=sheets[1]
+ assert.equal(game.data.length,atlas.data.length)
+ for(let k=0;k<game.data.length;k+=4){
+  if(game.data.readUInt32BE(k)===atlas.data.readUInt32BE(k))continue
+  const i=k/4,x=i%game.width,y=i/game.width|0
+  assert(y<48*3&&y%48>=6&&y%48<=34,'party48 收下巴改到了脸外：'+x+','+y)
+ }
+}
 for(const [col,[kind,,,,names]] of party.entries()){
   for(const [row,name] of names.entries()){
     const id=kind+'-'+row

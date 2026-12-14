@@ -4,6 +4,7 @@ const {PNG}=require('pngjs'),fs=require('node:fs'),assert=require('node:assert/s
 const {boxes,read,png,sample,save}=require('../../lib/sample.cjs')
 const {reduce}=require('../../lib/palette.cjs')
 const {restore}=require('../faces/resample.cjs')
+const {chinSheet}=require('../../lib/chin.cjs')
 const people=require('./people.json'),fit=require('../src/fit.json')
 const cast=require('../../out/manifest.json')
 const web=P.dist()+'/'
@@ -49,7 +50,9 @@ people.forEach(([id,,,,names],col)=>{
 assert.equal(n,16)
 save('defenders/party/out/portraits.png',faces)
 save('defenders/party/out/atlas.png',sheet)
-for(const [name,image] of [['party48',sheet],['faces48',faces]]){
+// 自动收下巴（#10）只进游戏用的 party48，atlas.png 留原样给面部复查对照。
+const game=chinSheet(sheet,people,require('../faces/regions.json'))
+for(const [name,image] of [['party48',game],['faces48',faces]]){
   const file=web+name+'.png'
   if(process.argv.includes('--publish'))save(file,image)
   else assert.deepEqual(read(file).data,image.data,name+' differs, review before --publish')
