@@ -1,0 +1,8 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "2048x1024",
+ "prompt": "Edit this headless paper doll outfit lineup. Keep the EXACT same 2:1 wide layout, scale, neck pegs, stance, body proportions and positions of hands and feet. Change ONLY two things.\nFirst outfit (succubus): close the chest. The black high-neck sleeveless dress now fully covers the chest from the gold collar down to the corset, solid black fabric with gold trim, the pink heart gem sits on the collar; no cleavage, no bare skin on the chest. Everything else of this outfit unchanged.\nThird outfit (skeleton soldier): replace the brown leather sleeves, brown gloves and dark trousers with bright clean steel-gray plate armor: steel rerebraces and vambraces on both arms, steel gauntlets, steel cuisses on the thighs, matching the bright steel of its pauldron and greaves. Overall a brighter, lighter steel-gray soldier with the same red scarf, red tattered tabard, belt and skull buckle. The ivory bone neck peg stays.\nThe second and fourth outfits stay exactly as they are. Same uniform hot magenta #ff00ff background, same pixel outlines, cel shading, saturation and brightness.",
+ "referenced_image_paths": [
+  "suits-a-v1.png"
+ ]
+}

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const {rig,art,jobs,base:native}=require('./proof.cjs')
 const roster=require('../defenders/party/people.json')
-const {render,base}=require('../adventurers/dress/catalog.cjs')
+const {render,base}=require('../defenders/dolls/catalog.cjs')
 const tools=['none',...roster.map(r=>r[0])]
 const capes=['none','court','moon','sun','dusk','pine']
 const hats=['none','pin','cap']

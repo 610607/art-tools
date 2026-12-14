@@ -1,0 +1,8 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1024x1024",
+ "prompt": "Create the clean bald-head reference layer for this square 2x2 paper doll sheet. ONLY remove the hair, horns, snakes, tiara, earrings and their shadows from all four busts. Preserve the same poses, eyes, eyebrows, face, ears (the top-left woman keeps her long pointed ear), complexions, necks, shoulders and clothing, pixel for pixel. No changes to any subject position, scale or framing at all. Fully bald smooth rounded heads with a full dome rising above the brow and a round occiput behind the ear on screen left, drawn in the same skin tones with the same cel shading; reveal the entire back of each neck, collar and both shoulders behind where the hair was. No remaining locks, stubble or sideburns. The bottom-left skeleton soldier stays exactly as it is. Keep the exact same palette, lighting, angle and chunky pixel art style, dark aubergine outline around each bald head. Flat #ff00ff magenta background wherever hair was removed. Preserve all original costume details.",
+ "referenced_image_paths": [
+  "bust-a.png"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1024x1024",
+ "prompt": "Edit this square 2x2 pixel art bust sheet. Change ONLY the chest of the top-left character (pink-haired succubus): close her dress. The open keyhole and bare cleavage below the gold collar become solid black dress fabric with dark plum folds, so the black high-neck dress fully covers her chest up to the gold collar; keep the gold collar ring, the pink heart gem, the gold-trimmed shoulder straps and her bare shoulders. No bare skin on the chest. EVERYTHING else stays exactly as it is, pixel for pixel: her face, hair, horns, ear, earring, and the other three characters completely unchanged; same positions, scale, framing, palette, outlines and chunky pixel art style. Flat #ff00ff magenta background.",
+ "referenced_image_paths": [
+  "bust-a-v1.png"
+ ]
+}

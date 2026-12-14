@@ -2,17 +2,24 @@ const P=require('../../paths.cjs')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
 const compose=require('../duo/assemble.cjs')
-const out=P.out('company')
+// make(false)：六名冒险者（out/company，换装页和它的检查用）。
+// make(true)：加上守方人形那一批（defenders/dolls，out/court/all），战斗小人和成品包用这一份。
+function make(wide){
+const out=P.out(wide?'court/all':'company')
 const read=(dir,file)=>PNG.sync.read(fs.readFileSync(path.join(dir,file))).data
-const source=d=>path.resolve(out,d)
-const batches=[source('../expedition'),source('../studio')]
+const source=d=>path.resolve(P.out('company'),d)
+const batches=[source('../expedition'),source('../studio'),...(wide?[P.out('court')]:[])]
 const manifests=batches.map(dir=>JSON.parse(fs.readFileSync(dir+'/manifest.json')))
-const {poses,tones}=manifests[0]
-assert.deepEqual(tones,manifests[1].tones)
+const {poses}=manifests[0]
+assert.deepEqual(manifests[0].tones,manifests[1].tones)
+// 守方的肤色（骨白、幽影、霜骨）接在冒险者四种肤色后面
+const tones=wide?manifests[2].tones:manifests[0].tones
+if(wide)assert.deepEqual(tones.slice(0,manifests[0].tones.length),manifests[0].tones)
 assert.deepEqual(poses,manifests[1].poses)
 const cast=[...manifests[0].cast,
  {id:'mira',name:'弥拉',job:'制图师',hair:'月牙短发',dress:'星纹斗篷',tone:0},
- {id:'suri',name:'苏梨',job:'寻宝家',hair:'头巾卷发',dress:'寻宝短衣',tone:2,earring:true}]
+ {id:'suri',name:'苏梨',job:'寻宝家',hair:'头巾卷发',dress:'寻宝短衣',tone:2,earring:true},
+ ...(wide?manifests[2].cast:[])]
 const views=['bust','doll']
 const base=face=>({face,hair:face,dress:face,skin:cast[face].tone,jewel:cast[face].earring?5:-1,pose:'idle',mode:'all'})
 const pack={},references={}
@@ -36,7 +43,8 @@ for(const view of views){
 // Positions of the shared eye line in the two registrations. Apply a single
 // integer translation to all hair layers and their masks, never to the face.
 const collarEdits=pack.bust.map(require("./seams.cjs").assignCollar)
-const anchor={bust:[[28,22],[27,23]],doll:[[26,16],[26,16]]}
+// 守方那批（第三批）和四人批用同一套取样坐标
+const anchor=wide?{bust:[[28,22],[27,23],[28,22]],doll:[[26,16],[26,16],[26,16]]}:{bust:[[28,22],[27,23]],doll:[[26,16],[26,16]]}
 const dresser=require('./dresser.js')
 const render=dresser(pack,tones,poses,anchor,compose)
 function grid(name,cells,cols,scale=1,bg){
@@ -51,15 +59,16 @@ function grid(name,cells,cols,scale=1,bg){
   }
   fs.writeFileSync(out+'/'+name+'.png',PNG.sync.write({width,height,data}))
 }
-const ids=cast.map((_,i)=>i)
+const ids=cast.map((_,i)=>i),N=ids.length
 function publish(){
   const frames=['idle','left','idle','right','rise','nod']
   const files={}
   for(const v of views){
+    fs.mkdirSync(out,{recursive:true})
     const all=ids.map(i=>render(v,base(i)))
-    grid(v,all,6)
-    grid(v+'-heads',ids.map(i=>render(v,{...base(i),mode:'head'})),6)
-    grid(v+'-swap',ids.flatMap(face=>ids.map(hair=>render(v,{...base(face),hair,dress:(hair+2)%6,jewel:-1}))),6,3,'393650ff')
+    grid(v,all,N)
+    grid(v+'-heads',ids.map(i=>render(v,{...base(i),mode:'head'})),N)
+    grid(v+'-swap',ids.flatMap(face=>ids.map(hair=>render(v,{...base(face),hair,dress:(hair+2)%N,jewel:-1}))),N,3,'393650ff')
     for(const i of ids){
       const name=cast[i].id
       grid(name+'-'+v,[all[i]],1)
@@ -67,11 +76,13 @@ function publish(){
     }
     files[v]={}
     const keys=[...new Set(pack[v].flatMap(p=>Object.keys(p).filter(k=>Buffer.isBuffer(p[k])&&(!k.endsWith('Index')||p[k].some(Boolean)))))]
-    grid(v+'-parts',keys.flatMap(k=>pack[v].map(p=>p[k]||Buffer.alloc(9216))),6)
+    grid(v+'-parts',keys.flatMap(k=>pack[v].map(p=>p[k]||Buffer.alloc(9216))),N)
     files[v]={atlas:v+'-parts.png',rows:keys}
   }
   grid('actions',ids.flatMap(i=>frames.map(pose=>render('doll',{...base(i),pose}))),frames.length)
   fs.writeFileSync(out+'/catalog.json',JSON.stringify({cast,poses,tones,anchor,files,frames,collarEdits,size:48,batches:pack.bust.map(p=>p.batch)},null,2))
 }
-module.exports={pack,cast,views,base,render,poses,tones,anchor,references,dresser,out,grid,ids,publish,compose}
-if(require.main===module)publish()
+return {pack,cast,views,base,render,poses,tones,anchor,references,dresser,out,grid,ids,publish,compose}
+}
+module.exports=Object.assign(make(false),{make})
+if(require.main===module)module.exports.publish()

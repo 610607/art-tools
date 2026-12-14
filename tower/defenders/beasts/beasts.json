@@ -1,0 +1,11 @@
+{
+  "note": "非人形守方整只出图：几个关键姿势画在一张母图上（同一缩放），不进纸娃娃。cell 是每帧的宽高，ground 是脚底那一行，height 是待机帧缩到多少格高。母图一格一个姿势，从左到右、从上到下对应 poses。图都朝右，和战斗小人一样，守方由游戏镜像。",
+  "cell": [80, 64],
+  "ground": 61,
+  "colors": 36,
+  "outline": "1f1919",
+  "beasts": [
+    {"id": "ratking", "name": "鼠王", "group": "boss", "source": "ratking", "grid": [2, 2], "height": 56,
+     "poses": ["idle", "attack", "hurt", "down"]}
+  ]
+}

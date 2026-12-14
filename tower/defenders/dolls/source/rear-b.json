@@ -1,0 +1,8 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1024x1024",
+ "prompt": "Extract the BACK HEADWEAR AND HAIR sprite layer only, for all four characters in this paper doll asset. Keep the same square 2 x 2 arrangement, same camera and all exact colors, silhouettes, scale and locations. Delete the heads, faces, skulls, masks, ears, necks, shoulders, torsos and all clothing; no skin, no bone, no eyes or facial features anywhere.\nTop left: ONLY the obsidian hood with its teal trim, as an empty hood: where the black face was, show the dark inner lining of the hood (very dark indigo, flat, no eyes). The hood ends in a ragged hem at the neck, clear magenta below it.\nTop right: ONLY the long white-silver hair as a filled-in solid mass as seen behind the skull (no hole where the skull goes; fill the hidden area with darker lavender-gray shadow locks) with the golden crown sitting on top exactly where it is.\nBottom left: ONLY the dark indigo hair as a filled-in solid mass (darker shadow locks where the face and mask were) with the purple top hat, gold band and turquoise feather exactly where they are.\nBottom right: ONLY the dark navy hair with its white forelock as a filled-in solid mass (darker shadow locks where the face was).\nIMPORTANT: every lock must END inside its own cell in a tapered tip above the bottom edge, leaving a clear magenta margin at the bottom and both sides, nothing cut off by the cell border. No text. Background solid flat bright #ff00ff. Keep each silhouette and its dimensions within the cell as close as possible to the reference, especially from the top of the headwear down to the nape. Keep hair dark under where heads were.",
+ "referenced_image_paths": [
+  "bust-b.png"
+ ]
+}
