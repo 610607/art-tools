@@ -5,13 +5,15 @@
 // 用法：node battle/qc.cjs 打表并对照基线；--save 重记基线（battle/qc.json）。
 const fs=require('node:fs'),path=require('node:path')
 const FILE=path.join(__dirname,'qc.json')
-const N=48
+const N=48 // 宽；高按帧算（#16 起战斗小人 48×54）
+const rowsOf=p=>p.length/(4*N)
 
-// 一帧的读数。brow 是额头点，头部、上身按它取行。出框只看上、左、右三边：脚底贴第 47 行是锚点，不算。
+// 一帧的读数。brow 是额头点，头部、上身按它取行。出框只看上、左、右三边：脚底贴最后一行是锚点，不算。
 function frame({pixels,brow}){
- const on=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&pixels[4*(y*N+x)+3]>0
- let top=N,bottom=-1,left=N,right=-1,edge=0
- for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(on(x,y)){
+ const M=rowsOf(pixels)
+ const on=(x,y)=>x>=0&&y>=0&&x<N&&y<M&&pixels[4*(y*N+x)+3]>0
+ let top=M,bottom=-1,left=N,right=-1,edge=0
+ for(let y=0;y<M;y++)for(let x=0;x<N;x++)if(on(x,y)){
   top=Math.min(top,y);bottom=Math.max(bottom,y);left=Math.min(left,x);right=Math.max(right,x)
   if(x===0||y===0||x===N-1)edge=1
  }
@@ -22,12 +24,13 @@ function frame({pixels,brow}){
 }
 
 // 两帧之间不同的格子占两帧不透明格并集的百分比；dx、dy 把 b 对齐到 a，用来去掉起伏和前后挪。
-function diff(a,b,rows=[0,N-1],dx=0,dy=0){
+function diff(a,b,rows=[0,rowsOf(a)-1],dx=0,dy=0){
+ const M=rowsOf(a)
  let changed=0,union=0
  for(let y=rows[0];y<=rows[1];y++)for(let x=0;x<N;x++){
   const xb=x+dx,yb=y+dy
   const i=4*(y*N+x),j=4*(yb*N+xb)
-  const pa=a[i+3]>0,pb=xb>=0&&yb>=0&&xb<N&&yb<N&&b[j+3]>0
+  const pa=a[i+3]>0,pb=xb>=0&&yb>=0&&xb<N&&yb<M&&b[j+3]>0
   if(!pa&&!pb)continue
   union++
   if(pa!==pb||a[i]!==b[j]||a[i+1]!==b[j+1]||a[i+2]!==b[j+2])changed++
@@ -46,7 +49,7 @@ function clip(frames,name){
  // 整个头挪动算在颈错和起伏里。
  const jitter=lying?0:Math.max(...frames.map(f=>{
   const dx=f.brow[0]-f0.brow[0],dy=f.brow[1]-f0.brow[1]
-  return diff(f0.pixels,f.pixels,[Math.max(0,f0.brow[1]-14),Math.min(N-1,f0.brow[1]+12)],dx,dy)
+  return diff(f0.pixels,f.pixels,[Math.max(0,f0.brow[1]-14),Math.min(rowsOf(f0.pixels)-1,f0.brow[1]+12)],dx,dy)
  }))
  const ground=Math.max(...frames.map(f=>f.bottom))
  const float=lying?0:frames.filter(f=>f.bottom<ground).length
