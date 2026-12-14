@@ -102,3 +102,14 @@ for(const [clip,times] of Object.entries(art.clips)){
 }
 assert.equal(keys.walk.size,4)
 assert.equal(keys.idle.size,2)
+
+// 动作数值质检（#8）：比 battle/qc.json 的基线差就失败。
+{
+ const qc=require('./qc.cjs')
+ const now=qc.check({rig,art,jobs})
+ // 拦得住：头抖、出框变大，迈步和待机分不开，都要报。
+ const k=jobs[0],worse=structuredClone(now)
+ worse[k].idle.jitter+=2;worse[k].walk.edge+=1;worse[k].apart.walk-=5
+ assert.equal(qc.compare(worse,now).bad.length,3)
+ assert.equal(qc.compare(now,now).bad.length,0)
+}
