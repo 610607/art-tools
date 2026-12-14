@@ -35,7 +35,7 @@
   "down": {
    "jitter": 0,
    "neck": 12.4,
-   "bob": 16,
+   "bob": 22,
    "float": 0,
    "slide": 0,
    "edge": 1
@@ -49,10 +49,10 @@
    "edge": 2
   },
   "apart": {
-   "walk": 44.3,
-   "attack": 68.3,
-   "hurt": 63.4,
-   "cheer": 26.5
+   "walk": 46.5,
+   "attack": 66.5,
+   "hurt": 60,
+   "cheer": 25.1
   }
  },
  "priest": {
@@ -74,7 +74,7 @@
   },
   "attack": {
    "jitter": 6.5,
-   "neck": 2.5,
+   "neck": 2.6,
    "bob": 2,
    "float": 0,
    "slide": 6,
@@ -91,7 +91,7 @@
   "down": {
    "jitter": 0,
    "neck": 3,
-   "bob": 17,
+   "bob": 23,
    "float": 0,
    "slide": 0,
    "edge": 1
@@ -105,10 +105,10 @@
    "edge": 2
   },
   "apart": {
-   "walk": 41.6,
-   "attack": 69.4,
-   "hurt": 65.5,
-   "cheer": 24.6
+   "walk": 43.4,
+   "attack": 67.7,
+   "hurt": 62.8,
+   "cheer": 23.5
   }
  },
  "hunter": {
@@ -130,7 +130,7 @@
   },
   "attack": {
    "jitter": 5.3,
-   "neck": 2.4,
+   "neck": 2.5,
    "bob": 2,
    "float": 0,
    "slide": 6,
@@ -147,7 +147,7 @@
   "down": {
    "jitter": 0,
    "neck": 11.6,
-   "bob": 16,
+   "bob": 22,
    "float": 0,
    "slide": 0,
    "edge": 1
@@ -161,10 +161,10 @@
    "edge": 0
   },
   "apart": {
-   "walk": 45.4,
-   "attack": 68.4,
-   "hurt": 63,
-   "cheer": 26.8
+   "walk": 47.4,
+   "attack": 66.2,
+   "hurt": 59.9,
+   "cheer": 25.3
   }
  },
  "mage": {
@@ -186,7 +186,7 @@
   },
   "attack": {
    "jitter": 3.3,
-   "neck": 2.4,
+   "neck": 2.5,
    "bob": 2,
    "float": 0,
    "slide": 6,
@@ -203,7 +203,7 @@
   "down": {
    "jitter": 0,
    "neck": 7.9,
-   "bob": 13,
+   "bob": 19,
    "float": 0,
    "slide": 0,
    "edge": 1
@@ -217,10 +217,10 @@
    "edge": 0
   },
   "apart": {
-   "walk": 44.1,
-   "attack": 69,
-   "hurt": 64,
-   "cheer": 25.5
+   "walk": 45.6,
+   "attack": 67,
+   "hurt": 60.7,
+   "cheer": 24
   }
  },
  "knight": {
@@ -242,7 +242,7 @@
   },
   "attack": {
    "jitter": 3.1,
-   "neck": 2.5,
+   "neck": 2.6,
    "bob": 2,
    "float": 0,
    "slide": 6,
@@ -259,7 +259,7 @@
   "down": {
    "jitter": 0,
    "neck": 9.9,
-   "bob": 14,
+   "bob": 20,
    "float": 0,
    "slide": 0,
    "edge": 1
@@ -273,10 +273,10 @@
    "edge": 2
   },
   "apart": {
-   "walk": 42.2,
-   "attack": 68.6,
-   "hurt": 63.6,
-   "cheer": 24.6
+   "walk": 43.8,
+   "attack": 67.1,
+   "hurt": 60.3,
+   "cheer": 23.4
   }
  },
  "bounty": {
@@ -298,7 +298,7 @@
   },
   "attack": {
    "jitter": 3.6,
-   "neck": 2.4,
+   "neck": 2.5,
    "bob": 2,
    "float": 0,
    "slide": 6,
@@ -315,7 +315,7 @@
   "down": {
    "jitter": 0,
    "neck": 7.7,
-   "bob": 15,
+   "bob": 21,
    "float": 0,
    "slide": 0,
    "edge": 1
@@ -329,10 +329,10 @@
    "edge": 2
   },
   "apart": {
-   "walk": 41.9,
-   "attack": 68.7,
-   "hurt": 64.2,
-   "cheer": 24.9
+   "walk": 43.8,
+   "attack": 66.9,
+   "hurt": 61.7,
+   "cheer": 23.7
   }
  }
 }

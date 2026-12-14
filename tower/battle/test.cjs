@@ -42,10 +42,10 @@ for(const [f,kind] of jobs.entries()){
      for(const [clip,times] of Object.entries(art.clips))for(const frame of times.keys()){
        try{
          const {pixels,pivot,brow}=rig.render(look,clip,frame)
-         assert.equal(pixels.length,9216)
+         assert.equal(pixels.length,48*54*4)
          assert(pivot.every(Number.isInteger))
          const at=(x,y)=>clip==='down'&&frame===3
-           ? 1+y+48*(53-x) : brow[0]-25+x+48*(brow[1]-15+y)
+           ? 1+y+48*(59-x) : brow[0]-25+x+48*(brow[1]-15+y)
          const ink=new Uint32Array(pixels.buffer)
          for(const point of art.safe[f][0])assert.equal(ink[at(point%48,point/48|0)],protectedInk[point])
          // The baked 3 x 3 peg is one row below the studio rest pose.
@@ -68,7 +68,7 @@ try{
  const clean=makeRig({...art,overlays:null})
  const look=clean.identity({kind:jobs[0],id:1},0)
  const src=overlays.create(dir,clean,look,'walk',2)
- const img=new PNG({width:48,height:48})
+ const img=new PNG({width:48,height:54})
  img.data.set([12,34,56,255])
  fs.writeFileSync(path.join(dir,'paint.png'),PNG.sync.write(img))
  const patched=makeRig({...art,overlays:overlays.compile(dir,clean)})
@@ -95,7 +95,16 @@ for(const [clip,times] of Object.entries(art.clips)){
    keys[clip].add(key)
    for(const name of Object.keys(rest)){
      const {x,y}=joints[name]
-     assert([x,y].every(n=>Number.isInteger(n)&&n>=0&&n<48))
+     assert(Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<48&&y>=0&&y<54)
+   }
+   // 两段腿（#16）：膝盖在髋、踝连线上或往前（脸朝右），大腿和小腿差不超过 2 格。
+   if(key!=='prone')for(const [side,leg] of ['rear','lead'].entries()){
+     const k=joints[leg+'Knee'],{hip,ankle}=solve(art,{head:0,suit:0,item:0,cape:1},clip,frame).pixel.legs[side]
+     const a=[hip,joints.pelvis.y],b=[joints[leg+'Foot'].x,ankle]
+     const cross=(b[0]-a[0])*(k.y-a[1])-(b[1]-a[1])*(k.x-a[0])
+     const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])
+     assert(cross/d(a,b)<=.75,clip+frame+leg)
+     assert(Math.abs(d(a,[k.x,k.y])-d([k.x,k.y],b))<=2,clip+frame+leg)
    }
    if(key==='prone')assert(joints.rearFoot.x-joints.brow.x>=28)
  }

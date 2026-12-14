@@ -79,7 +79,7 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
     const cape=l.role==='captive'?0:Math.max(0,capes.indexOf(l.cape))
     return {head:f*6+h,suit:f*6+d,item,cape,mode:'base'}
   }
-  function accessory(p,l,dx,dy,portrait=false,prone=false){
+  function accessory(p,l,dx,dy,portrait=false,prone=false,H=48){
     if(l.hat==='none'||!l.hat)return
     const cap=l.hat==='cap',hat=art.hats[+cap]
     const scale=portrait?1.45:1
@@ -88,8 +88,8 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
     const out=new DataView(p.buffer,p.byteOffset,p.byteLength)
     for(const [u,v,c] of hat.pixels)for(let a=Math.round(u*scale);a<Math.round((u+1)*scale);a++)
       for(let b=Math.round(v*scale);b<Math.round((v+1)*scale);b++){
-        const px=prone?1+y+b:x+a,py=prone?53-x-a:y+b
-        if(px<0||px>=48||py<0||py>=48)throw Error('Accessory outside sprite')
+        const px=prone?1+y+b:x+a,py=prone?H+5-x-a:y+b
+        if(px<0||px>=48||py<0||py>=H)throw Error('Accessory outside sprite')
         const key=(y+b-dy)*48+x+a-dx
         if(protectedAreas[l.company][+portrait].has(key))continue
         out.setUint32((py*48+px)*4,c)
@@ -108,21 +108,22 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
     const pose=solve(lib,{...opt,effects:fx},clip,i)
     const {brow,root,farHand}=pose.joints
     const pixels=paint(lib,pose)
-    if(pose.pixel.prone)accessory(pixels,l,0,0,false,true)
-    else accessory(pixels,l,brow.x-25,brow.y-15)
+    const H=pixels.length/192,n=48*H
+    if(pose.pixel.prone)accessory(pixels,l,0,0,false,true,H)
+    else accessory(pixels,l,brow.x-25,brow.y-15,false,false,H)
     // Restore the outer ink of the 48 px dolls once, after all limbs meet.
-    const raw=new Uint32Array(pixels.buffer,pixels.byteOffset,2304)
+    const raw=new Uint32Array(pixels.buffer,pixels.byteOffset,n)
     // Scan the immutable alpha mask. Writing into a second pass prevents
     // outline pixels from growing into the next row.
-    const mask=new Uint8Array(2304)
-    for(let j=0;j<2304;j++)mask[j]=pixels[j*4+3]
-    for(let j=0;j<2304;j++){
+    const mask=new Uint8Array(n)
+    for(let j=0;j<n;j++)mask[j]=pixels[j*4+3]
+    for(let j=0;j<n;j++){
       if(!mask[j] && (mask[j-48] || mask[j+48] || (j%48 && mask[j-1]) ||
           (j%48!==47 && mask[j+1])))raw[j]=outline
     }
     const edits=art.overlays?.[frameKey(l,clip,i,fx)]
     if(edits)for(const [k,r,g,b,a] of edits)pixels.set([r,g,b,a],k)
-    return {pixels,brow:[brow.x,brow.y],pivot:[root.x,root.y],hand:[farHand.x,farHand.y],event:pose.event,
+    return {pixels,size:[48,H],brow:[brow.x,brow.y],pivot:[root.x,root.y],hand:[farHand.x,farHand.y],event:pose.event,
       track:art.items[opt.item].track,ms:pose.durationMs,slots:pose.slots}
   }
   function portrait(l,large){

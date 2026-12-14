@@ -6,11 +6,11 @@ const root=path.join(__dirname,'overlays')
 const hash=p=>createHash('sha256').update(p).digest('hex')
 
 function create(dir,rig,look,clip,frame,fx=true){
-  const {pixels}=rig.render(look,clip,frame,fx)
+  const {pixels}=rig.render(look,clip,frame,fx),H=pixels.length/192
   const meta={look,clip,frame,fx,sha256:hash(pixels)}
   fs.mkdirSync(dir,{recursive:true})
   fs.writeFileSync(path.join(dir,'frame.json'),JSON.stringify(meta,null,2)+'\n',{flag:'wx'})
-  fs.writeFileSync(path.join(dir,'paint.png'),PNG.sync.write(new PNG({width:48,height:48})),{flag:'wx'})
+  fs.writeFileSync(path.join(dir,'paint.png'),PNG.sync.write(new PNG({width:48,height:H})),{flag:'wx'})
   return pixels
 }
 
@@ -26,7 +26,7 @@ function compile(dir,rig){
     const key=rig.frameKey(look,clip,frame,fx)
     if(result[key])throw Error('重复覆盖层：'+file)
     const {width,height,data}=PNG.sync.read(fs.readFileSync(path.join(path.dirname(meta),'paint.png')))
-    if(width!==48||height!==48)throw Error('覆盖层必须是 48×48：'+file)
+    if(width!==48||height!==pixels.length/192)throw Error('覆盖层要和这一帧一样大（48 宽）：'+file)
     const edits=result[key]=[]
     for(let k=0;k<data.length;k+=4){
       const alpha=data[k+3]
@@ -52,6 +52,6 @@ if(require.main===module){
   const dir=path.join(root,id,clip+'-'+frame)
   const pixels=create(dir,rig,look,clip,frame)
   const src=path.join(out,id+'-'+clip+'-'+frame+'.png')
-  fs.writeFileSync(src,PNG.sync.write({width:48,height:48,data:Buffer.from(pixels)}))
+  fs.writeFileSync(src,PNG.sync.write({width:48,height:pixels.length/192,data:Buffer.from(pixels)}))
   console.log('底图',src,'手修目录',dir)
 }
