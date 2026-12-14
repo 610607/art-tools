@@ -1,0 +1,282 @@
+{
+ "skeleton": {
+  "idle": {
+   "jitter": 0.3,
+   "neck": 0.2,
+   "bob": 1,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "walk": {
+   "jitter": 0.8,
+   "neck": 0.9,
+   "bob": 2,
+   "float": 0,
+   "slide": 10,
+   "edge": 0
+  },
+  "attack": {
+   "jitter": 6.7,
+   "neck": 2.5,
+   "bob": 2,
+   "float": 0,
+   "slide": 6,
+   "edge": 1
+  },
+  "hurt": {
+   "jitter": 1.6,
+   "neck": 0.5,
+   "bob": 3,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "down": {
+   "jitter": 0,
+   "neck": 14,
+   "bob": 22,
+   "float": 0,
+   "slide": 0,
+   "edge": 1
+  },
+  "cheer": {
+   "jitter": 20.8,
+   "neck": 4.7,
+   "bob": 2,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "apart": {
+   "walk": 50.4,
+   "attack": 65.5,
+   "hurt": 58.6,
+   "cheer": 21.2
+  }
+ },
+ "shade": {
+  "idle": {
+   "jitter": 4.9,
+   "neck": 0.4,
+   "bob": 1,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "walk": {
+   "jitter": 0.3,
+   "neck": 1.4,
+   "bob": 2,
+   "float": 0,
+   "slide": 8,
+   "edge": 0
+  },
+  "attack": {
+   "jitter": 6.8,
+   "neck": 2.3,
+   "bob": 2,
+   "float": 0,
+   "slide": 6,
+   "edge": 1
+  },
+  "hurt": {
+   "jitter": 5.3,
+   "neck": 1.4,
+   "bob": 3,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "down": {
+   "jitter": 0,
+   "neck": 7.3,
+   "bob": 19,
+   "float": 0,
+   "slide": 0,
+   "edge": 1
+  },
+  "cheer": {
+   "jitter": 14.9,
+   "neck": 2.4,
+   "bob": 2,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "apart": {
+   "walk": 44,
+   "attack": 67.4,
+   "hurt": 62.8,
+   "cheer": 19.5
+  }
+ },
+ "lich": {
+  "idle": {
+   "jitter": 5.2,
+   "neck": 0.9,
+   "bob": 1,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "walk": {
+   "jitter": 0.6,
+   "neck": 1.2,
+   "bob": 2,
+   "float": 0,
+   "slide": 11,
+   "edge": 0
+  },
+  "attack": {
+   "jitter": 7.4,
+   "neck": 1.9,
+   "bob": 2,
+   "float": 0,
+   "slide": 6,
+   "edge": 1
+  },
+  "hurt": {
+   "jitter": 5.7,
+   "neck": 1.9,
+   "bob": 3,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "down": {
+   "jitter": 0,
+   "neck": 6.5,
+   "bob": 19,
+   "float": 0,
+   "slide": 0,
+   "edge": 1
+  },
+  "cheer": {
+   "jitter": 16.7,
+   "neck": 2.8,
+   "bob": 2,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "apart": {
+   "walk": 45.7,
+   "attack": 68.5,
+   "hurt": 64.6,
+   "cheer": 19.4
+  }
+ },
+ "doppel": {
+  "idle": {
+   "jitter": 0.4,
+   "neck": 0.3,
+   "bob": 1,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "walk": {
+   "jitter": 1.1,
+   "neck": 0.9,
+   "bob": 2,
+   "float": 0,
+   "slide": 10,
+   "edge": 0
+  },
+  "attack": {
+   "jitter": 4.8,
+   "neck": 2.5,
+   "bob": 2,
+   "float": 0,
+   "slide": 6,
+   "edge": 1
+  },
+  "hurt": {
+   "jitter": 1.7,
+   "neck": 0.4,
+   "bob": 3,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "down": {
+   "jitter": 0,
+   "neck": 9.6,
+   "bob": 20,
+   "float": 0,
+   "slide": 0,
+   "edge": 1
+  },
+  "cheer": {
+   "jitter": 14.9,
+   "neck": 3.4,
+   "bob": 2,
+   "float": 0,
+   "slide": 0,
+   "edge": 0
+  },
+  "apart": {
+   "walk": 46.5,
+   "attack": 67.1,
+   "hurt": 61.8,
+   "cheer": 20.4
+  }
+ },
+ "succubus": {
+  "idle": {
+   "jitter": 7,
+   "neck": 1.7,
+   "bob": 1,
+   "float": 0,
+   "slide": 0,
+   "edge": 2
+  },
+  "walk": {
+   "jitter": 0.6,
+   "neck": 1.6,
+   "bob": 2,
+   "float": 0,
+   "slide": 9,
+   "edge": 2
+  },
+  "attack": {
+   "jitter": 8.6,
+   "neck": 2.1,
+   "bob": 2,
+   "float": 0,
+   "slide": 6,
+   "edge": 1
+  },
+  "hurt": {
+   "jitter": 7.4,
+   "neck": 2.1,
+   "bob": 3,
+   "float": 0,
+   "slide": 0,
+   "edge": 1
+  },
+  "down": {
+   "jitter": 0,
+   "neck": 3.9,
+   "bob": 21,
+   "float": 0,
+   "slide": 0,
+   "edge": 1
+  },
+  "cheer": {
+   "jitter": 17.1,
+   "neck": 2.2,
+   "bob": 2,
+   "float": 0,
+   "slide": 0,
+   "edge": 2
+  },
+  "apart": {
+   "walk": 42.2,
+   "attack": 66.6,
+   "hurt": 62.7,
+   "cheer": 19
+  }
+ }
+}

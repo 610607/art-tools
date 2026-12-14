@@ -1,0 +1,8 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1024x1024",
+ "prompt": "Extract the BACK HAIR sprite layer only, for the two women in the top row of this paper doll asset (pink-haired succubus top left, snake-haired medusa top right). Keep the same square 2 x 2 arrangement, same camera and all exact colors, hair silhouettes, hair scale and locations. Delete the heads, faces, ears, earrings, necks, shoulders, torsos, all clothing, the tiara, no skin anywhere. The top two quadrants contain ONLY a filled-in solid mass of hair as seen BEHIND the face, no hole where the skull goes: the succubus keeps her two lilac curled horns and all pink wavy hair; the medusa keeps all jade-green snakes. Fill the missing hidden areas (where face, neck, shoulders and clothes were) with darker shadow hair locks / snake coils in the exact same style and color as that person's own hair. IMPORTANT: the long hair must END inside the cell: finish every lock in a tapered curled tip (or a snake tail tip) above the bottom edge, leaving a clear magenta margin at the bottom and both sides, nothing cut off by the cell border. The bottom two quadrants (skull soldier, blond paladin) stay EMPTY solid magenta. No eyes or facial features. No text. Background solid flat bright #ff00ff. Keep the silhouette and dimensions within each cell as close as possible to reference, especially from top of head down to nape. Keep hair dark under where heads were.",
+ "referenced_image_paths": [
+  "bust-a-v1.png"
+ ]
+}

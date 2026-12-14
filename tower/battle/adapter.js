@@ -1,7 +1,9 @@
 // Both the game and the clip tests call this function. No simulation RNG or
 // clocks are consumed here. Visitor ids survive capture and recruitment.
 function companyRig(native,roster,art,solve,paint,portraitAt){
-  const {cast}=art
+  const {cast}=art,N=cast.length
+  // 冒险者在前，守方人形（group:'court'）接在后面。来客只在冒险者里轮，守方按 id 取（defender）。
+  const crew=cast.filter(c=>c.group!=='court').length
   const byName=new Map(cast.map(({id},i)=>[id,i]))
   const protectedAreas=art.safe.map(pair=>pair.map(list=>new Set(list)))
   const tools=roster.map(r=>r[0])
@@ -53,7 +55,7 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
       if(tint.cloth){
         const b=clothes[opt.suit],parts=['torso','chest','rim','lead','rear','cuff']
         const map=recolor(count32([...parts.map(k=>b[k]),b.sleeve]),tint.cloth,true)
-        const next={...b,sleeve:swap(b.sleeve,map),glove:b.glove}
+        const next={...b,sleeve:swap(b.sleeve,map),glove:b.glove,...(b.leg?{leg:swap(b.leg,map)}:{})}
         for(const k of parts)next[k]=swap(b[k],map)
         clothes[opt.suit]=next
       }
@@ -68,7 +70,7 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
   function identity(v,seed){
     const a=native.identity(v,seed)
     if(!a||v.legacy||v.look48)return a
-    const company=((v.visitorId??v.id)-1) % cast.length
+    const company=((v.visitorId??v.id)-1) % crew
     if(!cast[company])return a
     return {...a,company,hair:cast[company].id,hat:'none'}
   }
@@ -77,7 +79,7 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
     const f=l.company, h=byName.get(l.hair)??f,d=byName.get(l.outfit)??f
     const item=l.role==='captive'?0:tools.indexOf(l.gear)+1
     const cape=l.role==='captive'?0:Math.max(0,capes.indexOf(l.cape))
-    return {head:f*6+h,suit:f*6+d,item,cape,mode:'base'}
+    return {head:f*N+h,suit:f*N+d,item,cape,mode:'base'}
   }
   function accessory(p,l,dx,dy,portrait=false,prone=false,H=48){
     if(l.hat==='none'||!l.hat)return
@@ -129,10 +131,17 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
   function portrait(l,large){
     if(unknown(l))return native.portrait(l,large)
     const {head,suit}=options(l)
-    const p=portraitAt(head,suit%6,tintOf(l))
+    const p=portraitAt(head,suit%N,tintOf(l))
     accessory(p,l,0,0,true)
     return p
   }
-  return {...native,frameKey,face,identity,render,portrait,ramps}
+  // 守方人形的一身：按目录里的 id（skeleton、shade、lich、doppel、succubus）。手持、披风、头饰照常能换。
+  const defenders=cast.filter(c=>c.group==='court').map(c=>c.id)
+  function defender(id,gear='none'){
+    const company=byName.get(id)
+    if(company==null||cast[company].group!=='court')throw Error('Unknown defender '+id)
+    return {company,hair:id,outfit:id,gear,cape:'none',hat:'none',role:'guard'}
+  }
+  return {...native,frameKey,face,identity,render,portrait,ramps,defender,defenders}
 }
 if(typeof module==='object')module.exports=companyRig

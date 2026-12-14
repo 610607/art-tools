@@ -48,4 +48,13 @@ function split({layer,id,name},all) {
   }
   return b
 }
-module.exports=split
+// 腿的色阶：站姿里髋以下、靴口以上，两只脚正上方那几列的颜色。裙袍盖住腿的取到的是裙摆的颜色。
+function thigh(layer,b){
+  const pixels=[]
+  for(let v=37;v<b.bootTop;v++)for(const foot of b.feet)for(let u=foot-2;u<=foot+2;u++){
+    const c=get(layer,u,v)
+    if(c&255)pixels.push([u,v,c])
+  }
+  try{return colors(pixels)}catch{return b.sleeve}
+}
+module.exports=Object.assign(split,{thigh})

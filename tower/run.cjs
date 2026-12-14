@@ -50,12 +50,22 @@ const STEPS=[
   {id:'company-test',run:'adventurers/dress/test.cjs'},
   {id:'company-page',run:'adventurers/dress/page.cjs'},
   {id:'company-browser',run:'adventurers/dress/browser.cjs'},
+  // 守方人形进纸娃娃（第一批：骷髅兵、死神、巫妖、幻术师、魅魔）：取样、图层、十一人的换装目录
+  {id:'court-sample',run:'defenders/dolls/sample.cjs',masters:true},
+  {id:'court-layers',run:'defenders/dolls/layers.cjs',masters:true},
+  {id:'court-catalog',run:'defenders/dolls/catalog.cjs'},
+  // 非人形守方整只出图（鼠王）
+  {id:'beasts',run:'defenders/beasts/bake.cjs',masters:true,publish:'--publish'},
+  {id:'beasts-test',run:'defenders/beasts/test.cjs'},
   // 战斗小人：动作、烘焙、复核、发布
   {id:'motion',run:'battle/bake.cjs --motion',masters:true},
   {id:'battle-bake',run:'battle/bake.cjs'},
   {id:'battle-proof',run:'battle/proof.cjs'},
   {id:'battle-test',run:'battle/test.cjs'},
   {id:'battle-publish',run:'battle/publish.cjs',publish:'--write'},
+  // 守方人形的组合检查（和冒险者互换头、发型、衣装、手持）、动作质检、对比图
+  {id:'court-test',run:'defenders/dolls/test.cjs'},
+  {id:'court-board',run:'defenders/dolls/board.cjs'},
   // 纸娃娃渲染器的检查
   {id:'party-test',run:'defenders/party/test.cjs'},
   {id:'party-test-court',run:'defenders/party/test-court.cjs'},
@@ -80,9 +90,12 @@ T['workshop:expedition']=['expedition-sample','expedition-test','expedition-shee
 T['test:expedition']=[...T['workshop:expedition'],'expedition-browser']
 T['workshop:company']=[...T['workshop:studio'],...T['workshop:expedition'],'company-sample','company-layers','company-test','company-page']
 T['test:company']=[...T['workshop:company'],'company-browser']
+T['workshop:court']=['court-sample','court-layers','court-catalog']
+T.beasts=['beasts','beasts-test']
 T['battle:build']=['motion','battle-bake','battle-proof']
-T['workshop:battle']=[...T['workshop:company'],...T['battle:build']]
+T['workshop:battle']=[...T['workshop:company'],...T['workshop:court'],...T['battle:build']]
 T['test:battle']=[...T['workshop:battle'],'battle-test','battle-publish']
+T['test:court']=[...T['workshop:battle'],'court-test','court-board']
 T['publish:battle']=[...T['test:battle'],'release']
 T.all=STEPS.map(s=>s.id)
 const TARGETS=T

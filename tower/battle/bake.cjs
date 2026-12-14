@@ -2,7 +2,9 @@ const P=require('../paths.cjs')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
-const {cast,render,base,ids,pack,tones}=require('../adventurers/dress/catalog.cjs')
+// 十一人的目录：六名冒险者加守方人形（defenders/dolls）
+const CATALOG='../defenders/dolls/catalog.cjs'
+const {cast,render,base,ids,pack,tones,out:catalogOut}=require(CATALOG)
 const split=require('../motion/limbs.cjs')
 const out=P.out('company/battle')
 fs.mkdirSync(out,{recursive:true})
@@ -38,6 +40,15 @@ function suit(face,dress){
   }
   const b=split({layer:tile,id:cast[dress].id},extract(tile.data))
   delete b.icon
+  // 四肢色阶（守方那批起）：腿不再跟袖子一个色，取这套衣服大腿那一段的颜色；
+  // 目录里写了 limbs 的照写的来：色阶（5 个十六进制色，描边在前），或 "skin" 用穿着者的肤色。
+  if(cast[dress].group==='court'){
+    const limbs=cast[dress].limbs||{}
+    const skin=()=>[b.sleeve[0],...[2,3,4,6].map(k=>Buffer.from([...tones[cast[face].tone][k],255]).readUInt32BE(0))]
+    const ramp=v=>v==='skin'?skin():v.map(h=>parseInt(h+'ff',16))
+    if(limbs.arm)b.sleeve=ramp(limbs.arm)
+    b.leg=limbs.leg?ramp(limbs.leg):split.thigh(tile,b)
+  }
   return b
 }
 function makeNative(){
@@ -48,9 +59,9 @@ function makeRig(art,base=makeNative()){
   const roster=require("../defenders/party/people.json")
   const {solve}=require('../motion/skeleton.js')
   const {paint48}=require('../motion/rig.js')
-  const {compose,dresser}=require('../adventurers/dress/catalog.cjs')
-  const portraits=require('./portraits.js')(PNG.sync.read(fs.readFileSync(P.out('company/bust-parts.png'))).data,
-    require('../out/company/catalog.json'),dresser,compose)
+  const {compose,dresser}=require(CATALOG)
+  const portraits=require('./portraits.js')(PNG.sync.read(fs.readFileSync(catalogOut+'/bust-parts.png')).data,
+    JSON.parse(fs.readFileSync(catalogOut+'/catalog.json')),dresser,compose)
   return require('./adapter.js')(base,roster,art,solve,paint48,portraits)
 }
 function bake(motion){

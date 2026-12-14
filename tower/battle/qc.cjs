@@ -71,10 +71,12 @@ function apart(a,b){
  return round(v.reduce((s,x)=>s+x,0)/v.length)
 }
 
-function measure({rig,art,jobs}){
+// looks 可选：{名字: 一身穿戴}，给了就量这些（守方人形用），不给照旧按职业量六名冒险者。
+function measure({rig,art,jobs,looks}){
  const out={}
- for(const [f,kind] of jobs.entries()){
-  const look={...rig.identity({kind,id:f+1},1),gear:'none',cape:'none',hat:'none'}
+ const list=looks?Object.entries(looks):jobs.map((kind,f)=>[kind,rig.identity({kind,id:f+1},1)])
+ for(const [kind,l] of list){
+  const look={...l,gear:'none',cape:'none',hat:'none'}
   const clips={}
   for(const [name,times] of Object.entries(art.clips))
    clips[name]=[...times.keys()].map(i=>frame(rig.render(look,name,i)))
@@ -133,15 +135,16 @@ function table(now){
  return lines.join('\n')
 }
 
-function check(ctx,{save=false,quiet=false}={}){
+// file：基线文件，默认 battle/qc.json（六名冒险者）；守方人形的在 defenders/dolls/qc.json。
+function check(ctx,{save=false,quiet=false,file=FILE}={}){
  const now=measure(ctx)
  if(!quiet)console.log(table(now))
- if(save||!fs.existsSync(FILE)){
-  fs.writeFileSync(FILE,JSON.stringify(now,null,1)+'\n')
-  console.log('动作质检：基线已记到 battle/qc.json')
+ if(save||!fs.existsSync(file)){
+  fs.writeFileSync(file,JSON.stringify(now,null,1)+'\n')
+  console.log('动作质检：基线已记到 '+path.relative(path.dirname(__dirname),file))
   return now
  }
- const {bad,good}=compare(now,JSON.parse(fs.readFileSync(FILE,'utf8')))
+ const {bad,good}=compare(now,JSON.parse(fs.readFileSync(file,'utf8')))
  if(good.length)console.log('动作质检：比基线好了（确认后 node battle/qc.cjs --save）：\n  '+good.join('\n  '))
  if(bad.length)throw Error('动作质检比基线差：\n  '+bad.join('\n  '))
  console.log('动作质检：没有比基线差')
