@@ -1,0 +1,35 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1536x1024",
+ "prompt": "Expand this original JRPG pixel inventory with 24 NEW icons in exactly SIX columns and FOUR rows on a landscape 3:2 sheet. Match the attached sheets exactly: same bold saturated polished pixel-art treasures, chunky readable 32px clusters, thick dark plum almost black pixel outline around each, light from upper left, small white facet highlights, bright jewel colors, sharp clearly stepped edges, no antialiasing. Each object is ONE single connected shape centered in an equal invisible square cell using 72% of the cell, ample empty gutters on all sides, nothing touching or crossing into a neighbouring cell. Uniform flat solid chroma-key lime green #70ff00 backdrop everywhere, no green tones of that lime within objects. NO numbers or lettering, no loose sparkle particles, no shadows, no glow halos, no dividing lines, no frames, no scenery. Follow the strict order.\nRow 1, six CLOSED treasure chests of rising rank, all the same front three-quarter view, same size and same proportions, differing only by material and trim: 1 plain brown wooden chest with dull iron bands, 2 wooden chest with bright emerald green enamel bands and a bronze lock, 3 steel-blue chest with silver trim and a sapphire on the lock, 4 deep violet chest with gold trim and an amethyst on the lock, 5 solid gold ornate chest with ruby studs and a crown-shaped lock, 6 crimson and black obsidian chest with gold filigree, a white-hot prismatic diamond on the lock and two small golden wing ornaments attached to its sides.\nRow 2, the SAME six chests in the same order, now OPEN with the lid swung up and back, treasure heaped inside and attached to the chest: 1 a few copper coins, 2 silver coins and a green gem, 3 gold coins and a blue gem, 4 gold coins and purple crystals, 5 overflowing gold with a small crown on top, 6 blazing white-gold light with a large prismatic diamond on top.\nRow 3: 1 a chunky rough pale ice-blue frost crystal stone with a rime of white snow on top and sharp icicle facets, 2 three concentric expanding violet shockwave rings around a small spark, 3 an orange flame whose tip turns into a small startled white ghost face, 4 a round glass flask of bubbling purple poison that is cracking open with a burst at the top, 5 a carved grey rune stone tablet engraved with a glowing cyan hourglass sigil, 6 two rune stone tablets, one cyan one magenta, overlapping and joined by a gold plus-shaped clasp.\nRow 4: 1 two crossed swords, one silver one violet, with a spark where they meet, 2 a blacksmith hammer striking two small blue gems that fuse into one big gem, 3 a dark blue shield-shaped banner with a downward gold arrow planting it onto a stone pedestal, 4 a purple rune gem dropping into the empty socket of a gold ring with a small curved arrow around it, 5 a golden war horn with a red tassel, 6 a brass compass with a red needle and two small curved arrows circling around it.",
+ "referenced_image_paths": [
+  "icon.png",
+  "talents.png"
+ ],
+ "ids": [
+  "chest_closed.0",
+  "chest_closed.1",
+  "chest_closed.2",
+  "chest_closed.3",
+  "chest_closed.4",
+  "chest_closed.5",
+  "chest_open.0",
+  "chest_open.1",
+  "chest_open.2",
+  "chest_open.3",
+  "chest_open.4",
+  "chest_open.5",
+  "item.frost",
+  "t.rx_echo",
+  "t.rx_overburn",
+  "t.rx_toxic",
+  "t.syn_when",
+  "t.syn_and",
+  "t.syn_ally",
+  "t.auto_merge",
+  "t.auto_deploy",
+  "t.auto_socket",
+  "t.auto_raid",
+  "t.auto_region"
+ ]
+}

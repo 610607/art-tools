@@ -13,10 +13,10 @@ const sheets={
   icon:{cols:6,rows:4,ys:[0,269,517,754,1024],xs:[[0,278,527,767,1020,1278,1536],[0,272,512,769,1016,1225,1536]]},
 }
 const {items,mobs,bosses,kinds}=require('./layout.json')
-const output=png(12*48,12*48)
+const output=png(12*48,14*48)
 const used=new Set()
 function put(index,tile,defender=false){
-  assert(!used.has(index)&&index<144,'duplicate or out of bounds: '+index)
+  assert(!used.has(index)&&index<168,'duplicate or out of bounds: '+index)
   assert(tile.width<=48&&tile.height<=48)
   let visible=0
   for(let k=3;k<tile.data.length;k+=4){
@@ -99,7 +99,43 @@ function publish(file,p){
   if(process.argv.includes('--publish'))save(target+file+'.png',p)
   else assert.deepEqual(read(target+file+'.png').data,p.data,file)
 }
-assert.equal(used.size,140)
+// 补占位（宝箱六档关、开，霜石，11 枚天赋）：一张 6×4 的母图，接在第 13、14 行（144 起），格子在 layout.json 的 extra。
+{
+  const p=read('src/extras.png'),{ids}=require('./src/extras.json'),{extra}=require('./layout.json')
+  assert.deepEqual(Object.keys(extra),ids)
+  const cw=p.width/6,ch=p.height/4
+  const solid=(x,y)=>p.data[(y*p.width+x)*4+3]>=190
+  // 格线按名义位置附近最空的一行、一列取（母图的格子不完全等宽）。
+  const cut=(k,n,size,count)=>{
+    if(k===0||k===n)return k*size
+    let best=k*size,low=Infinity
+    for(let c=k*size-40;c<=k*size+40;c++){const v=count(c)+Math.abs(c-k*size)*.01;if(v<low){low=v;best=c}}
+    assert(low<1,'格线上有东西：'+k)
+    return best
+  }
+  const ys=[0,1,2,3,4].map(k=>cut(k,4,ch,y=>{let n=0;for(let x=0;x<p.width;x++)n+=solid(x,y);return n}))
+  const rects=ids.map((id,n)=>{
+    const i=n%6,j=Math.floor(n/6)
+    const col=k=>cut(k,6,cw,x=>{let m=0;for(let y=ys[j];y<ys[j+1];y++)m+=solid(x,y);return m})
+    const x0=col(i),x1=col(i+1)
+    let l=x1,r=x0,t=ys[j+1],b=ys[j]
+    for(let y=ys[j];y<ys[j+1];y++)for(let x=x0;x<x1;x++){
+      if(!solid(x,y))continue
+      l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)
+    }
+    assert(r>l&&b>t,id)
+    return [l,t,r-l+1,b-t+1]
+  })
+  // 十二只宝箱同一个缩放、底边对齐：关、开互换时不跳。
+  const chest=46/Math.max(...rects.slice(0,12).flatMap(r=>[r[2],r[3]]))
+  ids.forEach((id,n)=>{
+    const [x,y,w,h]=rects[n],scale=n<12?chest:46/Math.max(w,h)
+    const W=Math.round(w*scale),H=Math.round(h*scale)
+    assert.equal(extra[id],144+n)
+    put(144+n,sample(p,x,y,w,h,W,H))
+  })
+}
+assert.equal(used.size,164)
 publish('treasury',output)
 for(const id of ['battle','hall']){
   const p=read('src/'+id+'.png')
