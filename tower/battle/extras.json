@@ -1,0 +1,6 @@
+{
+  "note": "职业以外的手持，接在九种职业手持后面（第 10 种起）。source 是装备母图，cell 是里面第几格（从 0 起），fit 是 [宽, 高, 握点横向比例, 握点纵向比例]，track 借哪条现成的动作轨迹。游戏里 gear 写 id。",
+  "items": [
+    {"id": "scythe", "name": "幽月镰", "source": "defenders/src/g1.png", "cell": 8, "fit": [15, 24, 0.28, 0.71], "track": "slash"}
+  ]
+}

@@ -6,7 +6,8 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
   const crew=cast.filter(c=>c.group!=='court').length
   const byName=new Map(cast.map(({id},i)=>[id,i]))
   const protectedAreas=art.safe.map(pair=>pair.map(list=>new Set(list)))
-  const tools=roster.map(r=>r[0])
+  // 手持：九种职业的按职业名，后面是职业以外的（幽月镰 scythe 起，battle/extras.json）
+  const tools=[...roster.map(r=>r[0]),...art.items.slice(roster.length+1).map(i=>i.id)]
   const capes=['none','court','moon','sun','dusk','pine']
   const hues=[null,null,null,[252,165,55],[158,92,192],[36,181,137]]
   function dye(c,[r,g,b]){
@@ -79,6 +80,8 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
     const f=l.company, h=byName.get(l.hair)??f,d=byName.get(l.outfit)??f
     const item=l.role==='captive'?0:tools.indexOf(l.gear)+1
     const cape=l.role==='captive'?0:Math.max(0,capes.indexOf(l.cape))
+    // 冒险者和守方的部件不互穿：动作库里没烘这些组合
+    if(!art.heads[f*N+h]||!art.clothes[f*N+d])throw Error('Adventurer and defender parts do not mix: '+[cast[f].id,l.hair,l.outfit].join('/'))
     return {head:f*N+h,suit:f*N+d,item,cape,mode:'base'}
   }
   function accessory(p,l,dx,dy,portrait=false,prone=false,H=48){
@@ -135,10 +138,12 @@ function companyRig(native,roster,art,solve,paint,portraitAt){
     accessory(p,l,0,0,true)
     return p
   }
-  // 守方人形的一身：按目录里的 id（skeleton、shade、lich、doppel、succubus）。手持、披风、头饰照常能换。
+  // 守方人形的一身：按目录里的 id（skeleton、shade、lich、doppel、succubus、manticore、hero_knight、bat）。手持、披风、头饰照常能换。
   const defenders=cast.filter(c=>c.group==='court').map(c=>c.id)
-  function defender(id,gear='none'){
+  function defender(id,gear){
     const company=byName.get(id)
+    // 不给手持时用目录里这个守方默认拿的（死神拿幽月镰），没有就空手
+    gear??=cast[company]?.gear||'none'
     if(company==null||cast[company].group!=='court')throw Error('Unknown defender '+id)
     return {company,hair:id,outfit:id,gear,cape:'none',hat:'none',role:'guard'}
   }

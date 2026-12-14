@@ -1,0 +1,8 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1024x1024",
+ "prompt": "Edit this 2 x 2 pixel art sprite sheet of the Rat King. Change ONLY the color of the royal cape in all four poses: the crimson red cape becomes deep royal PURPLE (violet #6b3fb0 midtone, dark indigo-purple shadow, lighter lavender-purple highlight), in all four quadrants identically, including the cape spread under the body in the bottom-right pose. Keep the gold embroidered trim of the cape gold. EVERYTHING else stays exactly as it is, pixel for pixel: the rat body, fur, ears, face, crown and its gems, white fur collar, gold chain and cheese pendant, tail, claws, all four poses, positions, scale, outlines and the chunky pixel art style. No red cape anywhere. Solid uniform pure hot magenta #ff00ff background, no text.",
+ "referenced_image_paths": [
+  "ratking.png"
+ ]
+}

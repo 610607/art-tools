@@ -3,6 +3,6 @@
   "source": "../adventurers/dress", "skeleton": "../motion/standard.js",
   "accessories": ["jade-pin", "jade-cap"], "capes": ["ruby", "sky"],
   "runtime": "../dist/company48",
-  "scope": "十二名冒险者（原版六人加六人批 adventurers/sextet），加守方人形第一批五人（defenders/dolls，按 id 取）。共用朝右骨架，守军水平镜像。旧衣装存档沿用旧渲染器。",
+  "scope": "十二名冒险者（原版六人加六人批 adventurers/sextet），加守方人形八人（defenders/dolls，按 id 取）。共用朝右骨架，守军水平镜像。旧衣装存档沿用旧渲染器。",
   "preview": "仅 --company 使用独立开局和存档。"
 }

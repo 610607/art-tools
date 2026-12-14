@@ -1,6 +1,6 @@
 # 非人形守方：整只出图
 
-不进纸娃娃的守方（鼠王起）一只一张母图，几个关键姿势画在一起，整只缩到像素格。
+不进纸娃娃的守方（鼠王、炎魔）一只一张母图，几个关键姿势画在一起，整只缩到像素格。
 
 ## 做法
 
@@ -22,7 +22,8 @@
 
 ```json
 {"cell": [80, 64], "pivot": [40, 63], "facing": "right",
- "beasts": [{"id": "ratking", "name": "鼠王", "group": "boss", "row": 0, "poses": ["idle", "attack", "hurt", "down"], "colors": 37}]}
+ "beasts": [{"id": "ratking", "name": "鼠王", "group": "boss", "row": 0, "poses": ["idle", "attack", "hurt", "down"], "colors": 37},
+            {"id": "salamander", "name": "炎魔", "group": "boss", "row": 1, "poses": ["idle", "attack", "hurt", "down"], "colors": 37}]}
 ```
 
 第 `row` 行、`poses` 里第几个就是第几列。`pivot` 是脚底中点，对到格子的地面。图朝右，守方由游戏镜像。
@@ -30,3 +31,10 @@
 ## 游戏怎么接
 
 tower 现在从 `treasury.png` 按 `layout.json` 取鼠王的单张图。换成这套：读 `beasts.json`，按 id 找到行，待机用 `idle`，出手、受击、倒下换对应的列；每帧 80×64，比战斗小人（48×54）宽，按 `pivot` 对脚底。`treasury.png` 里的旧图没删。
+
+## 现有的
+
+| id | 名字 | 母图 | 说明 |
+|---|---|---|---|
+| `ratking` | 鼠王 | `source/ratking-v2.png` | 兽形，紫披风（设计者 2026-12-14：留兽形，披风靠回设定的紫色）。在红披风那张 `ratking.png` 上只改披风颜色，四个姿势一起改 |
+| `salamander` | 炎魔 | `source/salamander.png` | 照第一卷设定图（`salamander-concept.png`，从 `defenders/src` 的头像、全身、装备各切一格拼的）出的四个姿势 |
