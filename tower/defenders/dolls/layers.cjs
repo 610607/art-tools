@@ -10,14 +10,18 @@
 //   safe        五官保护框里的脸：别人的发型盖不住
 //   occlusion   这个发型遮不住头的地方：别人戴它时，无发头只在其余位置露出来
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
-const {cast,registry,grid,get,at,sample,save,out,ids}=require('./sample.cjs')
 const compose=require('../../adventurers/duo/assemble.cjs')
 const {poses}=require('../../adventurers/duo/rig.cjs')
 const guide=require('../../adventurers/guide.cjs')
-const selection=require('./selection.json')
 const {components}=require('../../adventurers/dress/seams.cjs')
 const hex=h=>Array.from(Buffer.from(h,'hex'))
-const tones=[...guide.tones,...registry.tones].map(t=>t.colors.map(hex))
+// 肤色表全流程一份：冒险者四种、守方三种（defenders/dolls）、六人批加的（adventurers/sextet），下标不变只往后加。
+const toneList=[...guide.tones,...require('./registry.json').tones,...require('../../adventurers/sextet/registry.json').tones]
+const tones=toneList.map(t=>t.colors.map(hex))
+// make(取样模块)：按那一批的 registry、rig、selection 出图层，写到它的输出目录。
+function make(S){
+const {cast,registry,grid,get,at,sample,save,out,ids}=S
+const selection=require(path.join(S.root,'selection.json'))
 const SUIT=[248,678,1106,1528]
 function inside(p,x,y){
   let yes=false
@@ -108,10 +112,36 @@ function bake(view,who){
     if(c&&(!doll||!['cloth','peg'].includes(slot)))put(j,'direct',c)
   }
   // 盖在身体上的头发里，一两格的孤点多半是两张图没对齐：头像里还给衣服，战斗小人里丢掉。
+  const orphans=[]
   for(const g of components(i=>dst.side[4*i+3]))if(g.length<=2)for(const i of g){
-    if(!doll&&!dst.cloth[4*i+3])dst.side.copy(dst.cloth,4*i,4*i,4*i+4)
+    if(!doll&&!dst.cloth[4*i+3]){dst.side.copy(dst.cloth,4*i,4*i,4*i+4);orphans.push(i)}
     dst.side.fill(0,4*i,4*i+4)
     dst.occlusion.fill(255,4*i,4*i+4)
+  }
+  // strict（冒险者六人批）：头像换给别人以后也要连成一块。
+  //   脖子：头的轮廓标得略小时，下巴边上会剩几格算成脖子，换了脸就悬空。只留最大的一块。
+  //   领口：自己的下巴把领口中间全挡住的（商人），换个小脸中间是空的。同一行两边都有衣服的空格补成脖子。
+  //   脖子顶上再往上留两格。
+  //   头发：和别的头发不相连的一两格，丢掉；盖在身体上的孤点不还给衣服。
+  if(registry.strict&&!doll){
+    const pegs=components(i=>dst.peg[4*i+3]).sort((a,b)=>b.length-a.length)
+    for(const g of pegs.slice(1))for(const i of g)for(const key of ['peg','pegIndex'])dst[key].fill(0,4*i,4*i+4)
+    const solid=i=>dst.peg[4*i+3]||dst.cloth[4*i+3]
+    for(let y=26;y<=40;y++){
+      const xs=[];for(let x=12;x<=42;x++)if(solid(48*y+x))xs.push(x)
+      for(let x=xs[0];x<xs.at(-1);x++)if(!solid(48*y+x)){
+        const shade=solid(48*(y+1)+x)&&!dst.peg[4*(48*(y+1)+x)+3]?2:3
+        put(48*y+x,'peg',[...tones[who.tone][shade],255,0,0,[45,85,127,162,194,224,241][shade-1]+1])
+      }
+    }
+    // 脖子往上多留两格（藏在头底下）：头跟着动作抬一格时不断开
+    for(const i of ids.filter(i=>dst.peg[4*i+3]&&!dst.peg[4*(i-48)+3]))for(const up of [48,96])
+      if(!solid(i-up)){dst.peg.copy(dst.peg,4*(i-up),4*i,4*i+4);dst.pegIndex.copy(dst.pegIndex,4*(i-up),4*i,4*i+4)}
+    for(const g of components(i=>dst.front[4*i+3]||dst.side[4*i+3]||dst.back[4*i+3]))if(g.length<=2)for(const i of g){
+      for(const key of ['front','side','back'])dst[key].fill(0,4*i,4*i+4)
+      dst.occlusion.fill(255,4*i,4*i+4)
+    }
+    for(const i of orphans)if(![-49,-48,-47,-1,1,47,48,49].some(d=>Math.abs(i%48-(i+d)%48)<=1&&dst.cloth[4*(i+d)+3]&&!orphans.includes(i+d)))dst.cloth.fill(0,4*i,4*i+4)
   }
   assert(features.length>=6,who.id+' 的五官保护框里没有脸')
   const name=view+'/'+who.id,files={}
@@ -122,7 +152,7 @@ function bake(view,who){
   // hits 沿用冒险者清单的格式（四类五官的格子）；守方只有一类，都放进 iris。
   return {dst,info:{g,hits:{iris:features,far:[],nose:[],lip:[]},files,id:who.id}}
 }
-const manifest={cast:registry.cast,poses,tones,extraTones:registry.tones.length,views:{}}
+const manifest={cast:registry.cast,poses,tones,toneNames:toneList.map(t=>t.name),views:{}}
 const pack={}
 const base=n=>({face:n,skin:cast[n].tone,hair:n,dress:n,jewel:-1,pose:'idle',mode:'all'})
 for(const v of ['bust','doll']){
@@ -136,5 +166,8 @@ for(const v of ['bust','doll']){
   }
 }
 fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2))
-console.log(`守方人形 ${cast.length} 人的图层已出：${out}`)
-module.exports={pack,manifest,base,tones}
+console.log(`${registry.title||'守方人形'} ${cast.length} 人的图层已出：${out}`)
+return {pack,manifest,base,tones}
+}
+module.exports={make,tones}
+if(require.main===module)make(require('./sample.cjs').make(__dirname,'court'))

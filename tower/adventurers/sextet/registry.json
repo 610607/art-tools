@@ -1,0 +1,120 @@
+{
+ "id": "aurora-sextet",
+ "status": "wired",
+ "size": 48,
+ "title": "冒险者六人批",
+ "masters": [
+  "bust-a",
+  "under-a",
+  "rear-a",
+  "suits-a",
+  "bust-b",
+  "under-b",
+  "rear-b",
+  "suits-b"
+ ],
+ "note": "冒险者第三批六人，走守方人形那套流程（胸像、无发胸像、后发、无头衣装，一批四张图）。cell 是胸像里第几格，suit 是衣装里第几套。b 组里的见习剑士（cell 1、suit 1）、法师（cell 3、suit 3）这批不用。tone 是全流程肤色表的下标：0–3 冒险者原有四种，4–6 守方，7 起是这里 tones 加的。 strict：头像图层多收拾一遍（悬空的脖子格、孤立的头发格），换给别人也连成一块。",
+ "tones": [
+  {
+   "name": "乌木",
+   "colors": [
+    "140a14",
+    "2a121c",
+    "45202a",
+    "5e2f30",
+    "7a4338",
+    "95563f",
+    "b06e4f",
+    "cf8f66"
+   ]
+  },
+  {
+   "name": "瓷白",
+   "colors": [
+    "33202e",
+    "7d4046",
+    "b86a62",
+    "e69c88",
+    "ffc4ae",
+    "ffdccb",
+    "ffebe0",
+    "fff8f0"
+   ]
+  }
+ ],
+ "cast": [
+  {
+   "id": "gwen",
+   "name": "葛温",
+   "job": "骑士",
+   "hair": "金辫短发",
+   "dress": "银甲蓝袍",
+   "tone": 1,
+   "group": "crew",
+   "sheet": "a",
+   "cell": 0,
+   "suit": 0
+  },
+  {
+   "id": "omar",
+   "name": "奥马",
+   "job": "牧师",
+   "hair": "雪白卷发",
+   "dress": "白金法衣",
+   "tone": 7,
+   "group": "crew",
+   "sheet": "a",
+   "cell": 1,
+   "suit": 1
+  },
+  {
+   "id": "fenn",
+   "name": "芬恩",
+   "job": "弓手",
+   "hair": "赤红长辫",
+   "dress": "林绿猎装",
+   "tone": 2,
+   "group": "crew",
+   "sheet": "a",
+   "cell": 2,
+   "suit": 2
+  },
+  {
+   "id": "bolo",
+   "name": "波洛",
+   "job": "商人",
+   "hair": "栗色发髻",
+   "dress": "鎏金绒袍",
+   "tone": 0,
+   "group": "crew",
+   "sheet": "a",
+   "cell": 3,
+   "suit": 3
+  },
+  {
+   "id": "rosa",
+   "name": "萝莎",
+   "job": "贵族",
+   "hair": "蔷薇卷发",
+   "dress": "酒红礼裙",
+   "tone": 8,
+   "group": "crew",
+   "sheet": "b",
+   "cell": 0,
+   "suit": 0
+  },
+  {
+   "id": "dax",
+   "name": "达克斯",
+   "job": "赏金猎人",
+   "hair": "红巾乱发",
+   "dress": "黑革长衣",
+   "tone": 3,
+   "group": "crew",
+   "sheet": "b",
+   "cell": 2,
+   "suit": 2
+  }
+ ],
+ "strict": true
+}

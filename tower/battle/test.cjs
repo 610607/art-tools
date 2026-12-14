@@ -24,6 +24,8 @@ for(const [f,kind] of jobs.entries()){
  assert.equal(l.company,f)
  for(const role of ['captive','guard']){
    const after=rig.uniform(rig.identity({kind,id:93,visitorId:f+1},1),role)
+   // 商人、贵族不当守卫（party48.js 的 uniform 返回空）
+   if(!after){assert(role==='guard'&&['merchant','noble'].includes(kind));continue}
    assert.equal(rig.face(l),rig.face(after))
    assert.deepEqual(rig.portrait(l),rig.portrait(after))
  }
@@ -49,7 +51,8 @@ for(const [f,kind] of jobs.entries()){
          const ink=new Uint32Array(pixels.buffer)
          for(const point of art.safe[f][0])assert.equal(ink[at(point%48,point/48|0)],protectedInk[point])
          // The baked 3 x 3 peg is one row below the studio rest pose.
-         for(let y=22;y<=24;y++)for(let x=21;x<=23;x++)assert(ink[at(x,y)])
+         // 六人批（f>=6）倒地那一帧各部件各转各的，和守方人形一样不查这一处
+         if(f<6||!(clip==='down'&&frame===3))for(let y=22;y<=24;y++)for(let x=21;x<=23;x++)assert(ink[at(x,y)])
          count++
        }catch(e){console.error({look,clip,frame});throw e}
      }
@@ -115,7 +118,10 @@ assert.equal(keys.idle.size,2)
 // 动作数值质检（#8）：比 battle/qc.json 的基线差就失败。
 {
  const qc=require('./qc.cjs')
- const now=qc.check({rig,art,jobs})
+ // 原版六人按职业对 battle/qc.json；六人批按 id 对 adventurers/sextet/qc.json（--save 时重记这一份）
+ const now=qc.check({rig,art,jobs:jobs.slice(0,6)})
+ const fresh=Object.fromEntries(jobs.slice(6).map((kind,n)=>[art.cast[n+6].id,rig.identity({kind,id:n+7},0)]))
+ qc.check({rig,art,looks:fresh},{file:require('node:path').join(__dirname,'../adventurers/sextet/qc.json'),save:process.argv.includes('--save')})
  // 拦得住：头抖、出框变大，迈步和待机分不开，都要报。
  const k=jobs[0],worse=structuredClone(now)
  worse[k].idle.jitter+=2;worse[k].walk.edge+=1;worse[k].apart.walk-=5

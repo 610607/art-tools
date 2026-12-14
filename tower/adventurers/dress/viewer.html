@@ -284,7 +284,7 @@ async function init(){
 function proof(compare=false){
  const panel=add(document.body,'div');panel.id='board'
  const h=add(panel,'header')
- add(h,'h1',compare?'✦ 晨星小队　/　原版与备选稿':'✦ 月蚀王庭　/　六人试装')
+ add(h,'h1',compare?'✦ 晨星小队　/　原版与备选稿':'✦ 月蚀王庭　/　冒险者试装')
  add(h,'small',compare?'48 × 48　/　四倍放大':'48 × 48　/　三倍放大与原寸')
  const top=add(panel,'div','',compare?'split':'line')
  for(const text of compare?['成员','备选头像','原版头像','备选小人','原版小人']:['成员','默认头像','默认小人','换发与换装','换装小人','原配原寸'])add(top,'b',text)
@@ -295,7 +295,7 @@ function proof(compare=false){
   if(compare){
    for(const [i,v] of views.entries())for(const p of [old[n][i],render(v,base(n))])draw(add(row,'div','','box'),p,4)
   }else{
-   const alt={...base(n),hair:[5,4,1,2,3,0][n],dress:[4,5,3,1,0,2][n]}
+   const N=cast.length,alt={...base(n),hair:n<6?[5,4,1,2,3,0][n]:(n+5)%N,dress:n<6?[4,5,3,1,0,2][n]:(n+7)%N}
    for(const a of [base(n),alt])for(const v of views)draw(add(row,'div','','box'),render(v,a),3)
    const real=add(row,'div','','box real')
    for(const v of views)draw(real,render(v,base(n)),1)

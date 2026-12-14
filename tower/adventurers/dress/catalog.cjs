@@ -2,24 +2,27 @@ const P=require('../../paths.cjs')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {PNG}=require('pngjs')
 const compose=require('../duo/assemble.cjs')
-// make(false)：六名冒险者（out/company，换装页和它的检查用）。
+// make(false)：十二名冒险者（out/company，换装页和它的检查用）：四人批、双人批、六人批（adventurers/sextet）。
 // make(true)：加上守方人形那一批（defenders/dolls，out/court/all），战斗小人和成品包用这一份。
+// 冒险者排在前面，守方接在最后：游戏按“不是守方的有几个”轮来客。
 function make(wide){
 const out=P.out(wide?'court/all':'company')
 const read=(dir,file)=>PNG.sync.read(fs.readFileSync(path.join(dir,file))).data
 const source=d=>path.resolve(P.out('company'),d)
-const batches=[source('../expedition'),source('../studio'),...(wide?[P.out('court')]:[])]
+const batches=[source('../expedition'),source('../studio'),P.out('sextet'),...(wide?[P.out('court')]:[])]
 const manifests=batches.map(dir=>JSON.parse(fs.readFileSync(dir+'/manifest.json')))
 const {poses}=manifests[0]
 assert.deepEqual(manifests[0].tones,manifests[1].tones)
-// 守方的肤色（骨白、幽影、霜骨）接在冒险者四种肤色后面
-const tones=wide?manifests[2].tones:manifests[0].tones
-if(wide)assert.deepEqual(tones.slice(0,manifests[0].tones.length),manifests[0].tones)
+// 肤色表全流程一份（defenders/dolls/layers.cjs）：冒险者四种，守方三种，六人批加的接在后面
+const tones=manifests[2].tones
+assert.deepEqual(tones.slice(0,manifests[0].tones.length),manifests[0].tones)
+if(wide)assert.deepEqual(manifests[3].tones,tones)
 assert.deepEqual(poses,manifests[1].poses)
 const cast=[...manifests[0].cast,
  {id:'mira',name:'弥拉',job:'制图师',hair:'月牙短发',dress:'星纹斗篷',tone:0},
  {id:'suri',name:'苏梨',job:'寻宝家',hair:'头巾卷发',dress:'寻宝短衣',tone:2,earring:true},
- ...(wide?manifests[2].cast:[])]
+ ...manifests[2].cast,
+ ...(wide?manifests[3].cast:[])]
 const views=['bust','doll']
 const base=face=>({face,hair:face,dress:face,skin:cast[face].tone,jewel:cast[face].earring?5:-1,pose:'idle',mode:'all'})
 const pack={},references={}
@@ -43,8 +46,9 @@ for(const view of views){
 // Positions of the shared eye line in the two registrations. Apply a single
 // integer translation to all hair layers and their masks, never to the face.
 const collarEdits=pack.bust.map(require("./seams.cjs").assignCollar)
-// 守方那批（第三批）和四人批用同一套取样坐标
-const anchor=wide?{bust:[[28,22],[27,23],[28,22]],doll:[[26,16],[26,16],[26,16]]}:{bust:[[28,22],[27,23]],doll:[[26,16],[26,16]]}
+// 六人批、守方那批和四人批用同一套取样坐标
+const A=wide?4:3
+const anchor={bust:Array.from({length:A},(_,b)=>b===1?[27,23]:[28,22]),doll:Array.from({length:A},()=>[26,16])}
 const dresser=require('./dresser.js')
 const render=dresser(pack,tones,poses,anchor,compose)
 function grid(name,cells,cols,scale=1,bg){

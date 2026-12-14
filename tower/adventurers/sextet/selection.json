@@ -1,0 +1,5 @@
+{
+ "_": "每人每个视图选的偏移 [dx,dy]（1/8 格）。2026-12-14 看 out/sextet/candidates.png 定的；改选稿先重跑 sample.cjs 看候选。",
+ "bust": {"gwen": [0, -2], "omar": [3, -2], "fenn": [0, 0], "bolo": [0, 0], "rosa": [0, -2], "dax": [0, 0]},
+ "doll": {"gwen": [0, -2], "omar": [-2, -1], "fenn": [1, -1], "bolo": [-4, -1], "rosa": [2, 3], "dax": [-2, 0]}
+}

@@ -1,14 +1,16 @@
 // 守方人形进纸娃娃（第一批）：从胸像、无发、后发、衣装母图取 48 格。
 // 采样照 adventurers/quartet/sample.cjs：每格 5×5 个点，去底，按亮度取第 36 百分位的原色。
 // 和冒险者不同的地方：每人的格距按“近眼到下巴”折算（头一样大）；脸和头发靠胸像、无发图逐格对比分开（layers.cjs）。
+// make(目录, 输出名)：别的批次（冒险者六人批 adventurers/sextet）用同一套取样，各有各的 registry.json、rig.json、source/。
 // 直接跑：出候选图 out/court/candidates.png 和打分 out/court/ranks.json（每人每个视图 8×8 个偏移，前 8 名）。
 const fs=require('node:fs'),path=require('node:path')
 const {PNG}=require('pngjs')
 const P=require('../../paths.cjs')
-const registry=require('./registry.json'),rig=require('./rig.json')
-const out=P.out('court')
-const source=name=>path.join(__dirname,'source',name+'.png')
-require('../../lib/sums.cjs').verify(path.join(__dirname,'sources.sha256'))
+function make(root,name){
+const registry=require(path.join(root,'registry.json')),rig=require(path.join(root,'rig.json'))
+const out=P.out(name)
+const source=name=>path.join(root,'source',name+'.png')
+require('../../lib/sums.cjs').verify(path.join(root,'sources.sha256'))
 const cast=registry.cast.map(c=>{
   const r=rig[c.id]
   return {...c,...r,face:r.face==='skull'?r.skull:r.face}
@@ -98,5 +100,7 @@ function scan(){
   for(const view of ['bust','doll'])for(const [n,who] of cast.entries())
     console.log(view,who.id,ranks[view][n].slice(0,8).map(r=>`${r.dx},${r.dy}:${r.score}`).join('  '))
 }
-module.exports={cast,registry,grid,get,at,point,sample,save,out,ids,plate}
-if(require.main===module)scan()
+return {cast,registry,grid,get,at,point,sample,save,out,ids,plate,scan,root}
+}
+module.exports={make}
+if(require.main===module)make(__dirname,'court').scan()
