@@ -103,7 +103,7 @@ function publish(file,p){
 // 颜色只用界面色板：每枚只压到 icons32.json 里它许用的几种色，每色五档，不描边，底下垫一格厚底色。
 // 画在 32 格里，最近邻放大 1.5 倍进 48 格：界面按 32 显示时逐像素还原。
 {
-  const p=read('src/icons32.png'),{ids,colors,use}=require('./src/icons32.json'),{extra}=require('./layout.json')
+  const p=read('src/icons32-v2.png'),{ids,colors,use}=require('./src/icons32-v2.json'),{extra}=require('./layout.json')
   assert.deepEqual(Object.keys(extra),ids)
   assert.deepEqual(Object.keys(use),ids)
   const cw=p.width/6,ch=p.height/4
@@ -118,15 +118,25 @@ function publish(file,p){
   }
   const DEEPEN=1.3 // 比整枚中间亮度暗的地方再压深：母图的暗部比色板的暗档浅，直接取最近色铆钉和纹路会糊掉
   const solid=(x,y)=>p.data[(y*p.width+x)*4+3]>128
+  // 格线按名义位置附近最空的一行、一列取（母图的格子不完全等宽）。
+  const cut=(k,n,size,count)=>{
+    if(k===0||k===n)return k*size
+    let best=k*size,low=Infinity
+    for(let c=k*size-40;c<=k*size+40;c++){const v=count(c)+Math.abs(c-k*size)*.01;if(v<low){low=v;best=c}}
+    assert(low<1,'格线上有东西：'+k)
+    return best
+  }
+  const ys=[0,1,2,3,4].map(k=>cut(k,4,ch,y=>{let m=0;for(let x=0;x<p.width;x++)m+=solid(x,y);return m}))
   const cells=ids.map((id,n)=>{
-    const X=n%6*cw,Y=Math.floor(n/6)*ch
-    let l=cw,r=-1,t=ch,b=-1
-    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(solid(X+x,Y+y)){
-      assert(x>0&&y>0&&x<cw-1&&y<ch-1,'图标碰到格线：'+id)
+    const i=n%6,j=Math.floor(n/6)
+    const col=k=>cut(k,6,cw,x=>{let m=0;for(let y=ys[j];y<ys[j+1];y++)m+=solid(x,y);return m})
+    const x0=col(i),x1=col(i+1)
+    let l=x1,r=x0,t=ys[j+1],b=ys[j]
+    for(let y=ys[j];y<ys[j+1];y++)for(let x=x0;x<x1;x++)if(solid(x,y)){
       l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)
     }
     assert(r>l&&b>t,id)
-    return {X:X+l,Y:Y+t,w:r-l+1,h:b-t+1}
+    return {X:l,Y:t,w:r-l+1,h:b-t+1}
   })
   // 十二只宝箱同一个缩放、底边对齐：关、开互换时不跳。
   const chest=Math.min(30/Math.max(...cells.slice(0,12).map(c=>c.w)),30/Math.max(...cells.slice(0,12).map(c=>c.h)))

@@ -1,0 +1,182 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1536x1024",
+ "prompt": "Draw 24 detailed 32x32-style pixel-art game UI icons in exactly SIX columns and FOUR rows on a landscape 3:2 sheet. The attached sheet is an earlier too-simple 16px draft of the same icons: KEEP its colour rules and subjects, but redraw every icon at double resolution with rich detail (rivets, lock plates, hinges, gems, wood grain or brushed-metal grain, coins, inner facets). STRICT STYLE: crisp chunky pixel art, sharp stepped edges, no antialiasing, no gradients, no glow, no sparkle particles. ABSOLUTELY NO black or dark outline around the objects: silhouettes end directly in the material colour; inner separations are drawn with the darker tone of the same material or with deep navy #17183c. Light from the upper left: each material uses only 3 to 4 flat tones (highlight, base, shade, deep shade). STRICT PALETTE, use only these hues and their lighter/darker tones: iron grey-blue #8d93a8, copper #c98a4b, silver #dfe6f5, gold #ffc94a, crimson #d43a4c, white #f3f5ff, lavender grey #b3b7ea, slate violet #5a5eaa, indigo #3a3c70, deep navy #17183c, orange #ff8a3c, fire red-orange #ff5a36, amber #d99a3a, poison green #57d06a, violet #a77bf5, sky blue #4db4ff, pale yellow #fff07a, ice blue #8fd3ff. No brown wood, no emerald, no pink, no teal, no other hues. Each object is ONE connected shape centered in an equal invisible square cell, filling about 75% of the cell, ample empty gutters, nothing crossing into a neighbouring cell. Uniform flat solid magenta #ff00ff backdrop everywhere, no magenta inside objects. NO numbers or lettering, no shadows on the backdrop, no frames, no dividing lines. Follow the strict order.\nRow 1, six CLOSED treasure chests of rising rank, identical front three-quarter view, identical size and proportions, rank shown ONLY by material: 1 a plain dull IRON chest, grey-blue iron plates with rivets and a simple iron latch; 2 a COPPER chest, warm copper plates with brushed grain, copper bands, rivets and a round copper lock; 3 a polished SILVER chest, bright silver plates, engraved bands and a sky-blue gem on the lock; 4 a GOLD chest, rich gold plates, ornate gold bands, rivets and a gold lock with a keyhole; 5 a GOLD chest with bold CRIMSON enamel bands and crimson edge trim, crimson gem on a crown-shaped gold lock; 6 a pure WHITE porcelain-like chest with GOLD bands and gold edge trim, dark violet studs and a violet gem on the gold lock. Chests 5 and 6 must be distinguishable at a glance: 5 is gold-and-red, 6 is white-and-gold.\nRow 2, the SAME six chests in the same order and materials, now OPEN with the lid swung up and back showing its deep navy inside, a heap of gold coins inside attached to the chest: 1 a few gold coins; 2 more coins; 3 coins and a sky-blue gem; 4 a tall heap of coins; 5 overflowing coins and a crimson gem; 6 overflowing coins with a large violet gem on top.\nRow 3: 1 a chunky faceted ice-blue frost crystal stone with white rime on top, several clear inner facets in ice blue, white and slate violet; 2 three concentric expanding violet shockwave rings around a small pale-yellow spark; 3 a fire-orange flame with layered tongues whose tip becomes a small startled white ghost face; 4 a round silver-rimmed glass flask of bubbling poison-green liquid cracking open with a green burst at the top; 5 a carved lavender-grey rune stone tablet with chiselled edges engraved with an ice-blue hourglass sigil; 6 two rune stone tablets, one engraved sky blue and one engraved violet, overlapping and joined by a gold plus-shaped clasp.\nRow 4: 1 two crossed swords, one silver blade and one violet blade, gold hilts, a pale-yellow spark where they meet; 2 an iron blacksmith hammer with a copper handle striking two small sky-blue gems that fuse into one big faceted gem; 3 a crimson banner flag on a silver pole with a gold downward arrow, planted on a lavender-grey stone pedestal; 4 a faceted violet rune gem dropping into the empty socket of a gold ring, a small gold curved arrow around it; 5 a golden war horn with engraved bands and a crimson tassel; 6 a copper compass with a white dial, a crimson needle and two small gold curved arrows circling around it.",
+ "referenced_image_paths": [
+  "icons32-v2-ref.png"
+ ],
+ "ids": [
+  "chest_closed.0",
+  "chest_closed.1",
+  "chest_closed.2",
+  "chest_closed.3",
+  "chest_closed.4",
+  "chest_closed.5",
+  "chest_open.0",
+  "chest_open.1",
+  "chest_open.2",
+  "chest_open.3",
+  "chest_open.4",
+  "chest_open.5",
+  "item.frost",
+  "t.rx_echo",
+  "t.rx_overburn",
+  "t.rx_toxic",
+  "t.syn_when",
+  "t.syn_and",
+  "t.syn_ally",
+  "t.auto_merge",
+  "t.auto_deploy",
+  "t.auto_socket",
+  "t.auto_raid",
+  "t.auto_region"
+ ],
+ "note": "界面图标 32 格（丙二，细纹多；设计者 2026-12-14 挑的）。colors 是 #59 的界面十色、词条七色、材质色；use 是每枚许用的颜色，bake.cjs 只压到这些色的五档（亮、过渡亮、本色、过渡暗、暗）加厚底色。金的暗部借铜，银的暗部借铁。",
+ "colors": {
+  "night": "221f52",
+  "panel": "3a3c70",
+  "base": "17183c",
+  "well": "1f2149",
+  "stone": "5a5eaa",
+  "white": "f3f5ff",
+  "mist": "b3b7ea",
+  "gold": "ffc94a",
+  "crimson": "d43a4c",
+  "orange": "ff8a3c",
+  "fire": "ff5a36",
+  "oil": "d99a3a",
+  "poison": "57d06a",
+  "dark": "a77bf5",
+  "blade": "4db4ff",
+  "bounty": "fff07a",
+  "ice": "8fd3ff",
+  "iron": "8d93a8",
+  "copper": "c98a4b",
+  "silver": "dfe6f5"
+ },
+ "use": {
+  "chest_closed.0": [
+   "iron"
+  ],
+  "chest_closed.1": [
+   "copper"
+  ],
+  "chest_closed.2": [
+   "silver",
+   "iron",
+   "blade",
+   "gold"
+  ],
+  "chest_closed.3": [
+   "gold",
+   "copper"
+  ],
+  "chest_closed.4": [
+   "gold",
+   "crimson",
+   "copper"
+  ],
+  "chest_closed.5": [
+   "white",
+   "gold",
+   "dark"
+  ],
+  "chest_open.0": [
+   "iron",
+   "gold"
+  ],
+  "chest_open.1": [
+   "copper",
+   "gold"
+  ],
+  "chest_open.2": [
+   "silver",
+   "blade",
+   "iron",
+   "gold"
+  ],
+  "chest_open.3": [
+   "copper",
+   "gold"
+  ],
+  "chest_open.4": [
+   "crimson",
+   "copper",
+   "gold"
+  ],
+  "chest_open.5": [
+   "dark",
+   "white",
+   "gold"
+  ],
+  "item.frost": [
+   "ice",
+   "white",
+   "stone"
+  ],
+  "t.rx_echo": [
+   "dark",
+   "white",
+   "bounty"
+  ],
+  "t.rx_overburn": [
+   "fire",
+   "orange",
+   "bounty",
+   "white"
+  ],
+  "t.rx_toxic": [
+   "poison",
+   "silver",
+   "iron"
+  ],
+  "t.syn_when": [
+   "mist",
+   "stone",
+   "ice"
+  ],
+  "t.syn_and": [
+   "mist",
+   "stone",
+   "blade",
+   "dark",
+   "gold"
+  ],
+  "t.syn_ally": [
+   "silver",
+   "dark",
+   "gold",
+   "bounty",
+   "copper"
+  ],
+  "t.auto_merge": [
+   "iron",
+   "copper",
+   "blade",
+   "bounty"
+  ],
+  "t.auto_deploy": [
+   "crimson",
+   "silver",
+   "gold",
+   "mist"
+  ],
+  "t.auto_socket": [
+   "dark",
+   "gold",
+   "copper"
+  ],
+  "t.auto_raid": [
+   "gold",
+   "crimson",
+   "copper"
+  ],
+  "t.auto_region": [
+   "copper",
+   "white",
+   "crimson",
+   "gold",
+   "mist"
+  ]
+ }
+}
