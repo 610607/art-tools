@@ -1195,6 +1195,7 @@
   "out/portraits/cinder.base.png",
   "out/portraits/fox.base.png",
   "out/portraits/fox.kitsune.png",
+  "out/portraits/frost_giant.base.png",
   "out/portraits/ghostgirl.base.png",
   "out/portraits/ghoul.base.png",
   "out/portraits/ghoul.mortician.png",
@@ -1211,10 +1212,12 @@
   "out/portraits/skeleton.swordsman.png",
   "out/portraits/slime.base.png",
   "out/portraits/slime.slimegirl.png",
+  "out/portraits/snow_wolf.base.png",
   "out/portraits/tame.json",
   "out/portraits/wisp.base.png",
   "out/portraits/wisp.lantern.png",
   "out/portraits/witch.base.png",
+  "out/portraits/yuki.base.png",
   "out/portraits/zombie.base.png",
   "out/portraits/zombie.doctor.png"
  ]

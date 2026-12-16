@@ -440,6 +440,49 @@
     31,
     20
    ]
+  },
+  {
+   "key": "snow_wolf.base",
+   "name": "雪狼",
+   "side": "mob",
+   "sheet": "ice-a",
+   "cell": 1,
+   "dx": 0,
+   "dy": 3,
+   "k": 1,
+   "eye": [
+    31,
+    20
+   ],
+   "lum50": 0.72
+  },
+  {
+   "key": "yuki.base",
+   "name": "雪女",
+   "side": "boss",
+   "sheet": "ice-b",
+   "cell": 0,
+   "dx": -3,
+   "dy": 1,
+   "k": 1,
+   "eye": [
+    28,
+    22
+   ]
+  },
+  {
+   "key": "frost_giant.base",
+   "name": "冰霜巨人",
+   "side": "boss",
+   "sheet": "ice-c",
+   "cell": 0,
+   "dx": 0,
+   "dy": 2,
+   "k": 1,
+   "eye": [
+    31,
+    21
+   ]
   }
  ]
 }

@@ -51,5 +51,10 @@
  ],
  "icegolem.base": [
   "亮度 ×0.85"
- ]
+ ],
+ "snow_wolf.base": [
+  "亮度 ×0.93"
+ ],
+ "yuki.base": [],
+ "frost_giant.base": []
 }
