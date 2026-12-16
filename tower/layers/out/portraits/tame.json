@@ -1,0 +1,40 @@
+{
+ "ratking.base": [
+  "亮度 ×0.89"
+ ],
+ "salamander.base": [],
+ "bat.base": [],
+ "slime.base": [],
+ "mimic.base": [],
+ "skeleton.swordsman": [],
+ "wisp.base": [
+  "饱和度 1.00→0.8"
+ ],
+ "rat.base": [],
+ "ghoul.base": [],
+ "fox.base": [
+  "饱和度 0.86→0.8"
+ ],
+ "moth.base": [],
+ "zombie.base": [],
+ "zombie.doctor": [
+  "亮度 ×0.96"
+ ],
+ "rat.ratman": [],
+ "slime.slimegirl": [
+  "饱和度 0.92→0.8",
+  "亮度 ×0.88"
+ ],
+ "wisp.lantern": [
+  "饱和度 1.00→0.8",
+  "亮度 ×0.83"
+ ],
+ "mimic.chestmaid": [],
+ "ghoul.mortician": [],
+ "fox.kitsune": [
+  "亮度 ×1.00"
+ ],
+ "moth.luna": [
+  "亮度 ×0.85"
+ ]
+}

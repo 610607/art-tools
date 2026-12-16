@@ -14,6 +14,7 @@
   - `adventurers/`：冒险者：`duo/` 双人批（原 aurora/studio）、`quartet/` 四人批（原 aurora/expedition）、`sextet/` 六人批（走守方人形那套流程）、`dress/` 十二人合并换装（原 aurora/company），加 `raw/`、`light-study/`、`guide.cjs`。
   - `motion/`：动作骨架和人台（原 fitting/motion）；`fitting/`：跨批次换装实验。
   - `battle/`：战斗小人、复核图、发布和成品包清单（原 aurora/battle）。
+  - `portraits/`：头像（胸像 48×48）的规格、单张头像的取样、头像图集（见 [tower/portraits/README.md](tower/portraits/README.md)）。全身那条线（战斗小人、骨架动作、整只出图）冻结：不删，不再加东西。
   - `layers/`、`dist/`、`run.cjs`、`masters.cjs`、`paths.cjs`：图层、成品包、一条命令、母图、路径。
   - 输出目录 `out/` 下的子目录名（studio、expedition、company）、步骤名和 npm 命令名没改。
 
@@ -23,7 +24,7 @@ RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610
 
 美术只往一个方向给游戏：出成品包 `tower/dist/`，游戏按提交号来取。美术不读写游戏仓库，这个仓库签在哪都行。
 
-- 成品包 `tower/dist/`：11 张图和数据（`party48.png`、`wardrobe48.png`、`faces48.png`、`treasury.png`、`hall.png`、`battle.png`、整只出图的 `beasts.png` 和 `beasts.json`、`company48/` 下的 `catalog.json`、`bust-parts.png`、`library.json.gz`）、全部运行脚本和数据（纸娃娃渲染器 `party48.js`、`party-layer.js`，`company48/` 下的骨架、动作、战斗适配、舞台、名录、槽位表），带清单 `dist/manifest.sha256`。目录和 tower 的 `web/` 一样。提交进仓库。
+- 成品包 `tower/dist/`：13 张图和数据（`party48.png`、`wardrobe48.png`、`faces48.png`、`treasury.png`、`hall.png`、`battle.png`、整只出图的 `beasts.png` 和 `beasts.json`、头像图集 `portraits.png` 和 `portraits.json`、`company48/` 下的 `catalog.json`、`bust-parts.png`、`library.json.gz`）、全部运行脚本和数据（纸娃娃渲染器 `party48.js`、`party-layer.js`，`company48/` 下的骨架、动作、战斗适配、舞台、名录、槽位表），带清单 `dist/manifest.sha256`。目录和 tower 的 `web/` 一样。提交进仓库。
 - 出图脚本的 `--publish`、`--write` 都写 `dist/`。改了运行脚本或重出了图，跑 `node run.cjs --publish`（或单跑 `npm run release`：拷运行脚本、重写清单），和改动一起提交。`npm run release:check` 核对，自动检查也跑。
 - 纸娃娃渲染器归美术：`tower/defenders/party/party48.js`、`party-layer.js`。
 - 层主名单由 tower 导出，提交在 `tower/defenders/party/leaders.json`（带 tower 的提交号）。tower 改了层主，在 tower 跑 `node playtest/art.js leaders` 拿到新名单提交到这里；tower 的检查会拦过期的名单。
@@ -31,7 +32,7 @@ RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610
 
 ## 一条命令
 
-- 在 `tower/` 跑 `node run.cjs`：按步骤表（`run.cjs` 开头的 `STEPS`，48 步）从头走，读写的文件都没变的步骤跳过。`node run.cjs --list` 看步骤和目标；`node run.cjs <目标>` 只跑一个目标（旧的 `npm run` 名字都还在，现在都经它）；`--from <步骤>` 从某步起重跑；`--force` 全部重跑；`--publish` 出成品包。
+- 在 `tower/` 跑 `node run.cjs`：按步骤表（`run.cjs` 开头的 `STEPS`，51 步）从头走，读写的文件都没变的步骤跳过。`node run.cjs --list` 看步骤和目标；`node run.cjs <目标>` 只跑一个目标（旧的 `npm run` 名字都还在，现在都经它）；`--from <步骤>` 从某步起重跑；`--force` 全部重跑；`--publish` 出成品包。
 - 跳过靠记录：每一步跑时经 `run-trace.cjs` 记下读写了仓库里哪些文件，存在 `out/run-state.json`。起了浏览器的步骤看不全它读什么，每次都跑。
 - 加一步：在 `STEPS` 里按顺序加一行（要母图的写 `masters: true`，发布时要带参数的写 `publish`），要的话加进某个目标。
 

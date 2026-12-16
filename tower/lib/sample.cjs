@@ -46,7 +46,8 @@ function boxes(p,rows=4,cols=4,{adaptive=false}={}){
  }
  return cells
 }
-function sample(p,[x0,y0,w,h],W,H,{x=0,y=0,angle=0,canvas=png(),focus=0.31,contrast=1.12}={}){
+// alpha：母图底是透明的（没有绿幕）时用，按透明度去底，不做去绿。
+function sample(p,[x0,y0,w,h],W,H,{x=0,y=0,angle=0,canvas=png(),focus=0.31,contrast=1.12,alpha=false}={}){
  const d=canvas.data,c=Math.cos(angle),s=Math.sin(angle)
  for(let j=0;j<canvas.height;j++)for(let i=0;i<canvas.width;i++){
   let xx=i+.5-x,yy=j+.5-y
@@ -61,8 +62,8 @@ function sample(p,[x0,y0,w,h],W,H,{x=0,y=0,angle=0,canvas=png(),focus=0.31,contr
    z+=weight
    if(t<x0||b<y0||t>=x0+w||b>=y0+h)continue
    let k=pix(p,t,b),r=p.data[k],g=p.data[k+1],bl=p.data[k+2]
-   if(key(r,g,bl))continue
-   if(g-r>14&&g-bl>18&&bl<55&&r>g*.26)g=Math.min(g,Math.max(r,bl)+8)
+   if(alpha?p.data[k+3]<128:key(r,g,bl))continue
+   if(!alpha&&g-r>14&&g-bl>18&&bl<55&&r>g*.26)g=Math.min(g,Math.max(r,bl)+8)
    raw.push([r,g,bl,weight]);a+=weight;R+=r*weight;G+=g*weight;B+=bl*weight
   }
   if(a/z<.44||!a)continue

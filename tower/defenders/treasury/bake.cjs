@@ -57,7 +57,8 @@ function sample(p,x0,y0,w,h,W,H,opaque=false){
 }
 const offsets={item:0,mob:24,icon:52}
 for(const [name,{cols,rows,xs,ys}] of Object.entries(sheets)){
-  const p=read('src/'+name+'.png')
+  // 道具母图第二版：只换了墓碑那一格（去掉幽灵，幽灵少女改做部下了），其余逐像素没动
+  const p=read('src/'+(name==='item'?'item-v2':name)+'.png')
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
     const slot=offsets[name]+j*cols+i
     if([24,34,35].includes(slot))continue
