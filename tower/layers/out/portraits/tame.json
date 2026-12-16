@@ -36,5 +36,20 @@
  ],
  "moth.luna": [
   "亮度 ×0.85"
+ ],
+ "cinder.base": [
+  "亮度 ×0.87"
+ ],
+ "witch.base": [],
+ "shroomgirl.base": [],
+ "ghostgirl.base": [
+  "亮度 ×0.89"
+ ],
+ "alchemist.base": [],
+ "bannerer.base": [
+  "饱和度 0.83→0.8"
+ ],
+ "icegolem.base": [
+  "亮度 ×0.85"
  ]
 }

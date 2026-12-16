@@ -341,6 +341,105 @@
     27,
     23
    ]
+  },
+  {
+   "key": "cinder.base",
+   "name": "灰姑娘",
+   "side": "mob",
+   "sheet": "new6-a",
+   "cell": 0,
+   "dx": 0,
+   "dy": 2,
+   "k": 1,
+   "eye": [
+    30,
+    22
+   ]
+  },
+  {
+   "key": "witch.base",
+   "name": "女巫",
+   "side": "mob",
+   "sheet": "new6-a",
+   "cell": 1,
+   "dx": 1,
+   "dy": 1,
+   "k": 1.05,
+   "eye": [
+    29,
+    23
+   ]
+  },
+  {
+   "key": "shroomgirl.base",
+   "name": "蘑菇娘",
+   "side": "mob",
+   "sheet": "new6-a",
+   "cell": 2,
+   "dx": 1,
+   "dy": 2,
+   "k": 1.05,
+   "eye": [
+    29,
+    22
+   ]
+  },
+  {
+   "key": "ghostgirl.base",
+   "name": "幽灵少女",
+   "side": "mob",
+   "sheet": "new6-a",
+   "cell": 3,
+   "dx": -2,
+   "dy": 3,
+   "k": 1,
+   "eye": [
+    30,
+    23
+   ],
+   "lum50": 0.72
+  },
+  {
+   "key": "alchemist.base",
+   "name": "炼金术士",
+   "side": "mob",
+   "sheet": "new6-b",
+   "cell": 0,
+   "dx": -1,
+   "dy": 0,
+   "k": 1,
+   "eye": [
+    28,
+    22
+   ]
+  },
+  {
+   "key": "bannerer.base",
+   "name": "旗手",
+   "side": "mob",
+   "sheet": "new6-b",
+   "cell": 1,
+   "dx": -1,
+   "dy": 0,
+   "k": 1,
+   "eye": [
+    29,
+    22
+   ]
+  },
+  {
+   "key": "icegolem.base",
+   "name": "冰魔像",
+   "side": "mob",
+   "sheet": "ice-a",
+   "cell": 0,
+   "dx": 1,
+   "dy": 3,
+   "k": 1,
+   "eye": [
+    31,
+    20
+   ]
   }
  ]
 }

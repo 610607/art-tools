@@ -1,0 +1,14 @@
+{
+ "model": "gpt-image-2.6",
+ "size": "1024x1024",
+ "prompt": "Create a SQUARE 2 x 2 contact sheet of FOUR monster head-and-shoulders PORTRAIT BUSTS in the EXACT pixel art direction, rendering, outline weight, lighting, framing and head size of the FIRST reference image (four adventurer busts). These are four NEW original ICE monster designs for a dungeon defender game; draw each as a close-up BUST: ONLY the head and the top of the shoulders/upper body, cropped like the adventurer busts, never the whole body. Each quadrant contains one large bust; the shoulders or body mass is cut off by the bottom edge of its own cell, filling most of the bottom width. Every creature faces RIGHT in the same strong three-quarter profile as the adventurers, near eye at about x56% y47% of its cell, the head as large as the adventurers' heads (head about 55% of the cell height), jaw or chin near 73% of cell height. Same visual weight as the adventurer busts: the bust covers about 55-65% of the cell. Same dark plum, almost black, crisp pixel outline around the whole silhouette; same chunky pixel clusters; light from the upper left; same brightness and saturation range as the adventurers (no neon, no pure black masses, no glow effects, no particles). Every horn tip, ear, crown and wing tip stays entirely INSIDE its own quadrant with clear magenta room above and on both sides. Solid uniform pure hot magenta #ff00ff background, no frames, separators, text, borders or shadows.\nPalette for all four: ice blue, pale cyan, white frost, slate blue-violet shadows; each must read as an ICE creature at a glance and be clearly different in silhouette from the others.\nTop left: an ICE GOLEM: a blocky golem head and massive shoulders built from faceted blue ice blocks, one glowing pale cyan eye slit, frost and small icicles on the shoulders.\nTop right: a FROST WOLF: a white-blue wolf's head and shaggy chest, icicle-like fur spikes along the neck, pale cyan eye, breath-frosted muzzle.\nBottom left: a SNOW OWL spirit: a round white owl's head and puffed chest with pale blue feather tips, big icy cyan eye, small ice-crystal crest kept low.\nBottom right: an ICE CRAB / frost shell creature: a spiky crystalline ice shell dome with two small dark eyes on stalks peeking out and one raised frosty claw at the shoulder.",
+ "referenced_image_paths": [
+  "../../adventurers/quartet/source/quartet.png"
+ ],
+ "ids": [
+  "golem",
+  "wolf",
+  "owl",
+  "crab"
+ ]
+}
