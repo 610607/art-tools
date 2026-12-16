@@ -1,0 +1,346 @@
+{
+ "note": "头像（胸像 48×48）。key 是“谁.形态”：谁用 tower 的 id，形态 base 是原样，其余是 tower 里最终形态的 id。parts 用守方人形的部件拼（from 是 defenders/dolls 的 id）；singles 一只一张，从 source/ 的 2×2 母图取样（cell 从左上起 0–3；dx、dy 是 48 格里的横移、纵移；k 是格距倍数，大于 1 画得小一点）。range 是冒险者 12 人量出来的范围，test.cjs 按它查。 flip：母图画成朝左的，取样后左右翻过来（现在没有用到）。eye：出好的 48 格图上近眼的位置（没有眼睛的标头的正中），逐张看着标，test.cjs 查它在右半边。",
+ "ink": "2b1222",
+ "range": {
+  "lum50": [
+   0.18,
+   0.55
+  ],
+  "lum90": 0.93,
+  "sat50": [
+   0.46,
+   0.8
+  ],
+  "area": [
+   1100,
+   1700
+  ],
+  "bottom": 30,
+  "edge": 0.6,
+  "eye": [
+   [
+    24,
+    34
+   ],
+   [
+    19,
+    27
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "key": "skeleton.base",
+   "name": "骷髅兵",
+   "side": "mob",
+   "from": "skeleton"
+  },
+  {
+   "key": "bat.vampire",
+   "name": "吸血鬼伯爵",
+   "side": "mob",
+   "from": "bat"
+  },
+  {
+   "key": "shade.base",
+   "name": "死神",
+   "side": "boss",
+   "from": "shade"
+  },
+  {
+   "key": "lich.base",
+   "name": "巫妖",
+   "side": "boss",
+   "from": "lich"
+  },
+  {
+   "key": "doppel.base",
+   "name": "幻术师",
+   "side": "boss",
+   "from": "doppel"
+  },
+  {
+   "key": "succubus.base",
+   "name": "魅魔",
+   "side": "boss",
+   "from": "succubus"
+  },
+  {
+   "key": "manticore.base",
+   "name": "美杜莎",
+   "side": "boss",
+   "from": "manticore"
+  },
+  {
+   "key": "hero_knight.base",
+   "name": "圣骑士",
+   "side": "boss",
+   "from": "hero_knight"
+  }
+ ],
+ "singles": [
+  {
+   "key": "ratking.base",
+   "name": "鼠王",
+   "side": "boss",
+   "sheet": "beasts-a",
+   "cell": 0,
+   "dx": -3,
+   "k": 1.04,
+   "eye": [
+    30,
+    22
+   ]
+  },
+  {
+   "key": "salamander.base",
+   "name": "炎魔",
+   "side": "boss",
+   "sheet": "beasts-a",
+   "cell": 1,
+   "dx": -4,
+   "k": 1.07,
+   "eye": [
+    31,
+    23
+   ]
+  },
+  {
+   "key": "bat.base",
+   "name": "夜蝠",
+   "side": "mob",
+   "sheet": "base-a",
+   "cell": 0,
+   "eye": [
+    29,
+    25
+   ],
+   "dx": -3,
+   "dy": 1
+  },
+  {
+   "key": "slime.base",
+   "name": "史莱姆",
+   "side": "mob",
+   "sheet": "base-a",
+   "cell": 1,
+   "eye": [
+    29,
+    20
+   ],
+   "k": 0.88,
+   "dy": 2
+  },
+  {
+   "key": "mimic.base",
+   "name": "宝箱怪",
+   "side": "mob",
+   "sheet": "base-a",
+   "cell": 2,
+   "eye": [
+    31,
+    27
+   ],
+   "dx": 1,
+   "k": 0.95,
+   "dy": 4
+  },
+  {
+   "key": "skeleton.swordsman",
+   "name": "骷髅骑士",
+   "side": "mob",
+   "sheet": "beasts-b",
+   "cell": 1,
+   "dx": -4,
+   "k": 1.03,
+   "eye": [
+    31,
+    22
+   ]
+  },
+  {
+   "key": "wisp.base",
+   "name": "火精灵",
+   "side": "mob",
+   "sheet": "base-b",
+   "cell": 0,
+   "eye": [
+    28,
+    22
+   ],
+   "k": 0.85,
+   "dy": 2
+  },
+  {
+   "key": "rat.base",
+   "name": "疫鼠",
+   "side": "mob",
+   "sheet": "base-a",
+   "cell": 3,
+   "eye": [
+    30,
+    22
+   ],
+   "dx": -2,
+   "k": 0.86,
+   "dy": 4
+  },
+  {
+   "key": "ghoul.base",
+   "name": "食尸鬼",
+   "side": "mob",
+   "sheet": "beasts-c",
+   "cell": 0,
+   "dx": -4,
+   "dy": 1,
+   "eye": [
+    29,
+    22
+   ]
+  },
+  {
+   "key": "fox.base",
+   "name": "火狐",
+   "side": "mob",
+   "sheet": "base-b",
+   "cell": 1,
+   "eye": [
+    30,
+    24
+   ],
+   "dx": -3,
+   "dy": 1
+  },
+  {
+   "key": "moth.base",
+   "name": "月蛾",
+   "side": "mob",
+   "sheet": "base-b",
+   "cell": 2,
+   "eye": [
+    32,
+    23
+   ],
+   "dx": -1,
+   "k": 0.92,
+   "dy": 2
+  },
+  {
+   "key": "zombie.base",
+   "name": "僵尸",
+   "side": "mob",
+   "sheet": "beasts-c",
+   "cell": 3,
+   "dx": -1,
+   "dy": 2,
+   "eye": [
+    32,
+    21
+   ]
+  },
+  {
+   "key": "zombie.doctor",
+   "name": "尸王",
+   "side": "mob",
+   "sheet": "awake-a",
+   "cell": 0,
+   "dx": -5,
+   "dy": 1,
+   "eye": [
+    28,
+    21
+   ]
+  },
+  {
+   "key": "rat.ratman",
+   "name": "鼠人刺客",
+   "side": "mob",
+   "sheet": "awake-a",
+   "cell": 1,
+   "dx": -5,
+   "dy": 1,
+   "eye": [
+    26,
+    22
+   ]
+  },
+  {
+   "key": "slime.slimegirl",
+   "name": "史莱姆女王",
+   "side": "mob",
+   "sheet": "awake-a",
+   "cell": 2,
+   "dx": -5,
+   "dy": 1,
+   "eye": [
+    26,
+    22
+   ]
+  },
+  {
+   "key": "wisp.lantern",
+   "name": "火精灵女王",
+   "side": "mob",
+   "sheet": "awake-a",
+   "cell": 3,
+   "dx": -6,
+   "dy": 1,
+   "eye": [
+    27,
+    21
+   ]
+  },
+  {
+   "key": "mimic.chestmaid",
+   "name": "大恶魔",
+   "side": "mob",
+   "sheet": "awake-b",
+   "cell": 0,
+   "dx": -5,
+   "dy": 1,
+   "eye": [
+    26,
+    22
+   ]
+  },
+  {
+   "key": "ghoul.mortician",
+   "name": "死灵领主",
+   "side": "mob",
+   "sheet": "awake-b",
+   "cell": 1,
+   "dx": -2,
+   "dy": 1,
+   "eye": [
+    29,
+    22
+   ]
+  },
+  {
+   "key": "fox.kitsune",
+   "name": "三尾狐仙",
+   "side": "mob",
+   "sheet": "awake-b",
+   "cell": 2,
+   "dx": -5,
+   "dy": 2,
+   "eye": [
+    27,
+    22
+   ]
+  },
+  {
+   "key": "moth.luna",
+   "name": "月蛾妖精",
+   "side": "mob",
+   "sheet": "awake-b",
+   "cell": 3,
+   "dx": -5,
+   "dy": 1,
+   "eye": [
+    27,
+    23
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 // dist/ 的目录和 tower 的 web/ 一样，tower 按提交号取：拷进它的 web/，核对清单（tower 的 playtest/art.js）。
 //   node aurora/battle/release.cjs --write   把运行脚本和数据拷进 dist/，重写清单
 //   node aurora/battle/release.cjs           核对：拷贝和源一致、包里的文件和清单一致（自动检查跑这个）
-// 图由出图脚本直接写进 dist/（publish.cjs、party/bake.cjs、party/court.cjs、treasury/bake.cjs、beasts/bake.cjs 的 --write / --publish）。
+// 图由出图脚本直接写进 dist/（publish.cjs、party/bake.cjs、party/court.cjs、treasury/bake.cjs、beasts/bake.cjs、portraits/atlas.cjs 的 --write / --publish）。
 // 只用 Node 自带模块，不用 npm ci，也不要母图。
 const fs=require('node:fs'),path=require('node:path')
 const P=require('../paths.cjs')
@@ -23,7 +23,7 @@ const RUNTIME=[
 const ARTIFACTS=[
   'company48/catalog.json','company48/bust-parts.png','company48/library.json.gz',
   'party48.png','wardrobe48.png','faces48.png','treasury.png','hall.png','battle.png',
-  'beasts.png','beasts.json',
+  'beasts.png','beasts.json','portraits.png','portraits.json',
 ]
 const TEXT=/\.(js|cjs|css|json)$/
 // 文本按 LF 算，Windows 上签出成 CRLF 也一样

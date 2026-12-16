@@ -38,8 +38,20 @@ for(const view of views){
         part[slot]=file?read(batches[batch],file):Buffer.alloc(9216)
       }
     }
+    // 头像规格：胸像的身体要铺到底边（第 47 行）。取样时差了一两行的（伊凡、莱雅、奥马），把最后一行往下补齐。
+    let last=47
+    if(view==='bust'){
+      const layers=Object.values(part).filter(v=>Buffer.isBuffer(v))
+      const drawn=['cloth','back','front','side','arms','peg'].map(k=>part[k])
+      while(last>0&&!drawn.some(d=>{for(let x=0;x<48;x++)if(d[4*(last*48+x)+3])return true}))last--
+      assert(last>=44,'胸像离底边太远：'+who.id)
+      // 头发的图层只补到第 46 行：换给取样坐标低一格的人戴时要往下挪一格，第 47 行会出画布
+      const hair=new Set(['back','shade','shadeIndex','front','side','occlusion'].map(k=>part[k]))
+      for(let y=last+1;y<48;y++)for(const d of layers)if(y<47||!hair.has(d))d.copy(d,4*y*48,4*last*48,4*(last+1)*48)
+    }
     const readRef=post=>read(batches[batch],view+'/'+who.id+post+'.png')
-    references[view].push({id:info.id,full:readRef(''),head:readRef('-head'),hits:info.hits})
+    // rows：原胸像画到第几行为止，补出来的行不和原图比
+    references[view].push({id:info.id,full:readRef(''),head:readRef('-head'),hits:info.hits,rows:last+1})
     return part
   }))
 }

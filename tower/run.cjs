@@ -57,6 +57,10 @@ const STEPS=[
   {id:'court-sample',run:'defenders/dolls/sample.cjs',masters:true},
   {id:'court-layers',run:'defenders/dolls/layers.cjs',masters:true},
   {id:'court-catalog',run:'defenders/dolls/catalog.cjs'},
+  // 头像（胸像 48×48）：单张的取样，和部件拼的守方人形并成图集，按规格检查
+  {id:'portraits',run:'portraits/bake.cjs',masters:true},
+  {id:'portraits-atlas',run:'portraits/atlas.cjs',publish:'--publish'},
+  {id:'portraits-test',run:'portraits/test.cjs'},
   // 非人形守方整只出图（鼠王）
   {id:'beasts',run:'defenders/beasts/bake.cjs',masters:true,publish:'--publish'},
   {id:'beasts-test',run:'defenders/beasts/test.cjs'},
@@ -95,6 +99,7 @@ T['workshop:company']=[...T['workshop:studio'],...T['workshop:expedition'],'comp
 T['test:company']=[...T['workshop:company'],'company-browser']
 T['workshop:court']=['court-sample','court-layers','court-catalog']
 T.beasts=['beasts','beasts-test']
+T.portraits=[...T['workshop:company'],...T['workshop:court'],'portraits','portraits-atlas','portraits-test']
 T['battle:build']=['motion','battle-bake','battle-proof']
 T['workshop:battle']=[...T['workshop:company'],...T['workshop:court'],...T['battle:build']]
 T['test:battle']=[...T['workshop:battle'],'battle-test','battle-publish']
