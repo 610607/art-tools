@@ -1189,11 +1189,16 @@
   "out/sextet/manifest.json"
  ],
  "portraits/bake.cjs": [
+  "out/portraits/alchemist.base.png",
+  "out/portraits/bannerer.base.png",
   "out/portraits/bat.base.png",
+  "out/portraits/cinder.base.png",
   "out/portraits/fox.base.png",
   "out/portraits/fox.kitsune.png",
+  "out/portraits/ghostgirl.base.png",
   "out/portraits/ghoul.base.png",
   "out/portraits/ghoul.mortician.png",
+  "out/portraits/icegolem.base.png",
   "out/portraits/mimic.base.png",
   "out/portraits/mimic.chestmaid.png",
   "out/portraits/moth.base.png",
@@ -1202,12 +1207,14 @@
   "out/portraits/rat.ratman.png",
   "out/portraits/ratking.base.png",
   "out/portraits/salamander.base.png",
+  "out/portraits/shroomgirl.base.png",
   "out/portraits/skeleton.swordsman.png",
   "out/portraits/slime.base.png",
   "out/portraits/slime.slimegirl.png",
   "out/portraits/tame.json",
   "out/portraits/wisp.base.png",
   "out/portraits/wisp.lantern.png",
+  "out/portraits/witch.base.png",
   "out/portraits/zombie.base.png",
   "out/portraits/zombie.doctor.png"
  ]

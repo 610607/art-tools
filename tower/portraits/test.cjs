@@ -34,7 +34,7 @@ for(const [key,t] of Object.entries(tiles)){
   if(dark/rim<edge)bad(`轮廓深色只有 ${(100*dark/rim).toFixed(0)}%`)
   // 用部件拼的照冒险者原样，不卡颜色；单张的要收进冒险者的范围
   if(t.how==='single'){
-    if(q(lums,.5)>lum50[1]+.02)bad(`亮度中位 ${q(lums,.5).toFixed(2)}`)
+    if(q(lums,.5)>((config.singles.find(s=>s.key===key)||{}).lum50||lum50[1])+.02)bad(`亮度中位 ${q(lums,.5).toFixed(2)}`)
     if(q(lums,.9)>lum90+.02)bad(`最亮一成 ${q(lums,.9).toFixed(2)}`)
     if(q(sats,.5)>sat50[1]+.02)bad(`饱和度中位 ${q(sats,.5).toFixed(2)}`)
   }

@@ -27,14 +27,14 @@ function rgb(h,s,v){
   return [f(5),f(3),f(1)]
 }
 const at=(a,q)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(q*s.length))]}
-function tame(img){
+function tame(img,hi=lum50[1]){
   const cells=[]
   for(let i=0;i<2304;i++)if(img.data[4*i+3])cells.push([i,hsv(img.data[4*i],img.data[4*i+1],img.data[4*i+2])])
   const note=[]
   const s=at(cells.map(c=>c[1][1]),.5)
   if(s>sat50[1]){for(const c of cells)c[1][1]*=sat50[1]/s;note.push(`饱和度 ${s.toFixed(2)}→${sat50[1]}`)}
   const ls=cells.map(c=>lum(...rgb(...c[1])))
-  const k=Math.min(1,lum50[1]/at(ls,.5),lum90/at(ls,.9))
+  const k=Math.min(1,hi/at(ls,.5),lum90/at(ls,.9))
   if(k<1){for(const c of cells)c[1][2]*=k;note.push(`亮度 ×${k.toFixed(2)}`)}
   for(const [i,c] of cells)img.data.set(rgb(...c),4*i)
   return note
@@ -58,7 +58,7 @@ for(const one of config.singles){
     const a=4*(y*48+x),b=4*(y*48+47-x),t=Buffer.from(img.data.subarray(a,a+4))
     img.data.copy(img.data,a,b,b+4);t.copy(img.data,b)
   }
-  log[one.key]=tame(img)
+  log[one.key]=tame(img,one.lum50)
   outline(img)
   save(path.join(out,one.key+'.png'),img)
 }

@@ -32,6 +32,7 @@
 - 头连耳朵、角占高 26–32 格。
 - **初始形态是怪物，不拟人**（设计者 2026-12-16）：按动物或怪物的样子画。眼睛是小圆眼、竖瞳、发光的点眼，或者没有；不画人脸、大眼睛、眉毛、笑容和表情。史莱姆没有脸，宝箱怪用张开的口当脸。
 - **最终形态可以是人形**，照 tower 里定的形态画单张。
+- 本身就该是浅色的（幽灵少女）在 `portraits.json` 里写 `lum50` 放宽亮度中位的上限，`bake.cjs` 和 `test.cjs` 都认。
 - 色相用它自己的。饱和度中位超过 0.80 整张等比压到 0.80；亮度中位超过 0.55、或最亮一成超过 0.93，整张等比压暗。
 - 轮廓上不够深的格子压向描边色。
 
@@ -39,6 +40,8 @@
 
 - **用部件拼**（`portraits.json` 的 `parts`）：守方人形，胸像来自 `defenders/dolls`。骷髅兵、吸血鬼伯爵、死神、巫妖、幻术师、魅魔、美杜莎、圣骑士。
 - **单张**（`singles`）：兽形层主（鼠王、炎魔）、非人形部下 9 种、最终形态 9 张（吸血鬼伯爵用部件）。
+- **新部下 6 个也是单张**（2026-12-16）：灰姑娘 `cinder`、女巫 `witch`、蘑菇娘 `shroomgirl`、幽灵少女 `ghostgirl`、炼金术士 `alchemist`、旗手 `bannerer`，只有 `base`。本来是人形，照宝库里原来的化身画。全身线冻结以后拆部件没有用处（守方的部件不和冒险者互穿，卡上只用头像），所以不进纸娃娃。key 是美术先起的，tower 定了 id 以后跟着改。
+- **第 2 个冰部下：冰魔像** `icegolem.base`（设计者 2026-12-16 从三个小样里挑的），怪物，单张，母图 `ice-a`（第一格；另三格是没挑中的霜狼、雪鸮、冰壳蟹）。key 同样是美术先起的。
 - 冒险者和借冒险者样子的勇者层主不在图集里，照旧由纸娃娃渲染器现拼。
 
 ## 图集
@@ -55,6 +58,6 @@
 
 ## 加一张单张
 
-1. 出母图：一张 2×2 四只，请求在 `source/<名字>.json`（参考图是冒险者四人批的母图加一张设定拼图 `ident-*.png`）。部下初始形态的两张是 `base-a`、`base-b`，`node lib/imagegen.cjs portraits/source/<名字>.json`。登记进 `tower/masters.sha256` 和 `.gitignore`，重写 `sources.sha256`。
+1. 出母图：一张 2×2 四只，请求在 `source/<名字>.json`（参考图是冒险者四人批的母图加一张设定拼图 `ident-*.png`）。部下初始形态的两张是 `base-a`、`base-b`，新部下的两张是 `new6-a`、`new6-b`（`new6-b` 回来时底是洋红，去成透明后存的），`node lib/imagegen.cjs portraits/source/<名字>.json`。登记进 `tower/masters.sha256` 和 `.gitignore`，重写 `sources.sha256`。
 2. `portraits.json` 的 `singles` 加一行。看 `out/portraits/` 调 `dx`、`dy`、`k`，到 `node portraits/test.cjs` 过。
 3. `layers/steps.json` 里补上新出的图，`node layers.cjs save`，`node run.cjs --publish`。
