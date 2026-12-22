@@ -42,3 +42,4 @@ jobs:
           python-version: '3.12'
       - run: pip install pillow numpy
       - run: python3 barista/test.py
+      - run: python3 barista/cards.py

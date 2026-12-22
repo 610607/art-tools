@@ -1,0 +1,18 @@
+{
+  "size": [296, 150],
+  "areas": {
+    "village": {"top": 36, "focus": 148},
+    "border": {"top": 36, "focus": 148},
+    "trade": {"top": 18, "focus": 148},
+    "outpost": {"top": 36, "focus": 148},
+    "citadel": {"top": 18, "focus": 148}
+  },
+  "camps": {
+    "graveyard": {"from": "village", "at": [172, 180], "focus": 155},
+    "woods": {"from": "village", "at": [0, 8], "focus": 115},
+    "barracks": {"from": "village", "at": [344, 0], "focus": 125},
+    "outpost_gate": {"from": "border", "at": [160, 195], "focus": 148},
+    "torch_camp": {"from": "border", "at": [0, 82], "focus": 130},
+    "order": {"from": "border", "at": [344, 62], "focus": 175}
+  }
+}

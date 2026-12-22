@@ -18,7 +18,7 @@
   - `layers/`、`dist/`、`run.cjs`、`masters.cjs`、`paths.cjs`：图层、成品包、一条命令、母图、路径。
   - 输出目录 `out/` 下的子目录名（studio、expedition、company）、步骤名和 npm 命令名没改。
 
-- `barista/`：等距像素场景和角色动作，照外部项目 pixel-barista 的做法，出图用 GPT，见 [barista/README.md](barista/README.md)。只是工具，出的图还没进成品包。
+- `barista/`：等距像素场景和角色动作，照外部项目 pixel-barista 的做法，出图用 GPT，见 [barista/README.md](barista/README.md)。五个地区的场景图在 `barista/scenes/`，`barista/cards.py --publish` 裁成地区牌、营地牌的图窗，写进成品包。
 
 RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610607/idle-prototype`，那边的网页构建直接用它，等 RPG 线恢复时再搬。
 
@@ -26,7 +26,7 @@ RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610
 
 美术只往一个方向给游戏：出成品包 `tower/dist/`，游戏按提交号来取。美术不读写游戏仓库，这个仓库签在哪都行。
 
-- 成品包 `tower/dist/`：13 张图和数据（`party48.png`、`wardrobe48.png`、`faces48.png`、`treasury.png`、`hall.png`、`battle.png`、整只出图的 `beasts.png` 和 `beasts.json`、头像图集 `portraits.png` 和 `portraits.json`、`company48/` 下的 `catalog.json`、`bust-parts.png`、`library.json.gz`）、全部运行脚本和数据（纸娃娃渲染器 `party48.js`、`party-layer.js`，`company48/` 下的骨架、动作、战斗适配、舞台、名录、槽位表），带清单 `dist/manifest.sha256`。目录和 tower 的 `web/` 一样。提交进仓库。
+- 成品包 `tower/dist/`：15 张图和数据（`party48.png`、`wardrobe48.png`、`faces48.png`、`treasury.png`、`hall.png`、`battle.png`、整只出图的 `beasts.png` 和 `beasts.json`、头像图集 `portraits.png` 和 `portraits.json`、地区牌和营地牌的 `scenes.png` 和 `scenes.json`、`company48/` 下的 `catalog.json`、`bust-parts.png`、`library.json.gz`）、全部运行脚本和数据（纸娃娃渲染器 `party48.js`、`party-layer.js`，`company48/` 下的骨架、动作、战斗适配、舞台、名录、槽位表），带清单 `dist/manifest.sha256`。目录和 tower 的 `web/` 一样。提交进仓库。
 - 出图脚本的 `--publish`、`--write` 都写 `dist/`。改了运行脚本或重出了图，跑 `node run.cjs --publish`（或单跑 `npm run release`：拷运行脚本、重写清单），和改动一起提交。`npm run release:check` 核对，自动检查也跑。
 - 纸娃娃渲染器归美术：`tower/defenders/party/party48.js`、`party-layer.js`。
 - 层主名单由 tower 导出，提交在 `tower/defenders/party/leaders.json`（带 tower 的提交号）。tower 改了层主，在 tower 跑 `node playtest/art.js leaders` 拿到新名单提交到这里；tower 的检查会拦过期的名单。
