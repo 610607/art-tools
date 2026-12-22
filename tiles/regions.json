@@ -1,0 +1,7 @@
+{
+  "village": {"name": "新手村", "ground": {"d": "dirt", "g": "grass", "c": "cobble"}, "lush": 0.45, "camps": ["hunter", "barracks", "graveyard"], "more": ["hamlet"], "wild": ["pinewood", "pond", "highland", "meadow", "outcrop", "farm"], "trees": ["pine-b", "sapling", "bush", "bush-dark"]},
+  "border": {"name": "边境", "ground": {"d": "dirt-b", "g": "grass-b", "c": "cobble-b"}, "lush": 0.7, "camps": ["checkpoint", "torchcamp", "order"], "more": ["frontier"], "wild": ["ruins", "outcrop", "highland", "meadow", "pinewood"], "trees": ["pine-b", "bush-dark", "deadtree", "rocks"]},
+  "trade": {"name": "商路驿站", "ground": {"d": "dirt-t", "g": "grass-t", "c": "cobble-t"}, "lush": 0.5, "camps": ["inn", "wagonyard", "market"], "more": ["stream"], "wild": ["pinewood", "farm", "meadow", "pond", "stream"], "trees": ["pine-a", "bush", "sapling"]},
+  "outpost": {"name": "王都前哨", "ground": {"d": "dirt-o", "g": "grass-o", "c": "flagstone"}, "lush": 0.35, "camps": ["keep", "barrackyard", "siege"], "more": ["roadblock"], "wild": ["outcrop", "ruins", "highland", "meadow"], "trees": ["bush-dark", "rocks", "boulder"]},
+  "citadel": {"name": "圣城外围", "ground": {"d": "dirt-c", "g": "grass-c", "c": "marble"}, "lush": 0.65, "camps": ["cathedral", "cloister", "chapter"], "more": ["pilgrim"], "wild": ["garden", "oldcolumns", "meadow", "garden"], "trees": ["cypress", "bush", "hedgeball"]}
+}

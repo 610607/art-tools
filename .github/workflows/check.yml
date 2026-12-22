@@ -43,3 +43,18 @@ jobs:
       - run: pip install pillow numpy
       - run: python3 barista/test.py
       - run: python3 barista/cards.py
+  tiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy
+      - run: node tiles/test.js
+      - run: python3 tiles/atlas.py --check
+      - run: python3 tiles/build.py

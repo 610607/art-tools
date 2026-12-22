@@ -103,3 +103,6 @@
 /barista/out/
 __pycache__/
 /world/out/
+
+# 地块拼图的原始出图
+/tiles/out/
