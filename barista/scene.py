@@ -1,7 +1,8 @@
 """等距像素场景：python3 barista/scene.py barista/specs/<名字>.json
 
 先出一张整图定构图，缩到 640×360，再切成 9 块（每块 256×144，互相重叠）逐块重画成清楚的像素，
-沿最不显眼的线拼回去，收颜色。一共出 10 张图。中间文件和结果在 barista/out/<名字>/。
+沿最不显眼的线拼回去，收颜色。一共出 10 张图。
+设定里写了 world（一张 3D 白模的目录）就照白模的布局画。中间文件和结果在 barista/out/<名字>/。
 """
 import json
 import subprocess
@@ -12,6 +13,9 @@ from pathlib import Path
 from PIL import Image
 
 import common as C
+
+sys.path.insert(0, str(C.HERE.parent / "world"))
+import shoot  # noqa: E402
 
 W, H = 640, 360
 # 每一轮里的块互不依赖，可以同时出；下一轮要接着上一轮画好的边
@@ -26,6 +30,11 @@ TILE = """Re-pixelize Image 1 into razor-sharp hand-pixeled 2:1 isometric pixel 
 (chunky square nearest-neighbor blocks). Unified 1px dark plum outlines (#2a1b24), flat 3-4 tone clusters,
 zero blur, zero gradients, zero pure black. ZERO SHIFT, ZERO ZOOM: keep every object of Image 1 at its exact
 position, size and colour, add nothing, remove nothing. No people, no text. Same 16:9 framing."""
+
+# 有白模时，布局照白模，模型只管画
+WORLD = """Image 1 is a plain 3D blockout of this exact scene. Paint over it: keep the camera, the framing and every building, wall, road, tree and prop
+at its exact position, footprint and height. Same number of objects. Replace the grey boxes with finished art. Fill empty ground only with grass, small stones and bushes.
+What the blocks are: """
 
 JOIN = """ Parts of Image 1 that are already crisp pixel art are finished: keep them unchanged and continue them seamlessly.
 Match the pixel block size, outlines, ground colours and craft of Image 2."""
@@ -71,7 +80,13 @@ def main():
     out = C.HERE / "out" / spec_path.stem
     model = spec.get("model", "gpt-image-2.6")
     shell = out / "shell.png"
-    C.generate(shell, STYLE + spec["scene"], "1536x864", [spec_path.parent / r for r in spec.get("refs", [])], model)
+    refs, prompt = [spec_path.parent / r for r in spec.get("refs", [])], STYLE + spec["scene"]
+    if "world" in spec:
+        shot = out / "blockout.png"
+        out.mkdir(parents=True, exist_ok=True)
+        shoot.shoot(spec_path.parent / spec["world"]).save(shot)
+        refs, prompt = [shot, *refs], STYLE + WORLD + spec["scene"]
+    C.generate(shell, prompt, "1536x864", refs, model)
     guide = out / "guide.png"
     C.crop_to(Image.open(shell).convert("RGB"), W, H).resize((W, H), Image.Resampling.BOX).save(guide)
 

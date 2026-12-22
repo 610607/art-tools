@@ -1,0 +1,4 @@
+interface:
+  display_name: "HD-2D 地图工坊"
+  short_description: "把场景构想转成分层地图、可行走的立体白模和可编辑的精模场景"
+  default_prompt: "用 $hd2d-world-builder 帮我把场景构想变成一张可以走进去的 HD-2D 地图。"

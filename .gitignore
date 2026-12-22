@@ -102,3 +102,4 @@
 # pixel-barista 两条命令的出图和中间文件
 /barista/out/
 __pycache__/
+/world/out/

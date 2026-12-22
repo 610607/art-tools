@@ -19,6 +19,7 @@
   - 输出目录 `out/` 下的子目录名（studio、expedition、company）、步骤名和 npm 命令名没改。
 
 - `barista/`：等距像素场景和角色动作，照外部项目 pixel-barista 的做法，出图用 GPT，见 [barista/README.md](barista/README.md)。五个地区的场景图在 `barista/scenes/`，`barista/cards.py --publish` 裁成地区牌、营地牌的图窗，写进成品包。
+- `world/`：3D 白模，先定布局再给 `barista/` 出图，也能在浏览器里试走，见 [world/README.md](world/README.md)。工具是 `.claude/skills/hd2d-world-builder/`（外部项目原样拷来，不在这里改）。
 
 RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610607/idle-prototype`，那边的网页构建直接用它，等 RPG 线恢复时再搬。
 
