@@ -47,7 +47,7 @@ if(require.main===module){
   const rig=makeRig(art)
   const [id,clip,index]=process.argv.slice(2)
   const f=art.cast.findIndex(c=>c.id===id),frame=Number(index)
-  if(f<0||!Number.isInteger(frame)||!art.clips[clip]?.[frame])throw Error('用法：node aurora/battle/overlays.cjs ivan walk 2')
+  if(f<0||!Number.isInteger(frame)||!art.clips[clip]?.[frame])throw Error('用法：node battle/overlays.cjs ivan walk 2')
   const look=rig.identity({kind:require('./looks.cjs')[f],id:f+1},0)
   const dir=path.join(root,id,clip+'-'+frame)
   const pixels=create(dir,rig,look,clip,frame)

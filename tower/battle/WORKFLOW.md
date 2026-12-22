@@ -24,7 +24,7 @@ npm run workshop:battle
 
 | 阶段 | 复用和检查 |
 | --- | --- |
-| 母图与采样 | studio、expedition、company 的原始请求、图像、网格、遮罩与角色表留在 aurora 各自目录。沿用 classic 的选稿。其他候选只作对照。 |
+| 母图与采样 | studio、expedition、company 的原始请求、图像、网格、遮罩与角色表留在 adventurers/ 各自目录。沿用 classic 的选稿。其他候选只作对照。 |
 | 头像 | 从 bust-parts.png 按脸、发型和衣装合成，复用衣橱的 dresser 和 compose。头饰在最后绘制，避开五官保护区。 |
 | 小人 | 先保留整脸、鬓角与前发的遮挡关系，后发另存。单独还原衣服、皮肤色阶与完整颈部连接块，再从鞋底、袖口等区域拆分。手臂由骨骼和衣料配色绘制。 |
 | 动作与配件 | motion 的 standard、skeleton、rig 提供整数关节和帧轨迹。头饰来自 attachments/jade，披风来自 wings，手持来自游戏图集；职业以外的手持（第 10 种幽月镰起）在 `battle/extras.json`，图取自第一卷装备母图，动作借现成的轨迹。施法、拉弓与近战走各自出手轨迹。当前为一个朝向加镜像。 |

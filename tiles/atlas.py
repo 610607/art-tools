@@ -10,8 +10,8 @@ import numpy as np
 from PIL import Image
 
 R = Path(__file__).resolve().parent
-sys.path.insert(0, str(R.parent / "barista"))
-import common as C  # noqa: E402
+sys.path.insert(0, str(R.parent / "lib"))
+import pixel as C  # noqa: E402
 
 read = lambda n: json.loads((R / n).read_text())  # noqa: E731
 # 围栏条：去掉两头，把柱子间距拉到整格（一格边 = 16 像素宽）。起点、终点、拉到多宽

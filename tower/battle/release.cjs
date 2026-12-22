@@ -1,7 +1,7 @@
 // 成品包 dist/：发给游戏的图、运行脚本和数据，带清单 dist/manifest.sha256（路径相对 dist/）。
 // dist/ 的目录和 tower 的 web/ 一样，tower 按提交号取：拷进它的 web/，核对清单（tower 的 playtest/art.js）。
-//   node aurora/battle/release.cjs --write   把运行脚本和数据拷进 dist/，重写清单
-//   node aurora/battle/release.cjs           核对：拷贝和源一致、包里的文件和清单一致（自动检查跑这个）
+//   node battle/release.cjs --write   把运行脚本和数据拷进 dist/，重写清单
+//   node battle/release.cjs           核对：拷贝和源一致、包里的文件和清单一致（自动检查跑这个）
 // 图由出图脚本直接写进 dist/（publish.cjs、party/bake.cjs、party/court.cjs、treasury/bake.cjs、beasts/bake.cjs、portraits/atlas.cjs 的 --write / --publish）；
 // scenes.png、scenes.json 由 ../barista/cards.py --publish 写。
 // 只用 Node 自带模块，不用 npm ci，也不要母图。

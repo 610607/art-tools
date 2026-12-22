@@ -1,6 +1,6 @@
 # 游戏静态图集
 
-从 [总流程](../../../README.md) 开始。原始 PNG 保存在 src/，旧批次保留 [五张仍在使用的请求](src/requests.json)。新批次另有 [四组进阶](evolution.json) 和 [十六枚天赋图标](talents.json)。参考图顺序和输出路径均相对本目录。reference/（`reference/`） 固定了本次实际传入的 G 版头像和全身图，哈希随 [校验表](sources.sha256) 保存。后续构建不会覆盖这两张参考图。
+从 [总流程](../../README.md) 开始。原始 PNG 保存在 src/，旧批次保留 [五张仍在使用的请求](src/requests.json)。新批次另有 [四组进阶](evolution.json) 和 [十六枚天赋图标](talents.json)。参考图顺序和输出路径均相对本目录。reference/（`reference/`） 固定了本次实际传入的 G 版头像和全身图，哈希随 [校验表](sources.sha256) 保存。后续构建不会覆盖这两张参考图。
 
 | 槽号 | 画面来源 |
 | --- | --- |
@@ -19,7 +19,7 @@
 
 在 tower 执行 `npm run build`，再执行 `node defenders/treasury/bake.cjs`。脚本验证输入、重复格、裁切、透明度和 164 格输出，逐像素核对 dist 下的三张成品。改稿时先检查源文件、提示词与参考路径，按新批次登记摘要。确认后用 `node defenders/treasury/bake.cjs --publish` 写入。51、98、99、127 格留空。
 
-图集 12 列 × 14 行（576 × 672）。第 13、14 行（144–167）是界面图标，2026-12-14 按设计者挑的画法重出：画在 32 格里，颜色只用界面色板（界面十色、词条七色、材质色），每色五档，不描边，底下垫一格厚底色；稀有度用材质分（铁、铜、银、金、金加绯红箍、白加金箍）。一张 6×4 的母图 `src/icons32-v2.png`（设计者挑的细纹多的那版；请求、色板和每枚许用的颜色在 [src/icons32-v2.json](src/icons32-v2.json)，参考图 `src/icons32-v2-ref.png`，`node lib/imagegen.cjs defenders/treasury/src/icons32-v2.json` 出图），`bake.cjs` 把每枚压到许用的颜色、缩到 32 格，再最近邻放大 1.5 倍进 48 格：界面按 32 显示时逐像素还原。哪个 id 在哪格记在 [layout.json](layout.json) 的 `extra`。没选上的粗细节那版请求留在 [src/icons32.json](src/icons32.json)，上一版占位的请求留在 [src/extras.json](src/extras.json)；这两张母图（`icons32.png`、`extras.png`）不再用。70–73 的四只旧宝箱还在。
+图集 12 列 × 14 行（576 × 672）。第 13、14 行（144–167）是界面图标，2026-12-14 按设计者挑的画法重出：画在 32 格里，颜色只用界面色板（界面十色、词条七色、材质色），每色五档，不描边，底下垫一格厚底色；稀有度用材质分（铁、铜、银、金、金加绯红箍、白加金箍）。一张 6×4 的母图 `src/icons32-v2.png`（设计者挑的细纹多的那版；请求、色板和每枚许用的颜色在 [src/icons32-v2.json](src/icons32-v2.json)，参考图 `src/icons32-v2-ref.png`，`node ../lib/imagegen.cjs defenders/treasury/src/icons32-v2.json` 出图），`bake.cjs` 把每枚压到许用的颜色、缩到 32 格，再最近邻放大 1.5 倍进 48 格：界面按 32 显示时逐像素还原。哪个 id 在哪格记在 [layout.json](layout.json) 的 `extra`。没选上的粗细节那版请求留在 [src/icons32.json](src/icons32.json)，上一版占位的请求留在 [src/extras.json](src/extras.json)；这两张母图（`icons32.png`、`extras.png`）不再用。70–73 的四只旧宝箱还在。
 第一个部下进阶和层主觉醒沿用原造型加描边。
 
 收编角色使用 party 的实时拼装。25 人 × 10 种衣装 × 6 种披风状态 × 10 种手持状态共 15,000 组，扣除 540 组重复后可区分 14,460 组。用 `node defenders/party/count.cjs` 复核。这是试衣间可生成的冒险者组合数，包含无法收编的身份。游戏中已拥有的人形可从图鉴或编队换装。另有 18 组守方分层，见[纸娃娃与衣橱](../party/README.md)。

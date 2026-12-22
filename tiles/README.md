@@ -45,7 +45,7 @@ python3 tiles/atlas.py --check                # 图集和单件一致
 - **样板**：`plots.json`，8×8 格一块，随机生成时用。`hub` 是接路的格子，没有就写 `wild`。
 - **地区**：`regions.json`，用哪些地形、样板和树。
 
-用 GPT 出新图：`sheets.json` 加一张，`python3 tiles/draw.py <名字>` 出图（`IMAGE_API_BASE` 见 `tower/lib/imagegen.cjs`），`python3 tiles/cut.py <名字>` 切成单件。地面纹理用 `atlas.py ground` 从原图重切。原始出图在 `tiles/out/raw/`，不进仓库。
+用 GPT 出新图：`sheets.json` 加一张，`python3 tiles/draw.py <名字>` 出图（`IMAGE_API_BASE` 见 `lib/imagegen.cjs`），`python3 tiles/cut.py <名字>` 切成单件。地面纹理用 `atlas.py ground` 从原图重切。原始出图在 `tiles/out/raw/`，是母图，不进仓库，清单在 `masters.sha256`。
 
 ## 还没有
 
