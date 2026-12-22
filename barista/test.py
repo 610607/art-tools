@@ -1,5 +1,6 @@
 """不联网的检查：python3 barista/test.py。用假的回图走一遍切块、拼回、抠底。"""
 import random
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -78,7 +79,18 @@ def test_sprite(tmp):
         assert not any(p[3] and p[0] > 200 and p[1] < 60 and p[2] > 200 for _, p in cell.getcolors(4096))
 
 
+def test_world():
+    """每张白模：站得住、路走得通、拍出来铺满画面、地点都在画面里。"""
+    for world in sorted(p.parent for p in (C.HERE.parent / "world").glob("*/world.json")):
+        subprocess.run(["node", str(scene.shoot.SKILL / "check-world.mjs"), str(world / "world.json")],
+                       check=True, stdout=subprocess.DEVNULL)
+        assert scene.shoot.shoot(world).size == (1280, 720)
+        for name, (x, y) in scene.shoot.spots(world).items():
+            assert 0 <= x < 640 and 0 <= y < 360, (world.name, name, x, y)
+
+
 if __name__ == "__main__":
+    test_world()
     test_ratio()
     for t in (test_scene, test_sprite):
         with tempfile.TemporaryDirectory() as d:
