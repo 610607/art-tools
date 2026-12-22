@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>像素地块拼地图</title>
+<meta name="claude:search" content="等距像素地图编辑器，类似 RPG Maker：一格一格刷地形，相邻的地形自动过渡，上面分层放高低、围栏、建筑和花草。能按五个地区随机生成一张，也能读写 JSON。暗紫色黄昏像素画风，下面有拼法和格式说明。">
+<style>
+:root{color-scheme:dark;--bg:#231821;--deep:#1a1119;--card:#33232f;--line:#584052;--ink:#f1e6ea;--dim:#c3aeba;--gold:#f0b43c;--moss:#b9bd4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,52px) max(16px,calc((100vw - 1240px)/2))}.deep{background:var(--deep)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;font-weight:900}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.2;margin:0 0 8px;font-weight:800}h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}.dim{color:var(--dim)}a{color:var(--gold)}
+canvas{image-rendering:pixelated;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+button,select,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1b24;font-weight:800}
+button:disabled{opacity:.4;cursor:default}button:hover:enabled,select:hover{border-color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{display:inline-flex;gap:8px;align-items:center;min-height:44px}input{accent-color:var(--gold);width:20px;height:20px}
+.gap{margin-inline-start:14px}
+#pal{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px}
+#pal button{flex:none;width:76px;min-height:84px;padding:4px;display:grid;justify-items:center;align-content:space-between;font-size:13px;line-height:1.25}
+#pal canvas{max-width:64px;max-height:52px}
+#stage{position:relative;overflow:auto;background:var(--deep);border-block:1px solid var(--line);height:min(74vh,760px)}
+#wrap{position:relative;margin:0 auto}#over{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+#stage.pan #over{cursor:grab;touch-action:auto}
+#say{min-height:26px;color:var(--moss)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.five{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px 16px}
+.four canvas,.five canvas,#trans{width:100%;height:auto}
+textarea{width:100%;height:330px;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:12px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical;white-space:pre;overflow:auto}
+table{border-collapse:collapse;width:100%}td,th{text-align:start;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:600}
+code{overflow-wrap:anywhere}ul{padding-inline-start:22px;margin:0 0 12px}li{margin-bottom:8px;max-width:72ch}
+@media(max-width:860px){.scroll{flex-wrap:nowrap;overflow-x:auto;padding:2px;margin-bottom:8px}.scroll>*{flex:none}.two{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.five{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="band" style="padding-bottom:0"><h1>像素地块拼地图</h1>
+<p>一格一格刷地形，相邻的不同地形自动过渡。高低、围栏、物件在上面分层摆放。</p>
+<div class="bar scroll"><select id="region" aria-label="地区"></select><button id="roll">随机一张</button><button id="blank">空白图</button><button id="patch">地形样张</button>
+<button id="undo" class="gap">撤销</button><button id="redo">重做</button><button id="out" class="gap" aria-label="缩小">−</button><button id="in" aria-label="放大">＋</button></div>
+<div class="bar scroll" id="tools" role="group" aria-label="图层"></div>
+<div class="bar scroll" id="opts"></div><div id="pal"></div></div>
+<div id="stage"><div id="wrap"><canvas id="map"></canvas><canvas id="over" role="img" aria-label="等距像素地图，点格子编辑"></canvas></div></div>
+<div class="band" style="padding-top:10px"><div id="say" role="status"></div>
+<div class="bar"><label><input type="checkbox" id="v-grid"> 格线</label><label><input type="checkbox" id="v-level" checked> 高低</label><label><input type="checkbox" id="v-fences" checked> 围栏</label><label><input type="checkbox" id="v-objects" checked> 物件</label></div></div>
+
+<div class="band deep"><h2>任意两种地形都能相邻</h2>
+<p><span id="n-ter"></span> 种地形，每种只有一张能平铺的纹理，过渡由程序现算。加一种新地形只加一张纹理，不用画它和其他地形的过渡图。</p>
+<canvas id="trans" role="img" aria-label="26 种地形两两相邻的样张"></canvas>
+<ul style="margin-top:18px"><li><b>过渡</b>：看相邻四格的地形，次序靠后的盖住靠前的，例如石路盖草，草盖土，土盖水。</li><li><b>边缘</b>：草和雪边缘毛糙，石路和木板有描边，水、毒沼和熔岩有岸。</li><li><b>纹理</b>：按整张图铺，不按格子重复，所以大片草地看不出格子。</li></ul></div>
+
+<div class="band"><h2>四层</h2><div class="four" id="layers"></div></div>
+
+<div class="band deep"><h2>五个地区</h2><p>随机生成的顺序：撒地形，放 8×8 格的样板（营地、集市、教堂等 <span id="n-plots"></span> 个），修路连起来，撒花草。生成后的每一格都能再改。</p><div class="five" id="five"></div></div>
+
+<div class="band"><div class="two"><div><h2>这张图的 JSON</h2><p class="dim">刷格子时跟着变，也可以直接改。</p><textarea id="json" spellcheck="false" aria-label="地图 JSON"></textarea><div class="bar" style="margin-top:10px"><button id="apply">照 JSON 拼</button><button id="copy">复制</button></div><div id="msg" role="status" style="color:var(--moss)"></div></div>
+<div><h2>格式</h2><table><tbody>
+<tr><td><code>size</code></td><td>宽和高，单位格</td></tr>
+<tr><td><code>legend</code></td><td>一个字代表哪种地形</td></tr>
+<tr><td><code>ground</code></td><td>地形，每格一个字</td></tr>
+<tr><td><code>level</code></td><td>高低，每格 0 到 3</td></tr>
+<tr><td><code>fences</code></td><td>样式、位置、北边或西边、连续几格</td></tr>
+<tr><td><code>objects</code></td><td>名字和位置，后面可加像素偏移。名字带 <code>~</code> 是左右翻转</td></tr></tbody></table>
+<h3 style="margin-top:26px">和 RPG Maker 对照</h3><table><thead><tr><th>RPG Maker MZ</th><th>这里</th></tr></thead><tbody>
+<tr><td>A1–A4 自动图块</td><td>地形层</td></tr><tr><td>A4 墙</td><td>高低层的坡面，围栏层</td></tr><tr><td>B–E 上层图块</td><td>物件层，<span id="n-obj"></span> 件，有的占 2×2 到 4×4 格</td></tr><tr><td>正方格俯视</td><td>32×16 的等距格，和地区场景图同一视角</td></tr><tr><td>水面会动</td><td>还没做</td></tr></tbody></table><p class="dim" style="margin-top:8px">出处：<a href="https://rpgmakerofficial.com/product/MZ_help-en/01_11_01.html">RPG Maker MZ 素材规格</a></p></div></div></div>
+<script>
+{
+/*CODE*/
+const F=tilesFormat,G=tilesGen,R=tilesRender,SET=/*SET*/,$=i=>document.getElementById(i),TER=Object.keys(SET.terrains);
+let atlas,m,tool='ground',pick={ground:'water',fences:'palisade',objects:'pine-a'},kind='树木',size=2,up=1,flip=false,zoom=0,past=[],next=[],hover=null,busy=false,dirty=false,cost=0;
+const TOOLS={ground:'地形',level:'高低',fences:'围栏',objects:'物件',erase:'擦除',pan:'移动画面'};
+const json=()=>F.pretty(F.stringify(m,SET)),opt=()=>({grid:$('v-grid').checked,level:$('v-level').checked,fences:$('v-fences').checked,objects:$('v-objects').checked});
+const paint=(c,mm,o,trim=0)=>{const r=R.render(mm,atlas,SET,o);c.width=r.width;c.height=r.height-trim;c.getContext('2d').putImageData(new ImageData(r.data,r.width,r.height),0,-trim)};
+function show(){const t=performance.now();paint($('map'),m,opt());cost=performance.now()-t;const c=$('map'),o=$('over');if(o.width!==c.width||o.height!==c.height){o.width=c.width;o.height=c.height}dirty=false;cursor()}
+function later(){if(!dirty){dirty=true;requestAnimationFrame(show)}}
+function scale(first){const c=$('map'),d=devicePixelRatio||1,s=$('stage');if(first||!zoom){zoom=Math.max(1,Math.round(s.clientWidth*d/c.width));while(zoom>1&&c.height*zoom/d>s.clientHeight*1.15)zoom--}
+  const w=c.width*zoom/d,h=c.height*zoom/d,fx=(s.scrollLeft+s.clientWidth/2)/(s.scrollWidth||1),fy=(s.scrollTop+s.clientHeight/2)/(s.scrollHeight||1);
+  for(const e of [$('wrap'),c,$('over')]){e.style.width=w+'px';e.style.height=h+'px'}
+  s.scrollLeft=(first?.5:fx)*s.scrollWidth-s.clientWidth/2;s.scrollTop=first?Math.max(0,(h-s.clientHeight)*.7):fy*s.scrollHeight-s.clientHeight/2}
+function sync(){$('json').value=json();$('undo').disabled=!past.length;$('redo').disabled=!next.length;try{localStorage.setItem('tiles-map',$('json').value)}catch{}}
+function keep(){past.push(json());if(past.length>60)past.shift();next=[]}
+function open(mm,save){if(save&&m)keep();m=mm;show();scale(true);sync()}
+const load=t=>F.parse(JSON.parse(t),SET);
+// —— 刷格子
+const cells=(p,n)=>{const l=[],a=(n-1)>>1;for(let y=p.y-a;y<p.y-a+n;y++)for(let x=p.x-a;x<p.x-a+n;x++)if(x>=0&&y>=0&&x<m.W&&y<m.H)l.push([x,y]);return l};
+const near=p=>{const d=[[p.v,p.x,p.y,'n'],[p.u,p.x,p.y,'w'],[1-p.v,p.x,p.y+1,'n'],[1-p.u,p.x+1,p.y,'w']].sort((a,b)=>a[0]-b[0])[0];return d.slice(1)};
+const covers=(o,x,y)=>x>=o.x&&y>=o.y&&x<o.x+o.w&&y<o.y+o.h;
+function act(p,start){const n=size;
+  if(tool==='ground'){const t=TER.indexOf(pick.ground);for(const [x,y] of cells(p,n))m.ground[y*m.W+x]=t}
+  else if(tool==='level'){for(const [x,y] of cells(p,n))m.level[y*m.W+x]=up}
+  else if(tool==='fences'){const k=near(p).join();if(start)act.off=m.fences.get(k)===pick.fences;act.off?m.fences.delete(k):m.fences.set(k,pick.fences)}
+  else if(tool==='objects'){const id=pick.objects+(flip?'~':''),[w,h]=F.footprint(id,SET.objects),x=Math.max(0,Math.min(m.W-w,p.x-(w-1>>1))),y=Math.max(0,Math.min(m.H-h,p.y-(h-1>>1)));m.objects=m.objects.filter(o=>o.x+o.w<=x||o.y+o.h<=y||o.x>=x+w||o.y>=y+h);m.objects.push({id,x,y,w,h,dx:0,dy:0})}
+  else if(tool==='erase'){const list=cells(p,n),had=m.objects.length;m.objects=m.objects.filter(o=>!list.some(([x,y])=>covers(o,x,y)));if(n===1&&m.objects.length===had)m.fences.delete(near(p).join());else if(n>1)for(const [x,y] of list)for(const k of [`${x},${y},n`,`${x},${y},w`,`${x},${y+1},n`,`${x+1},${y},w`])m.fences.delete(k)}
+  later()}
+function cursor(){const c=$('over'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);if(!hover||tool==='pan')return;const {X0,Y0}=R.view(m),pt=(x,y,L)=>[X0+(x-y)*16,Y0+(x+y)*8-L*R.LIFT];g.lineWidth=1;g.strokeStyle='#ffe08a';g.fillStyle='rgba(255,224,138,.22)';
+  const quad=(x,y,w,h,L)=>{g.beginPath();for(const [a,b] of [[x,y],[x+w,y],[x+w,y+h],[x,y+h]])g.lineTo(...pt(a,b,L).map(v=>v+.5));g.closePath();g.fill();g.stroke()};
+  if(tool==='fences'){const [x,y,s]=near(hover);g.lineWidth=3;g.beginPath();g.moveTo(...pt(x,y,hover.L));g.lineTo(...(s==='n'?pt(x+1,y,hover.L):pt(x,y+1,hover.L)));g.stroke()}
+  else if(tool==='objects'){const id=pick.objects+(flip?'~':''),[w,h]=F.footprint(id,SET.objects);quad(Math.max(0,Math.min(m.W-w,hover.x-(w-1>>1))),Math.max(0,Math.min(m.H-h,hover.y-(h-1>>1))),w,h,hover.L)}
+  else for(const [x,y] of cells(hover,size))quad(x,y,1,1,m.level[y*m.W+x])}
+const where=e=>{const b=$('over').getBoundingClientRect();return R.pick(m,(e.clientX-b.left)*$('over').width/b.width,(e.clientY-b.top)*$('over').height/b.height)};
+const say=p=>{const o=p&&[...m.objects].reverse().find(o=>covers(o,p.x,p.y));$('say').textContent=p?`(${p.x}, ${p.y}) ${SET.terrains[TER[m.ground[p.y*m.W+p.x]]].name}${p.L?'，高 '+p.L:''}${o?'，'+SET.objects[F.bare(o.id)].name:''}`:''};
+const ov=$('over');
+ov.onpointerdown=e=>{if(tool==='pan'||e.button)return;const p=where(e);if(!p)return;try{ov.setPointerCapture(e.pointerId)}catch{}keep();busy=true;hover=p;act.last=[p.x,p.y,near(p)].join();act(p,true);say(p)};
+ov.onpointermove=e=>{const p=where(e);hover=p;if(busy&&p){const k=[p.x,p.y,tool==='fences'?near(p):''].join();if(k!==act.last){act.last=k;act(p,false)}}else cursor();say(p)};
+ov.onpointerup=ov.onpointercancel=()=>{if(busy){busy=false;sync()}};ov.onpointerleave=()=>{hover=null;cursor()};
+// —— 工具和素材
+const button=(text,on,fn,label)=>{const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',on);if(label)b.title=label;b.onclick=fn;return b};
+const cut=(name,w0=99)=>{const [x,y,w,h]=SET.at[name],c=document.createElement('canvas');c.width=Math.min(w,w0);c.height=Math.min(h,60);const g=c.getContext('2d');if(h>60||w>w0&&w0===99){const k=Math.min(60/h,99/w);c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);g.imageSmoothingEnabled=false;g.drawImage(atlas.image,x,y,w,h,0,0,c.width,c.height)}else g.drawImage(atlas.image,x,y,c.width,c.height,0,0,c.width,c.height);return c};
+function menu(){
+  $('tools').replaceChildren(...Object.entries(TOOLS).map(([k,n])=>button(n,k===tool,()=>{tool=k;menu()})));$('stage').classList.toggle('pan',tool==='pan');
+  const o=[],P=[];
+  if(tool==='ground'||tool==='erase'||tool==='level')for(const n of [1,2,3,5])o.push(button(`${n}×${n}`,n===size,()=>{size=n;menu()},'笔刷大小'));
+  if(tool==='level'){for(const n of [0,1,2,3]){const b=button(n?'高 '+n:'平地',n===up,()=>{up=n;menu()});if(!n)b.className='gap';o.push(b)}}
+  if(tool==='objects'){for(const k of new Set(Object.values(SET.objects).map(v=>v.kind)))o.push(button(k,k===kind,()=>{kind=k;menu()}));const b=button('左右翻转',flip,()=>{flip=!flip;menu()});b.className='gap';o.push(b)}
+  const add=(group,id,name,c)=>{const b=button('',pick[group]===id,()=>{pick[group]=id;menu()},id),s=document.createElement('span');s.textContent=name;b.append(c,s);P.push(b)};
+  if(tool==='ground')for(const [id,t] of Object.entries(SET.terrains))add('ground',id,t.name,cut('tex:'+id,60));
+  if(tool==='fences')for(const [id,n] of Object.entries(SET.fences))add('fences',id,n,cut('wall:'+id,62));
+  if(tool==='objects')for(const [id,t] of Object.entries(SET.objects))if(t.kind===kind)add('objects',id,t.name,cut(id));
+  const keepX=$('pal').scrollLeft;$('opts').replaceChildren(...o);$('opts').hidden=!o.length;$('pal').replaceChildren(...P);$('pal').hidden=!P.length;$('pal').scrollLeft=keepX;cursor()}
+const roll=(region,seed,plots=[3,3],need)=>{const g=G.generate({region,seed,plots,need},SET);return F.parse(F.stringify(g,SET),SET)};
+const flat=(W,H,f)=>({W,H,ground:Uint8Array.from({length:W*H},(_,i)=>TER.indexOf(f(i%W,i/W|0))),level:new Uint8Array(W*H),fences:new Map(),objects:[]});
+const sheet=(w,h,n)=>{const l=[...TER];for(let i=l.length-1;i>0;i--){const j=G.hash(i,3,n)%(i+1);[l[i],l[j]]=[l[j],l[i]]}return flat(w*3,h*3,(x,y)=>l[((x/3|0)+(y/3|0)*w)%l.length])};
+const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);atlas={data:x.getImageData(0,0,im.width,im.height).data,width:im.width,at:SET.at,image:im};
+  let first;try{first=load(localStorage.getItem('tiles-map'))}catch{first=roll('village',5)}open(first);menu();
+  $('n-plots').textContent=Object.keys(SET.plots).length;$('n-ter').textContent=TER.length;$('n-obj').textContent=Object.keys(SET.objects).length;
+  paint($('trans'),sheet(13,4,2),{},84);
+  const v=roll('village',4,[2,2],['barracks']);[['地形','每格一种，相邻自动过渡',{level:false,fences:false,objects:false}],['高低','0 到 3 级，边上自动画坡面',{fences:false,objects:false}],['围栏','贴在格子的边上，不占格子',{objects:false}],['物件','建筑、树、摆设和花草，前后遮挡自动排',{}]].forEach(([t,d,o])=>{const f=document.createElement('div'),c=document.createElement('canvas'),h=document.createElement('h3'),p=document.createElement('p');paint(c,v,o,40);h.textContent=t;p.textContent=d;p.className='dim';f.append(c,h,p);$('layers').append(f)});
+  for(const [id,r] of Object.entries(SET.regions)){const f=document.createElement('div'),c=document.createElement('canvas'),h=document.createElement('h3'),b=document.createElement('button'),g=roll(id,5);paint(c,g,{},30);h.textContent=r.name;b.textContent='放进编辑器';b.onclick=()=>{open(roll(id,5),true);$('region').value=id;scrollTo({top:0})};f.append(c,h,b);$('five').append(f)}
+};im.src='/*ATLAS*/';
+$('region').innerHTML=Object.entries(SET.regions).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
+$('roll').onclick=()=>open(roll($('region').value,Math.floor(Math.random()*1e6)),true);$('region').onchange=$('roll').onclick;
+$('blank').onclick=()=>open(flat(16,16,()=>SET.regions[$('region').value].ground.g),true);$('patch').onclick=()=>open(sheet(6,5,Math.floor(Math.random()*1e6)),true);
+const step=(a,b)=>{if(!a.length)return;b.push(json());m=load(a.pop());show();scale(false);sync()};$('undo').onclick=()=>step(past,next);$('redo').onclick=()=>step(next,past);
+$('in').onclick=()=>{zoom=Math.min(8,zoom+1);scale(false)};$('out').onclick=()=>{zoom=Math.max(1,zoom-1);scale(false)};
+for(const k of ['grid','level','fences','objects'])$('v-'+k).onchange=show;
+$('apply').onclick=()=>{try{const n=load($('json').value);open(n,true);$('msg').textContent='拼好了'}catch(e){$('msg').textContent='JSON 有误：'+e.message}};
+$('copy').onclick=()=>navigator.clipboard.writeText($('json').value).then(()=>$('msg').textContent='已复制',()=>$('msg').textContent='复制被拦了，请手动选中复制');
+addEventListener('keydown',e=>{if(/TEXTAREA|SELECT/.test(e.target.tagName)||!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=='z')return;e.preventDefault();e.shiftKey?$('redo').click():$('undo').click()});
+addEventListener('resize',()=>m&&scale(false));
+}
+</script></body></html>

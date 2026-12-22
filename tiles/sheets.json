@@ -1,0 +1,399 @@
+{
+ "nature": {
+  "scene": "village",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out in rows with equal spacing.\n12 objects, 3 rows of 4. Row 1: tall dark pine tree, second tall pine with a different shape, small young pine, bare dead tree. Row 2: round green bush, low dark purple bush, large mossy boulder pile, small rock pair. Row 3: tree stump, stack of cut logs, cluster of pale mushrooms, tall grass tuft.",
+  "names": [
+   "pine-a",
+   "pine-b",
+   "pine-s",
+   "deadtree",
+   "bush-l",
+   "bush-dark-l",
+   "boulder",
+   "rock-l",
+   "stump-l",
+   "logs-l",
+   "mushroom-l",
+   "grass-l"
+  ],
+  "pitch": [
+   5.8,
+   6.6
+  ]
+ },
+ "village": {
+  "scene": "village",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out in rows with equal spacing.\n9 objects, 3 rows of 3. Row 1: small cottage with purple shingle roof and lit windows, its ridge running to the upper right; second small cottage with a chimney, its ridge running to the upper left; canvas hunter's tent. Row 2: campfire with stone ring, hide drying rack, stone water well with a small roof. Row 3: wooden barrel and crate together, iron lamp post with a lit lantern, wooden signpost with an arrow board.",
+  "names": [
+   "cottage-a",
+   "cottage-b",
+   "tent",
+   "campfire-l",
+   "hiderack",
+   "well",
+   "barrel-crate",
+   "lamp-l",
+   "sign-l"
+  ]
+ },
+ "grave": {
+  "scene": "village",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out in rows with equal spacing.\n9 objects, 3 rows of 3. Row 1: mossy stone crypt with a dark open doorway and steps facing the lower left, square stone mausoleum with a small dome, broken angel statue on a plinth. Row 2: rounded gravestone, stone cross grave, cracked leaning gravestone. Row 3: open grave with a dirt mound, stone brazier with orange fire, stone coffin.",
+  "names": [
+   "crypt",
+   "mausoleum",
+   "angel",
+   "stone-l",
+   "cross-l",
+   "stone-crack-l",
+   "opengrave",
+   "brazier",
+   "coffin"
+  ]
+ },
+ "fort": {
+  "scene": "village",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out in rows with equal spacing.\n9 objects, 3 rows of 3. Row 1: square wooden watchtower with a purple shingle roof, long barracks hall with purple shingle roof and lit windows with its ridge running to the upper right, white and gold command tent. Row 2: tall blue and gold banner on a pole, wooden training dummy, weapon rack with spears and a shield. Row 3: wooden crates stack, standing torch, small stone turret.",
+  "names": [
+   "tower",
+   "hall",
+   "tent-gold",
+   "banner",
+   "dummy-l",
+   "weaponrack",
+   "crates-l",
+   "torch-l",
+   "turret"
+  ],
+  "pitch": [
+   5.5,
+   6.6
+  ]
+ },
+ "small": {
+  "scene": "village",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 288x192 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out as a strict grid of 8 columns x 5 rows. These are SMALL props: each one is tiny, at most 20 logical pixels wide and 24 tall, drawn with few big square pixels, simple readable shapes, lots of empty magenta around it. Row 1: rounded gravestone, small stone cross, cracked leaning gravestone, small iron cross, open book on a stone, skull pile, short candle cluster, small urn. Row 2: barrel, wooden crate, two stacked crates, sack of grain, bucket, log stack, tree stump, wooden bench. Row 3: standing torch with flame, lamp post with lit lantern, small campfire, signpost, short blue banner on a pole, spear rack, archery target, training dummy. Row 4: small rock, two small rocks, flat rock, small green bush, small purple bush, fern, tall grass tuft, short grass tuft. Row 5: small pine sapling, mushrooms, small white flowers, small yellow flowers, fallen branch, hay bale, small cart wheel, wooden bucket well.",
+  "names": [
+   "stone",
+   "cross",
+   "stone-lean",
+   "ironcross",
+   "book",
+   "skulls",
+   "candles",
+   "urn",
+   "barrel",
+   "crate",
+   "crates",
+   "sack",
+   "bucket",
+   "logs",
+   "stump",
+   "bench",
+   "torch",
+   "lamp",
+   "campfire",
+   "sign",
+   "banner-s",
+   "spears",
+   "target",
+   "dummy",
+   "rock",
+   "rocks",
+   "flatrock",
+   "bush",
+   "bush-dark",
+   "fern",
+   "grass",
+   "grass-s",
+   "sapling",
+   "mushroom",
+   "flower-w",
+   "flower-y",
+   "branch",
+   "hay",
+   "wheel",
+   "well-s"
+  ]
+ },
+ "walls": {
+  "scene": "village",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 192x144 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\nThis sheet is a FLAT FRONT ELEVATION, not isometric: straight-on orthographic view, no perspective, no top face. 6 straight wall strips, each a separate long horizontal strip of constant height that repeats seamlessly to the left and right, the strips stacked in one column with magenta gaps between them, every strip the same width (160 logical pixels). From top to bottom: 1 wooden palisade of sharpened logs (18 logical pixels tall); 2 black iron graveyard fence with spear tips, gaps between bars are pure magenta (14 tall); 3 low mossy purple-grey stone wall (12 tall); 4 castle wall with crenellations (24 tall); 5 simple wooden rail fence, gaps pure magenta (10 tall); 6 rough earth and rock cliff face (16 tall).",
+  "names": [
+   "palisade",
+   "ironfence",
+   "lowwall",
+   "castlewall",
+   "railfence",
+   "cliff"
+  ]
+ },
+ "ground": {
+  "scene": "village",
+  "size": "1024x1024",
+  "prompt": "Four flat ground textures for an isometric pixel art game, in EXACTLY the ground style and colours of Image 1. The image is split into 4 equal quadrants that meet with hard edges, no gaps, no borders. Each quadrant is completely filled, edge to edge, with one uniform repeating texture, even brightness, no large features, no objects.\nBig square pixel blocks: the whole image is only 256x256 logical pixels, crisp square blocks, no blur, no gradients, 3-4 flat tones per texture. The ground is seen at the 2:1 isometric angle, so stones look flattened (twice as wide as tall).\nTop left: bare muted purple dirt with a few tiny specks. Top right: moss green grass with small leaf clusters. Bottom left: worn grey-purple cobblestone paving with dark plum joints. Bottom right: dark teal water with a few short pale ripple lines.",
+  "terrains": [
+   "dirt",
+   "grass",
+   "cobble",
+   "water"
+  ]
+ },
+ "border-a": {
+  "scene": "border",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out in 3 rows of 3 with equal spacing. All objects are about 45 to 70 logical pixels wide. Row 1: stone gatehouse with a purple shingle roof, a wide open arch and a raised red and white wooden barrier, the arch facing the lower left, square footprint; patched red ridge tent with its opening facing the lower left; round white and gold pavilion tent with a blue shield over the door. Row 2: large bonfire in a ring of stones; wooden rack holding three blue shields; two-wheeled wooden supply cart with sacks. Row 3: frontier stone house with a tall purple roof and lit windows; short straight flight of four stone steps going down toward the lower left, a clean isometric stair block 32 logical pixels wide with visible side; heap of chopped firewood under a small lean-to roof.",
+  "names": [
+   "gatehouse",
+   "redtent",
+   "pavilion",
+   "bonfire",
+   "shieldrack",
+   "cart",
+   "stonehouse",
+   "steps",
+   "firewood"
+  ],
+  "only": {
+   "steps": 8.7
+  },
+  "pitch": [
+   5.9,
+   6.6
+  ]
+ },
+ "trade-big": {
+  "scene": "trade",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Only 4 objects, 2 rows of 2, each large and very detailed. Top left: big two-storey timber-framed roadside inn with a red-purple shingle roof, chimneys, warm lit windows and a hanging lantern, about 105 logical pixels wide, square footprint, front door facing the lower left. Top right: open wooden stable with hay bales under a purple roof, 75 wide. Bottom left: horse-drawn covered merchant wagon with a cream canvas (no horse), 60 wide. Bottom right: second covered wagon seen from the other side, pointing to the lower right, 60 wide.",
+  "names": [
+   "inn",
+   "stable",
+   "wagon-a",
+   "wagon-b"
+  ],
+  "pitch": [
+   5.9,
+   6.4
+  ]
+ },
+ "trade-a": {
+  "scene": "trade",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out in 3 rows of 4 with equal spacing. Large objects 40 to 48 logical pixels wide, small ones 24. Row 1: market stall with orange striped awning and fruit crates; market stall with teal striped awning and pots; market stall with purple striped awning and cloth; round market well with flowers. Row 2: pile of rolled colourful carpets; stack of crates and barrels; sacks of grain and spices; wooden post with two hanging lanterns. Row 3: blank wooden crossroads signpost with two boards; hitching rail; water trough; small red merchant banner on a pole.",
+  "names": [
+   "stall-orange",
+   "stall-teal",
+   "stall-purple",
+   "marketwell",
+   "carpets",
+   "cargo",
+   "spices",
+   "lanternpost",
+   "crossroads",
+   "hitchrail",
+   "trough",
+   "banner-red"
+  ],
+  "pitch": [
+   6.2,
+   6.9
+  ]
+ },
+ "outpost-big": {
+  "scene": "outpost",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Only 4 objects, 2 rows of 2, each large and very detailed. Top left: stern grey stone fortress keep with four square corner towers, a portcullis gate facing the lower left and long blue and gold banners, about 110 logical pixels wide, square footprint. Top right: long low stone barracks with a dark blue shingle roof and lit windows, 80 wide, ridge running to the upper right. Bottom left: open-sided siege workshop with a dark blue shingle roof, a chimney and a glowing forge, 80 wide. Bottom right: square stone watchtower with crenellations, lit window and a blue flag, 34 wide.",
+  "names": [
+   "keep",
+   "barrackrow",
+   "workshop",
+   "stonetower"
+  ],
+  "pitch": [
+   5.9,
+   6.4
+  ]
+ },
+ "outpost-a": {
+  "scene": "outpost",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out in 3 rows of 4 with equal spacing. Large objects 40 to 48 logical pixels wide, small ones 20 to 24. Row 1: wooden catapult; pyramid of round stone balls; wooden spiked barricade; ballista. Row 2: iron brazier on legs with fire; tall long blue and gold banner on a pole; stand with spears; suit of armour on a stand. Row 3: stone barricade block; anvil on a stump; stack of cut timber beams; cannonball crate with a shovel.",
+  "names": [
+   "catapult",
+   "stoneballs",
+   "spikes",
+   "ballista",
+   "ironbrazier",
+   "banner-long",
+   "spearstand",
+   "armour",
+   "barricade",
+   "anvil",
+   "beams",
+   "supplycrate"
+  ]
+ },
+ "citadel-big": {
+  "scene": "citadel",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Only 4 objects, 2 rows of 2, each large and very detailed. Top left: tall pale marble gothic cathedral with gold roofs, a gold spire, a glowing round stained glass window and wide steps, front facing the lower left, about 110 logical pixels wide, square footprint. Top right: pale marble chapter house with a gold roof, red and white cross banners and lit windows, 80 wide. Bottom left: open cloister pavilion with white arches and a gold tile roof, 75 wide, square footprint. Bottom right: marble triumphal arch gate with gold trim and a cross on top, 60 wide, opening facing the lower left.",
+  "names": [
+   "cathedral",
+   "chapter",
+   "cloister",
+   "archgate"
+  ],
+  "pitch": [
+   5.9,
+   6.4
+  ]
+ },
+ "citadel-a": {
+  "scene": "citadel",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 256x170 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out in 3 rows of 4 with equal spacing. Large objects 34 to 44 logical pixels wide, small ones 18 to 24. Row 1: marble fountain with water; statue of a winged knight on a pedestal; small candle shrine with a gold roof; tall dark cypress tree. Row 2: round clipped hedge ball; low square clipped hedge block; broken marble column; standing marble column. Row 3: white and red cross banner on a pole; marble bench; stone planter with white flowers; gold standing candelabrum with lit candles.",
+  "names": [
+   "fountain",
+   "wingedknight",
+   "shrine",
+   "cypress",
+   "hedgeball",
+   "hedge",
+   "column-broken",
+   "column",
+   "banner-cross",
+   "marblebench",
+   "planter",
+   "candelabrum"
+  ],
+  "pitch": [
+   6.2,
+   6.8
+  ]
+ },
+ "walls-b": {
+  "scene": "citadel",
+  "size": "1536x1024",
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 192x144 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\nThis sheet is a FLAT FRONT ELEVATION, not isometric: straight-on orthographic view, no perspective, no top face. 6 straight wall strips, each a separate long horizontal strip of constant height that repeats seamlessly to the left and right, with NO end posts and NO pillars at the two ends, the strips stacked in one column with magenta gaps between them, every strip the same width (160 logical pixels). From top to bottom: 1 tall pale marble city wall with crenellations and small gold trim (26 logical pixels tall); 2 dark blue-grey military stone wall with crenellations (26 tall); 3 low pale marble balustrade, gaps pure magenta (12 tall); 4 dense clipped dark green hedge (12 tall); 5 row of crossed sharpened wooden stakes, gaps pure magenta (14 tall); 6 plain grey dry-stone field wall (10 tall).",
+  "names": [
+   "marblewall",
+   "darkwall",
+   "balustrade",
+   "hedgewall",
+   "stakes",
+   "drystone"
+  ]
+ },
+ "flora": {
+  "scene": "village",
+  "size": "1536x1024",
+  "names": [
+   "tuft-1",
+   "tuft-2",
+   "tuft-3",
+   "tuft-4",
+   "tuft-5",
+   "tuft-6",
+   "tuft-7",
+   "tuft-8",
+   "flower-1",
+   "flower-2",
+   "flower-3",
+   "flower-4",
+   "flower-5",
+   "flower-6",
+   "flower-7",
+   "flower-8",
+   "pebble-1",
+   "pebble-2",
+   "pebble-3",
+   "pebble-4",
+   "pebble-5",
+   "pebble-6",
+   "pebble-7",
+   "pebble-8",
+   "leaf-1",
+   "leaf-2",
+   "leaf-3",
+   "leaf-4",
+   "leaf-5",
+   "leaf-6",
+   "leaf-7",
+   "leaf-8"
+  ],
+  "prompt": "Asset sheet for an isometric pixel art game, in EXACTLY the art style of Image 1: same 1px dark plum outlines (#2a1b24), same muted purple stone, dark teal pines, moss green, warm lit windows, same 3-4 flat tones per material, dusk light.\nBig square pixel blocks: the whole sheet is only 192x128 logical pixels, every logical pixel is a crisp square block, no anti-aliasing, no blur, no gradients.\nFlat solid pure magenta #FF00FF background. Every object stands alone, fully separated by wide magenta gaps, never touching, no ground patch under it, no grass around the base, no cast shadow, no text, no labels, no grid lines, no people.\n2:1 isometric view (30 degree), camera from the south, light from the upper left. Laid out as a strict grid of 8 columns x 4 rows. These are TINY ground details: each is at most 12 logical pixels wide and 9 tall, drawn with only a few big square pixels, lots of empty magenta around each. Row 1: eight different small moss-green grass tufts. Row 2: eight different tiny flower clumps, white, yellow, pale purple and red. Row 3: eight different tiny purple-grey pebbles and pebble groups. Row 4: tiny fern, tiny clover patch, single fallen twig, two fallen leaves, tiny mushroom, tiny dark shrub, tiny dry grass, tiny moss clump."
+ },
+ "ground-border": {
+  "scene": "border",
+  "size": "1024x1024",
+  "prompt": "Four flat ground textures for an isometric pixel art game, in EXACTLY the ground style and colours of Image 1. The image is split into 4 equal quadrants that meet with hard edges, no gaps, no borders. Each quadrant is completely filled, edge to edge, with one uniform repeating texture, even brightness, no large features, no objects.\nBig square pixel blocks: the whole image is only 256x256 logical pixels, crisp square blocks, no blur, no gradients, 3-4 flat tones per texture. The ground is seen at the 2:1 isometric angle, so stones look flattened (twice as wide as tall).\nTop left: muted purple trampled earth with a few tiny specks. Top right: dark olive green grass with sparse small moss leaf clusters. Bottom left: worn grey-purple cobblestone. Bottom right: weathered brown wooden planks running horizontally.",
+  "terrains": [
+   "dirt-b",
+   "grass-b",
+   "cobble-b",
+   "planks"
+  ]
+ },
+ "ground-trade": {
+  "scene": "trade",
+  "size": "1024x1024",
+  "prompt": "Four flat ground textures for an isometric pixel art game, in EXACTLY the ground style and colours of Image 1. The image is split into 4 equal quadrants that meet with hard edges, no gaps, no borders. Each quadrant is completely filled, edge to edge, with one uniform repeating texture, even brightness, no large features, no objects.\nBig square pixel blocks: the whole image is only 256x256 logical pixels, crisp square blocks, no blur, no gradients, 3-4 flat tones per texture. The ground is seen at the 2:1 isometric angle, so stones look flattened (twice as wide as tall).\nTop left: warm mauve packed earth with a few tiny specks. Top right: bright yellow-green moss grass with small leaf clusters. Bottom left: large rounded grey-purple cobblestones with dark plum joints. Bottom right: weathered brown wooden planks running horizontally.",
+  "terrains": [
+   "dirt-t",
+   "grass-t",
+   "cobble-t",
+   null
+  ]
+ },
+ "ground-outpost": {
+  "scene": "outpost",
+  "size": "1024x1024",
+  "prompt": "Four flat ground textures for an isometric pixel art game, in EXACTLY the ground style and colours of Image 1. The image is split into 4 equal quadrants that meet with hard edges, no gaps, no borders. Each quadrant is completely filled, edge to edge, with one uniform repeating texture, even brightness, no large features, no objects.\nBig square pixel blocks: the whole image is only 256x256 logical pixels, crisp square blocks, no blur, no gradients, 3-4 flat tones per texture. The ground is seen at the 2:1 isometric angle, so stones look flattened (twice as wide as tall).\nTop left: cold deep violet bare ground with a few tiny specks. Top right: dull moss green short grass with small leaf clusters. Bottom left: regular rectangular blue-grey military flagstones with dark joints. Bottom right: dark cut timber planks running horizontally.",
+  "terrains": [
+   "dirt-o",
+   "grass-o",
+   "flagstone",
+   null
+  ]
+ },
+ "ground-citadel": {
+  "scene": "citadel",
+  "size": "1024x1024",
+  "prompt": "Four flat ground textures for an isometric pixel art game, in EXACTLY the ground style and colours of Image 1. The image is split into 4 equal quadrants that meet with hard edges, no gaps, no borders. Each quadrant is completely filled, edge to edge, with one uniform repeating texture, even brightness, no large features, no objects.\nBig square pixel blocks: the whole image is only 256x256 logical pixels, crisp square blocks, no blur, no gradients, 3-4 flat tones per texture. The ground is seen at the 2:1 isometric angle, so stones look flattened (twice as wide as tall).\nTop left: dark taupe brown-grey earth with a few tiny specks. Top right: deep olive lawn with small leaf clusters. Bottom left: large pale marble flagstones, cream and pale lilac, with thin mauve joints. Bottom right: cream and gold mosaic tiles in a small diamond pattern.",
+  "terrains": [
+   "dirt-c",
+   "grass-c",
+   "marble",
+   "mosaic"
+  ]
+ },
+ "ground-wild": {
+  "scene": "village",
+  "size": "1024x1024",
+  "prompt": "Four flat ground textures for an isometric pixel art game, in EXACTLY the ground style and colours of Image 1. The image is split into 4 equal quadrants that meet with hard edges, no gaps, no borders. Each quadrant is completely filled, edge to edge, with one uniform repeating texture, even brightness, no large features, no objects.\nBig square pixel blocks: the whole image is only 256x256 logical pixels, crisp square blocks, no blur, no gradients, 3-4 flat tones per texture. The ground is seen at the 2:1 isometric angle, so stones look flattened (twice as wide as tall).\nTop left: soft snow, pale lilac-white with a few faint blue-violet dents. Top right: warm dusky sand with a few short ripple lines. Bottom left: tilled farmland soil, dark brown furrows as short parallel broken lines, evenly repeating. Bottom right: pale blue ice with a few thin white cracks.",
+  "terrains": [
+   "snow",
+   "sand",
+   "farm",
+   "ice"
+  ]
+ },
+ "ground-deep": {
+  "scene": "village",
+  "size": "1024x1024",
+  "prompt": "Four flat ground textures for an isometric pixel art game, in EXACTLY the ground style and colours of Image 1. The image is split into 4 equal quadrants that meet with hard edges, no gaps, no borders. Each quadrant is completely filled, edge to edge, with one uniform repeating texture, even brightness, no large features, no objects.\nBig square pixel blocks: the whole image is only 256x256 logical pixels, crisp square blocks, no blur, no gradients, 3-4 flat tones per texture. The ground is seen at the 2:1 isometric angle, so stones look flattened (twice as wide as tall).\nTop left: molten lava, dark crust plates with glowing orange-yellow cracks between them. Top right: poisonous swamp, murky green-purple sludge with small bubbles. Bottom left: cave floor, dark cold grey-violet rock slabs with small cracks. Bottom right: deep dark navy-teal water, darker than Image 1's water, with very few pale ripple lines.",
+  "terrains": [
+   "lava",
+   "swamp",
+   "cave",
+   "deepwater"
+  ]
+ }
+}
