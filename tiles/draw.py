@@ -10,8 +10,8 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "barista"))
-import common as C  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "lib"))
+import pixel as C  # noqa: E402
 
 SHEETS = json.loads((HERE / "sheets.json").read_text())
 RAW = HERE / "out" / "raw"

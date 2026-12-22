@@ -59,6 +59,6 @@
 
 ## 加一张单张
 
-1. 出母图：一张 2×2 四只，请求在 `source/<名字>.json`（参考图是冒险者四人批的母图加一张设定拼图 `ident-*.png`）。部下初始形态的两张是 `base-a`、`base-b`，新部下的两张是 `new6-a`、`new6-b`（`new6-b` 回来时底是洋红，去成透明后存的），`node lib/imagegen.cjs portraits/source/<名字>.json`。登记进 `tower/masters.sha256` 和 `.gitignore`，重写 `sources.sha256`。
+1. 出母图：一张 2×2 四只，请求在 `source/<名字>.json`（参考图是冒险者四人批的母图加一张设定拼图 `ident-*.png`）。部下初始形态的两张是 `base-a`、`base-b`，新部下的两张是 `new6-a`、`new6-b`（`new6-b` 回来时底是洋红，去成透明后存的），`node ../lib/imagegen.cjs portraits/source/<名字>.json`。登记进 `tower/masters.sha256` 和 `.gitignore`，重写 `sources.sha256`。
 2. `portraits.json` 的 `singles` 加一行。看 `out/portraits/` 调 `dx`、`dy`、`k`，到 `node portraits/test.cjs` 过。
 3. `layers/steps.json` 里补上新出的图，`node layers.cjs save`，`node run.cjs --publish`。

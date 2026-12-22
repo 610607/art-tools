@@ -8,8 +8,11 @@
 
 ## 现在有什么
 
-- `tower/`：tower 的全部美术（月蚀王庭 48 格），见 [README.md](README.md)。2026-12-13 第 6 步从 `court48/` 改名：
-  - `lib/`：两条线共用的切图采样、压色、起浏览器、校验清单，按请求文件出母图的 `imagegen.cjs`（接口地址和密钥走环境变量，不进仓库）。
+要做一张图先看 [README.md](README.md)：哪种图用哪个工具。
+
+- `lib/`：几条流程共用的：`imagegen.cjs` 按请求文件调 GPT 出图（接口地址和密钥走环境变量，不进仓库），`pixel.py` 是 Python 那边的出图、裁图、收颜色。两条流程以上要用的才放这里。
+- `tower/`：tower 的全部美术（月蚀王庭 48 格），见 [tower/README.md](tower/README.md)。2026-12-13 第 6 步从 `court48/` 改名：
+  - `lib/`：两条线共用的切图采样、压色、起浏览器、校验清单。
   - `defenders/`：守方（层主、部下、小怪、道具图标）：`src/` 第一卷母图和名录，`faces/` G 版面部，`party/` 第二卷差分和纸娃娃渲染器，`treasury/` 宝库和大厅，加第一卷的出图、图鉴、检查脚本。 `dolls/` 守方人形进纸娃娃（和冒险者同一套图层、骨架，见 [tower/defenders/dolls/WORKFLOW.md](tower/defenders/dolls/WORKFLOW.md)），`beasts/` 非人形守方整只出图（见 [tower/defenders/beasts/README.md](tower/defenders/beasts/README.md)）。
   - `adventurers/`：冒险者：`duo/` 双人批（原 aurora/studio）、`quartet/` 四人批（原 aurora/expedition）、`sextet/` 六人批（走守方人形那套流程）、`dress/` 十二人合并换装（原 aurora/company），加 `raw/`、`light-study/`、`guide.cjs`。
   - `motion/`：动作骨架和人台（原 fitting/motion）；`fitting/`：跨批次换装实验。
@@ -61,7 +64,7 @@ RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610
 
 - Drive 上的路径和仓库里的路径一一对应：仓库里的 `tower/defenders/src/p1.png` 就是 Drive 的 `library/masters/tower/defenders/src/p1.png`。一张一个文件，不打包。以后别的流程照样：`library/masters/<流程目录>/…`。
 - 目录和文件名全小写英文，用连字符，不带空格和中文。
-- 仓库里留清单：`tower/masters.sha256`（每张的校验值和路径）。哪些算母图、是不是最新，以清单为准；`.gitignore` 挡住这些路径。
+- 仓库里每条流程留一份清单：`tower/masters.sha256`、`barista/masters.sha256`、`tiles/masters.sha256`（每张的校验值和路径）。哪些算母图、是不是最新，以清单为准；`.gitignore` 挡住这些路径。
 - 改名前 Drive 上是 `library/masters/court48/…`：`masters.cjs` 两种目录都认。换成新目录：有母图时 `node tower/masters.cjs export <Drive 那份>` 拷一份新目录，确认能取以后删掉旧的 `court48/`。
 - 母图不覆盖：改了就换文件名（`mira-v1.png`、`mira-v2.png`），旧的留着，清单里只列现在用的。
 

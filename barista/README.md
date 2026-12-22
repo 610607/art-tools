@@ -1,6 +1,6 @@
 # pixel-barista：场景图和角色动作
 
-[pixel-barista](https://github.com/cayden970207/pixel-barista) 是一个目录页，工具在它指向的三个仓库里。原来配的是 nano banana，这里换成 GPT 出图（`tower/lib/imagegen.cjs`，模型 `gpt-image-2.6`）。
+[pixel-barista](https://github.com/cayden970207/pixel-barista) 是一个目录页，工具在它指向的三个仓库里。原来配的是 nano banana，这里换成 GPT 出图（`lib/imagegen.cjs`，模型 `gpt-image-2.6`）。
 
 | 仓库 | 接不接 | 用来做什么 |
 |---|---|---|
@@ -48,7 +48,7 @@ python3 barista/test.py                                   # 不联网的检查
 - 卡上的头像照旧走 `tower/portraits/`。
 - 全身动作现在冻结（设计者 2026-12-16），角色这条先备着，等要会走的小人时用。
 - 角色动作还没进成品包。
-- 五个地区的场景已经进了：成品（640×360）提交在 `scenes/`，牌面从它裁。原始出图（整张构图、9 块重画）是母图，不进仓库。
+- 五个地区的场景已经进了：成品（640×360）提交在 `scenes/`，牌面从它裁。原始出图（整张构图、9 块重画）是母图，不进仓库，清单在 `masters.sha256`。
 
 ## 地区牌和营地牌
 
