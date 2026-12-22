@@ -1,0 +1,4 @@
+{
+  "scene": {"repo": "https://github.com/cayden970207/nb3-pixel-scene-craft", "commit": "c5da87229702036492d5e3a6bd94b1c096e97d93"},
+  "character": {"repo": "https://github.com/cayden970207/nb3-pixel-character-craft", "commit": "519beae0b306bdc26e19b371b8ad16fd8456d641"}
+}

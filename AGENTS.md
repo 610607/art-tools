@@ -18,6 +18,8 @@
   - `layers/`、`dist/`、`run.cjs`、`masters.cjs`、`paths.cjs`：图层、成品包、一条命令、母图、路径。
   - 输出目录 `out/` 下的子目录名（studio、expedition、company）、步骤名和 npm 命令名没改。
 
+- `barista/`：等距像素场景和角色动作，照外部项目 pixel-barista 的做法，出图用 GPT，见 [barista/README.md](barista/README.md)。只是工具，出的图还没进成品包。
+
 RPG 线的立体像素出图（`art/`、`engine/artkit`、`icons/`）还在 `610607/idle-prototype`，那边的网页构建直接用它，等 RPG 线恢复时再搬。
 
 ## 和游戏仓库怎么接
