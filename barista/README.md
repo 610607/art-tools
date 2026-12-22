@@ -47,4 +47,16 @@ python3 barista/test.py                                   # 不联网的检查
 
 - 卡上的头像照旧走 `tower/portraits/`。
 - 全身动作现在冻结（设计者 2026-12-16），角色这条先备着，等要会走的小人时用。
-- 这里出的图还没进成品包。要进游戏的，母图登记进 Drive，成品按 `tower/dist/` 的规矩发。
+- 角色动作还没进成品包。
+- 五个地区的场景已经进了：成品（640×360）提交在 `scenes/`，牌面从它裁。原始出图（整张构图、9 块重画）是母图，不进仓库。
+
+## 地区牌和营地牌
+
+`cards.py` 从 `scenes/` 裁出 tower 的 11 张牌面，每张 296×150：五张地区牌是整张场景缩小，六张营地牌按原大小取场景里的一角。取哪里写在 `cards.json`。
+
+```sh
+python3 barista/cards.py --publish     # 写 tower/dist/scenes.png、scenes.json
+cd tower && npm run release            # 重写清单
+```
+
+换一张场景：改 `specs/<地区>.json`，删掉 `out/<地区>/` 重出，拷进 `scenes/`，再跑上面两条。营地在图里的位置变了就改 `cards.json`。加了地区或营地，key 照 tower 的 id。
