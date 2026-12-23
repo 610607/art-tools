@@ -27,7 +27,7 @@
 
 | 零件 | 做什么 | 谁在用 |
 | --- | --- | --- |
-| [lib/imagegen.cjs](lib/imagegen.cjs) | 按请求文件调 GPT 出图。要设 `IMAGE_API_BASE`、`IMAGE_API_KEY` | 全部 |
+| [lib/imagegen.cjs](lib/imagegen.cjs) | 按请求文件出图，请求里的 `model` 决定用哪家。GPT（`gpt-image-2.6`）要设 `IMAGE_API_BASE`、`IMAGE_API_KEY`；Gemini（`gemini-nano-banana-3`）要设 `GEMINI_API_KEY`，云端不用设，一张 1K 图约 0.034 美元，不支持遮罩 | 全部 |
 | [lib/pixel.py](lib/pixel.py) | 批量出图、补洋红底、裁宽高比、收颜色 | `barista`、`tiles` |
 | [tiles/cut.py](tiles/cut.py) | 一张多件的图切成单件，找回像素格，缩到 1:1 | `tiles` |
 | [tower/lib/sample.cjs](tower/lib/sample.cjs) | 切格、去绿底、缩到 48 格 | `tower` |
